@@ -1,0 +1,184 @@
+﻿
+@{
+    ViewBag.Title = "Initiator";
+    Layout = null;
+}
+
+<div class="" ng-controller="BankKeyInitiatorCtrl as vm" ng-init="vm.GetBankKeyInformation()">
+    <div class="page-title">
+        <div class="title_left">
+            <h3>Bank Key</h3>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <br />
+                    <form name="BanKeyForm">
+                        <div class="labelfont form-horizontal form-label-left input_mask">
+                            <!-- Accordion -->
+                            <div class="panel-group" id="accordion">
+                                <div class="panel">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true">
+                                                <a>Basic Information</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseOne" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Bank Key (IFSC Code): <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input ng-model="sDataObject.BankKey" class="form-control text-uppercase" readonly="readonly" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Bank Country: <span class="text-danger">*</span> </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input ng-model="sDataObject.CountryName" class="form-control text-uppercase" readonly="readonly" required="required" type="text">
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Bank Proof: <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                <tbody>
+                                                                    <tr class="even pointer" ng-repeat="item in vm.AttachedDocs">
+                                                                        <td class=""> <a href="#" ng-click="$event.preventDefault();vm.DownloadAttach(item.AttchId);" target="_blank">{{item.AttchDocName}}</a></td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="true">
+                                                <a>Address Details</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseTwo" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Bank Name: <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input ng-model="sDataObject.BankName" class="form-control " maxlength="60" required="required" type="text" readonly="readonly">
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Bank Branch: <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input ng-model="sDataObject.Branch" class="form-control" maxlength="40" required="required" type="text" readonly="readonly">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Bank Address: <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input ng-model="sDataObject.LocalAddress" class="form-control " maxlength="35" required="required" type="text" readonly="readonly">
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Bank City: <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input ng-model="sDataObject.City" class="form-control " maxlength="35" required="required" type="text" readonly="readonly">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Bank State: <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input ng-model="sDataObject.StateName" class="form-control " maxlength="35" required="required" type="text" readonly="readonly">
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Postal Code: <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input ng-model="sDataObject.PostalCode" class="form-control " required="required" type="text" readonly="readonly">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="true">
+                                                <a>Control Data</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseThree" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Swift Code:</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input ng-model="sDataObject.SwiftCode" class="form-control" maxlength="11" required="required" type="text" readonly="readonly">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="true">
+                                                <a>Workflow History</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseFour" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                    <thead>
+                                                        <tr class="headings">
+                                                            <th>Status changed by</th>
+                                                            <th>Date Time Of Change</th>
+                                                            <th>Request Status</th>
+                                                            <th>Comments</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="even pointer" ng-repeat="item in vm.WorkFlowHistory">
+                                                            <td class="">{{item.CurrentUser}}</td>
+                                                            <td class="">{{item.CreatedOn | date:'dd-MMM-yyyy'}}</td>
+                                                            <td class="">{{item.LogDescription}}</td>
+                                                            <td class="">{{item.Remarks}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="ln_solid"></div>
+                            <div class="form-group">
+                                <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+                                    <button type="button" ng-click="vm.closeCurrentTab()" class="btn btn-primary">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

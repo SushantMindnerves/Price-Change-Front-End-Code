@@ -1,0 +1,52 @@
+﻿
+@{
+    ViewBag.Title = "Portal Access";
+    Layout = null;
+}
+
+<div class="" ng-controller="SalaryReimbursementSetting as vm" ng-init="vm.getIsPortelAccess()">
+    <div class="page-title">
+        <div class="title_left">
+            <h3>Salary Reimbursement Access</h3>
+        </div>
+
+    </div>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>Portal Access</h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <br/>
+                    <div class="form-group">
+                        <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+
+                            <input ng-model="vm.IsPortalAccess" id="chkActive" type="checkbox" />
+                            <label for="chkActive"> Allow the users to access the application. </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="clrPadding col-md-12">
+                            <h4 class="borBottom"></h4>
+                            <p>
+                                <strong>Note:</strong>
+                                <ul>
+                                    <li>Admin has authority to provide as well as to remove the access.</li>
+                                </ul>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+                            <button type="button" class="btn btn-success" ng-click="vm.changePortalStatus()">Submit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

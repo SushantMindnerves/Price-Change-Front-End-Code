@@ -1,0 +1,369 @@
+﻿
+@{
+    ViewBag.Title = "Facility Approval";
+    Layout = null;
+}
+
+<div class="" ng-controller="FacilityIndentApprCtrl as vm">
+    <style>
+        .modal-open .modal {
+            pointer-events: all !important;
+        }
+        .panel-readonly  {
+            pointer-events: none;
+        }
+    </style>
+    <div class="page-title">
+        <div class="title_left">
+            <h3>Facility Indent Form</h3>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <br />
+                    <div class="labelfont form-horizontal form-label-left input_mask">
+                        <div class="form-group approval">
+                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Indent Raised for :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input type="radio" ng-model="sDataObject.IsSelf" ng-value="true" id="cat1" /> <label for="cat1"> Self</label>
+                                    <input type="radio" ng-model="sDataObject.IsSelf" ng-value="false" id="cat2" /> <label for="cat2">On Behalf of</label>
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                <label class="pull-right">Request Id : {{RequestId}} </label>
+                            </div>
+                        </div>
+                        <!-- Accordion -->
+                        <div class="panel-group" id="accordion">
+                            <div class="panel">
+                                <div class="panel panel-default approval">
+                                    <div class="panel-heading mousecursor">
+                                        <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true">
+                                            <a>Indenter Details </a>
+                                        </div>
+                                    </div>
+                                    <div id="collapseOne" class="panel-collapse collapse in">
+                                        <div class="panel-body">
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">First Name:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{sDataObject.SelfFirstName}}
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Employee Code:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{sDataObject.SelfEmpCode}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Last Name:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{sDataObject.SelfLastName}}
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Email ID:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{sDataObject.SelfEmail}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Department:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{sDataObject.SelfDept}}
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Contact Number:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.SelfContact" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Location:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{sDataObject.SelfLocation}}
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Designation/Grade:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{sDataObject.SelfDesignation}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Reporting Manager:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{sDataObject.SelfReportingManager}}
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Company:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{sDataObject.SelfCompany}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel panel-default approval" ng-hide="sDataObject.IsSelf">
+                                    <div class="panel-heading mousecursor">
+                                        <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="true">
+                                            <a>On Behalf Of Details</a>
+                                        </div>
+                                    </div>
+                                    <div id="collapseTwo" class="panel-collapse collapse in">
+                                        <div class="panel-body">
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">First Name: <span class="text-danger">*</span></label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.FirstName" />
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Employee Code: </label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.EmpCode" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Middle Name: </label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.MiddleName" />
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Email ID: <span class="text-danger">*</span></label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.EmailId" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Last Name: <span class="text-danger">*</span></label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.LastName" />
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Contact Number: <span class="text-danger">*</span></label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.BehalfContact" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Department: <span class="text-danger">*</span></label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.Department" />
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Designation: </label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.Designation" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Suzlon Reporting Manager: <span class="text-danger">*</span></label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.BehalfManger" />
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Grade: <span class="text-danger">*</span></label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.Grade" />
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Suzlon Reporting Manager Email: <span class="text-danger">*</span></label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.BehalfMangerEmail" />
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Company: <span class="text-danger">*</span></label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.Company" />
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Location: <span class="text-danger">*</span></label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input type="text" class="form-control" ng-model="sDataObject.Location" />
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel panel-default approval">
+                                    <div class="panel-heading mousecursor">
+                                        <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="true">
+                                            <a>Basic Facility(Min Approver M7)</a>
+                                        </div>
+                                    </div>
+                                    <div id="collapseThree" class="panel-collapse collapse in">
+                                        <div class="panel-body">
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12" ng-repeat="bf in vm.BasicFacility">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">{{bf}}</label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <input type='checkbox' ng-checked="vm.checkedBasicFacilty.indexOf(bf) != -1" ng-click="vm.toggleBasicCheck(bf)" />
+                                                </div>
+                                            </div>
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">File Server/ FTP - Requirement Details: </label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <input type='text' ng-model="sDataObject.FtpInfo" class="form-control" placeholder="File Server/ FTP" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="panel panel-default approval">
+                                    <div class="panel-heading mousecursor">
+                                        <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseFourth" aria-expanded="true">
+                                            <a>Optional Facility(Min Approver S3)</a>
+                                        </div>
+                                    </div>
+                                    <div id="collapseFourth" class="panel-collapse collapse in">
+                                        <div class="panel-body">
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group" ng-repeat="OpF in vm.OptinalFacility">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">{{OpF}}</label>
+                                                <div class="clrPadding col-md-1 col-sm-1 col-xs-6">
+                                                    <input type='checkbox' ng-checked="vm.checkedOptionalFacilty.indexOf(OpF) != -1" ng-click="vm.toggleOptinalCheck(OpF)" />
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-6">
+                                                    <input type='text' class="form-control" ng-model="sDataObject[(OpF.split(' ').join(''))]" placeholder="Business Requirement" />
+                                                </div>
+                                            </div>
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group" ng-hide="!vm.internetAccessChange">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Req. Type </label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-6">
+                                                        <input type="radio" ng-model="sDataObject.IsPermanent" ng-value="true" id="ReqType1" /> <label for="ReqType1">Permanent</label>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-6">
+                                                        <input type="radio" ng-model="sDataObject.IsPermanent" ng-value="false" id="ReqType2" /> <label for="ReqType2">Temporary</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group" ng-hide="sDataObject.IsPermanent">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">End Date : </label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <div class="input-group">
+                                                        <input type="text"
+                                                               name="BillDate"
+                                                               class="form-control"
+                                                               min-date="postDatePickerData.minDate.minDate"
+                                                               uib-datepicker-popup="{{postDatePickerData.format}}"
+                                                               ng-model="sDataObject.EndDate"
+                                                               is-open="sDataObject.open"
+                                                               close-text="Close"
+                                                               show-button-bar="false"
+                                                               disabled />
+                                                        <span class="input-group-btn">
+                                                            <button type="button" class="btn btn-default btn-calendar" ng-click="openDatePicker(sDataObject,$event)"><i class="glyphicon glyphicon-calendar"></i></button>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel panel-default approval">
+                                    <div class="panel-heading mousecursor">
+                                        <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="true">
+                                            <a>Workflow History</a>
+                                        </div>
+                                    </div>
+                                    <div id="collapseFour" class="panel-collapse collapse in">
+                                        <div class="panel-body">
+                                            <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                <thead>
+                                                    <tr class="headings">
+                                                        <th>Status changed by</th>
+                                                        <th>Date Time Of Change</th>
+                                                        <th>Request Status</th>
+                                                        <th>Comments</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr class="even pointer" ng-repeat="item in vm.WorkFlowHistory">
+                                                        <td class="">{{item.CurrentUser}}</td>
+                                                        <td class="">{{item.CreatedOn | date:'dd-MMM-yyyy'}}</td>
+                                                        <td class="">{{item.LogDescription}}</td>
+                                                        <td class="">{{item.Remarks}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel panel-default">
+                                    <div class="panel-body">
+                                        <div class="form-group">
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Approver Comments: <span class="text-danger">*</span></label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <textarea rows="3" ng-model="sDataObject.Comments"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="ln_solid"></div>
+                        <div class="form-group">
+                            <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+                                <button type="button" id="btnExportToExcel" ng-click="vm.ExporttoExcel_FiDetails()" style="visibility:hidden" class="btn btn-success">Export To Excel</button>
+                                <button type="button" ng-click="vm.ApproveFacilityRequest()" class="btn btn-success">Approve</button>
+                                <button type="button" ng-click="vm.RejectFacilityRequest()" class="btn btn-warning">Reject</button>
+                                <button type="button" class="btn btn-primary" ng-click="vm.closeCurrentTab()">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

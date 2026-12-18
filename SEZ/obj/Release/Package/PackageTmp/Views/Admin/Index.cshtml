@@ -1,0 +1,148 @@
+﻿
+@{
+    ViewBag.Title = "SAP Staging Adminstrator";
+    Layout = null;
+}
+
+<div Class="" ng-controller="ManageStagingCtrl as vm">
+    <div class="page-title">
+        <div class="title_left">
+            <h3>Manage SAP Staging Data </h3>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <br />
+                        <div class="labelfont form-horizontal form-label-left input_mask">
+                            <!-- Accordion -->
+                            <div class="panel-group" id="accordion">
+                                <div class="panel">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true">
+                                                <a>Common for all workflow's</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseOne" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="col-md-4 col-sm-4 col-xs-4">
+                                                        <button ng-click="vm.ReloadContries()" class="btn btn-block btn-success">Countries</button>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-xs-4">
+                                                        <button class="btn btn-block btn-success" ng-click="vm.ReloadState()">States</button>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-xs-4">
+                                                        <button class="btn btn-block btn-success" ng-click="vm.ReloadCompanies()" >Companies</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="true">
+                                                <a>Vendor Master Creation Workflow</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseTwo" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="col-md-4 col-sm-4 col-xs-4">
+                                                        <button class="btn btn-block btn-success" ng-click="vm.ReloadVendorAccGrp()">Vendor account group's</button>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-xs-4">
+                                                        <button class="btn btn-block btn-success" ng-click="vm.ReloadPurchaseOrg()">Purchase Organisation's</button>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-xs-4">
+                                                        <button class="btn btn-block btn-success" ng-click="vm.ReloadPlants()">Plant's</button>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-xs-4">
+                                                        <button class="btn btn-block btn-success" ng-click="vm.ReloadVendorSchema()">Vendor Schema's</button>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-xs-4">
+                                                        <button class="btn btn-block btn-success" ng-click="vm.ReloadPaymentTerms()">Payment term's</button>
+                                                    </div>
+                                                    <div class="col-md-4 col-sm-4 col-xs-4">
+                                                        <button class="btn btn-block btn-success" ng-click="vm.ReloadCurrency()">Currencies</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="true">
+                                                <a>Facility Indent Form - VPN Report</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseThree" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="row">
+                                                    <div class="col-sm-3">
+                                                        <div class="form-group">
+                                                            <label>Start Date</label>
+                                                            <div class="input-group" style="margin-bottom:0px !important">
+                                                                <input type="text"
+                                                                       name="StartDate"
+                                                                       class="form-control"
+                                                                       min-date="postDatePickerDataCon.minDate.minDate"
+                                                                       max-date="postDatePickerDataCon.maxDate.maxDate"
+                                                                       uib-datepicker-popup="{{postDatePickerDataCon.format}}"
+                                                                       ng-model="vm.StartDate"
+                                                                       is-open="vm.IsStartDateTimeOpen"
+                                                                       close-text="Close"
+                                                                       show-button-bar="false"
+                                                                       disabled />
+                                                                <span class="input-group-btn">
+                                                                    <button type="button" class="btn btn-default btn-calendar"
+                                                                            ng-click="OpenDatePicker(vm.IsStartDateTimeOpen,'Start',$event)">
+                                                                        <i class="glyphicon glyphicon-calendar"></i>
+                                                                    </button>
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-3">
+                                                        <div class="form-group">
+                                                            <label>End Date</label>
+                                                            <div class="input-group" style="margin-bottom:0px !important">
+                                                                <input type="text"
+                                                                       name="EndDate"
+                                                                       class="form-control"
+                                                                       min-date="postDatePickerDataCon.minDate.minDate"
+                                                                       max-date="postDatePickerDataCon.maxDate.maxDate"
+                                                                       uib-datepicker-popup="{{postDatePickerDataCon.format}}"
+                                                                       ng-model="vm.EndDate"
+                                                                       is-open="vm.IsEndDateTimeOpen"
+                                                                       close-text="Close"
+                                                                       show-button-bar="false"
+                                                                       disabled />
+                                                                <span class="input-group-btn">
+                                                                    <button type="button" class="btn btn-default btn-calendar"
+                                                                            ng-click="OpenDatePicker(vm.IsEndDateTimeOpen,'End',$event)">
+                                                                        <i class="glyphicon glyphicon-calendar"></i>
+                                                                    </button>
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm3">
+                                                        <button on-click="vm.Download"></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

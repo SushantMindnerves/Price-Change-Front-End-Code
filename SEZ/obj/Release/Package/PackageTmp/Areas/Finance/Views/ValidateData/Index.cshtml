@@ -1,0 +1,308 @@
+﻿
+@{
+    ViewBag.Title = "Validate Data";
+    Layout = null;
+}
+<div class="" ng-controller="ValidateApiController as vm">
+    <style>
+        .modal-open .modal {
+            pointer-events: all !important;
+        }
+
+        .dyn-height {
+            max-height: 450px;
+            overflow-y: scroll;
+        }
+
+        .label-desc {
+            display: block;
+        }
+
+        .d-none {
+            display: none;
+        }
+
+        .verified {
+            border: 1px solid #19b35c;
+        }
+    </style>
+    <div class="page-title">
+        <div class="title_left">
+            <h3>KYC Data Validation</h3>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-md-6 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <br />
+                    <form name="ValidateAPIPAN">
+                        <div class="labelfont form-horizontal form-label-left input_mask">
+                            <div class="panel-group" id="accordion">
+                                <div class="panel">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapsePan" aria-expanded="true">
+                                                <a>Verify PAN</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapsePan1" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-3 col-sm-3 col-xs-12">PAN Number: <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                            <input type="text" id="vpanno" ng-model="sDataObject.PanNo" class="form-control" maxlength="10" uppercased />
+                                                        </div>
+                                                        <div class="col-md-5 col-sm-5 col-xs-12">
+                                                            <button type="button" ng-click="vm.VerifyORValidatePanAPI(sDataObject.PanNo)" class="btn-success">Verify</button>
+                                                            <button type="button" ng-click="vm.EnablePan()" class="btn-primary">Reset</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <br />
+                    <form name="ValidateAPIBank">
+                        <div class="labelfont form-horizontal form-label-left input_mask">
+                            <div class="panel-group" id="accordion">
+                                <div class="panel">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseBank" aria-expanded="true">
+                                                <a>Verify Bank</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseBank1" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-3 col-sm-3 col-xs-12">Payee's Account No: <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                            <input type="text" id="vbankaccno" ng-disabled="vm.disabledAccNoFlag" ng-model="sDataObject.PayeeAccNo" class="form-control" maxlength="30" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-3 col-sm-3 col-xs-12">Bank Key(IFSC Code): <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                            <input type="text" id="vbankkeyno" ng-model="sDataObject.BankKey" class="form-control" uppercased />
+                                                        </div>
+                                                        <div class="col-md-5 col-sm-5 col-xs-12">
+                                                            <button type="button" ng-click="vm.VerifyORValidateBank(sDataObject.PayeeAccNo,sDataObject.BankKey)" class="btn-success">Verify</button>
+                                                            <button type="button" ng-click="vm.EnableAccountNo()" class="btn-primary">Reset</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <br />
+                    <form name="ValidateAPICIN">
+                        <div class="labelfont form-horizontal form-label-left input_mask">
+                            <div class="panel-group" id="accordion">
+                                <div class="panel">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseCIN" aria-expanded="true">
+                                                <a>Verify CIN</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseCIN1" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-12 col-sm-12 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-3 col-sm-3 col-xs-12">
+                                                            Company CIN No:
+                                                            <span class="text-danger">*</span>
+                                                        </label>
+                                                        <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                            <input type="text" id="vcinno" ng-disabled="vm.disabledCINFlag" ng-model="sDataObject.CompCIN" class="form-control" />
+                                                        </div>
+                                                        <div class="col-md-5 col-sm-5 col-xs-12">
+                                                            <button type="button" ng-click="vm.VerifyORValidateCINNo(sDataObject.CompCIN)" class="btn-success">Verify</button>
+                                                            <button type="button" ng-click="vm.EnableCIN()" class="btn-primary">Reset</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <br />
+                    <form name="ValidateAPIGSTIN">
+                        <div class="labelfont form-horizontal form-label-left input_mask">
+                            <div class="panel-group" id="accordion">
+                                <div class="panel">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseGST" aria-expanded="true">
+                                                <a>Verify GSTIN</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseGST1" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-3 col-sm-3 col-xs-12">GST no: <span class="text-danger mandatory_asterisk d-none">*</span></label>
+                                                        <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                            <input type="text" id="vgstinno" ng-model="sDataObject.GstNo" class="form-control" uppercased />
+                                                        </div>
+                                                        <div class="col-md-5 col-sm-5 col-xs-12">
+                                                            <button type="button" ng-click="vm.VerifyORValidateGstinAPI(sDataObject.GstNo)" class="btn-success">Verify</button>
+                                                            <button type="button" ng-click="vm.EnableGSTINNO()" class="btn-primary">Reset</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <br />
+                    <form name="VendorValidateForm">
+                        <div class="labelfont form-horizontal form-label-left input_mask">
+                            <div class="panel-group" id="accordion">
+                                <div class="panel">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseNine" aria-expanded="true">
+                                                <a>Verified Government Data</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseNine" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <table class="table table-bordered responsive-utilities jambo_table bulk_action">
+                                                    <thead>
+                                                        <tr class="headings">
+                                                            <th class="column-title">Sr. No</th>
+                                                            <th class="column-title" style="text-align: center">Particulars</th>
+                                                            <th class="column-title" style="text-align: center">Details</th>
+                                                            <th class="column-title" colspan=4>Output From Government Data</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="even pointer">
+                                                            <td class="clstd">1</td>
+                                                            <td class="clstd">PAN</td>
+                                                            <td class="clstd" style="text-align: center;padding-top:3% !important" rowspan="3">{{sDataObject.PanNo}}</td>
+                                                            <td class="clstd" style="text-align: center" colspan="4">{{sDataObject.VerifiedPanName}}</td>
+                                                        </tr>
+                                                        <tr class="even pointer">
+                                                            <td class="clstd">2</td>
+                                                            <td class="clstd">If Specified Person as per IT (Industry Type)</td>
+                                                            <td class="clstd" style="text-align: center" colspan="4"><span ng-show="sDataObject.TDSComplience=='Y'">({{sDataObject.TDSComplience}})Higher TDS Rate</span><span ng-show="sDataObject.TDSComplience=='N'">({{sDataObject.TDSComplience}})Normal TDS Rate</span></td>
+                                                        </tr>
+                                                        <tr class="even pointer">
+                                                            <td class="clstd">3</td>
+                                                            <td class="clstd">Aadhar Seeding Status</td>
+                                                            <td class="clstd" style="text-align: center" colspan="5"><span ng-show="sDataObject.AdharSeedingStatus=='Y'">Valid & Operative</span><span ng-show="sDataObject.AdharSeedingStatus=='R'">Valid & Inoperative</span><span ng-show="sDataObject.AdharSeedingStatus=='NA'">Not Applicable</span></td>
+                                                        </tr>
+                                                        <tr class="even pointer">
+                                                            <td class="clstd" rowspan=2>4</td>
+                                                            <td class="clstd" rowspan=2>Company CIN no.</td>
+                                                            <td class="clstd" style="text-align: center;padding-top:3% !important" rowspan=2>{{sDataObject.CompCIN}}</td>
+                                                            <td class="clstd">
+                                                                Name
+                                                            </td>
+                                                            <td class="clstd">
+                                                                Date of last AGM
+                                                            </td>
+                                                            <td class="clstd">
+                                                                Date of Balance Sheet
+
+                                                            </td>
+                                                            <td class="clstd">
+                                                                Company Status(for e filing)
+                                                            </td>
+
+                                                        </tr>
+                                                        <tr class="even pointer">
+                                                            <td class="clstd">
+                                                                {{sDataObject.NameOfTheCompany}}
+                                                            </td>
+                                                            <td class="clstd">
+                                                                {{sDataObject.DateOfLastAgm}}
+                                                            </td>
+                                                            <td class="clstd">
+                                                                {{sDataObject.DateOfBalancesheet}}
+
+                                                            </td>
+                                                            <td class="clstd">
+                                                                {{sDataObject.EFillingStatus}}
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="even pointer">
+                                                            <td class="clstd">5</td>
+                                                            <td class="clstd">GST Trade Name</td>
+                                                            <td class="clstd" style="text-align: center;padding-top:3% !important" rowspan="2">{{sDataObject.GstNo}}</td>
+                                                            <td class="clstd" style="text-align: center" colspan="4">{{sDataObject.GstTradeName}}</td>
+                                                        </tr>
+                                                        <tr class="even pointer">
+                                                            <td class="clstd">6</td>
+                                                            <td class="clstd">Is IRN Applicable(E-Invoice)</td>
+                                                            <td class="clstd" style="text-align: center" colspan="4"><span ng-show="sDataObject.EInvoiceStatus=='No'|| sDataObject.EInvoiceStatus=='Yes'">E-Invoice <span ng-show="sDataObject.EInvoiceStatus=='No'">Not</span> Applicable</span></td>
+                                                        </tr>
+                                                        <tr class="even pointer">
+                                                            <td class="clstd" rowspan=2>7</td>
+                                                            <td class="clstd" rowspan=2>Beneficiary  Account Details</td>
+                                                            <td class="clstd" style="text-align: center">{{sDataObject.PayeeAccNo}}</td>
+                                                            <td class="clstd" style="text-align: center" colspan="4" rowspan=2>{{sDataObject.NameAtBank}}</td>
+                                                        </tr>
+                                                        <tr class="even pointer">
+                                                            <td class="clstd" style="text-align: center">{{sDataObject.BankKey}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+ </div>

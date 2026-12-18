@@ -1,0 +1,461 @@
+﻿@{
+    ViewBag.Title = "Instance";
+    Layout = null;
+}
+
+<div class="" ng-controller="VendorBUInstance as vm">
+    <style>
+        .modal-open .modal {
+            pointer-events: all !important;
+        }
+
+        .dyn-height {
+            max-height: 450px;
+            overflow-y: scroll;
+        }
+
+        .label-desc {
+            display: block;
+        }
+
+        .d-none {
+            display: none;
+        }
+
+        .labelfont {
+            color: black;
+        }
+        input[type="checkbox"] {
+            position: relative;
+            pointer-events: none;
+        }
+        input[type="radio"] {
+            position: relative;
+            pointer-events: none;
+        } 
+        
+    </style>
+
+
+
+
+
+
+    <div class="page-title">
+        <div class="title_left">
+            <h3>Vendor Master Block/Unblock</h3>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <br />
+                    <form name="VendorMasterForm">
+                        <div class="labelfont form-horizontal form-label-left input_mask">
+                            <!-- Accordion -->
+                            <div class="panel-group" id="accordion">
+                                <div class="panel">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true">
+                                                <a>Select Workflow</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseOne" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-12 col-sm-12 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-4 col-sm-4 col-xs-6">
+                                                            Select Request Category : <span class="text-danger">*</span>
+                                                            <small class="label-desc">(Please select the category under which you are going to create the vendor block and unblock request.)  </small>
+                                                        </label>
+                                                        <div class="clrPadding col-md-8 col-sm-8 col-xs-12">
+                                                            <div class="clrPadding col-md-12 col-sm-12 col-xs-12">
+                                                                <input type="radio" id="cat1"  ng-checked="vm.HideShowRequestApproval()" ng-model="sDataObject.Category" ng-value="'Block'" title="Block" /> <label style="pointer-events:none" for="cat1">Vendor Block</label>
+                                                                <input type="radio" id="cat2"  ng-checked="vm.HideShowRequestApproval()" ng-model="sDataObject.Category" ng-value="'Unblock'" title="Unblock" /> <label style="pointer-events:none" for="cat2">Vendor Unblock</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-12 col-sm-12 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-4 col-sm-4 col-xs-6">
+                                                            Company Code :<span class="text-danger">*</span>
+                                                        </label>
+                                                        <div class="clrPadding col-md-8 col-sm-8 col-xs-12">
+                                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                                <div class="input-group VenMst">
+                                                                    <input type="text" ng-model="sDataObject.CompanyCode" class="form-control" readonly="readonly" />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="panel panel-default panel-readonly" style="pointer-events:none">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="true">
+                                                <a>Selection Screen</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseTwo" class="panel-collapse collapse in panel-readonly">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-3 col-sm-3 col-xs-12">Initiated By: <span class="text-danger">*</span> </label>
+                                                        <div class="clrPadding col-md-9 col-sm-9 col-xs-12">
+                                                            <div class="input-group VenMst">
+                                                                <input type="text" ng-model="sDataObject.CreatedBy" class="form-control" readonly="readonly" />
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-3 col-sm-3 col-xs-12">Vertical: <span class="text-danger">*</span></label>
+                                                        <div class="col-md-9 col-sm-9 col-xs-12">
+                                                            <select class="form-control"
+                                                                    ng-model="sDataObject.VerticalId"
+                                                                    ng-options="item.VerticalId as item.VerticalName for item in VerticalTypes" readonly="readonly">
+                                                                <option value="" disabled>--Select--</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div id="subvert" class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-3 col-sm-3 col-xs-12">Sub Vertical: <span class="text-danger">*</span></label>
+                                                        <div class="col-md-9 col-sm-9 col-xs-12">
+                                                            <select class="form-control"
+                                                                    ng-model="sDataObject.SubVerticalId"
+                                                                    ng-options="item.VerticalId as item.SubVerticalName for item in SubVertical" readonly="readonly">
+                                                                <option value="" disabled>--Select--</option>
+                                                            </select>
+
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-12 col-sm-12 col-xs-12">
+                                                        <small style="color:red" class="label-desc">Note (I)- In selection Screen above vendor code field information should appear “Selection maybe done by either of Vendor Code or PAN No or GSTN NO”.</small>
+                                                    </div>
+                                                    <div class="clrPadding col-md-12 col-sm-12 col-xs-12">
+                                                        <small style="color:red" class="label-desc">Note (II)- “Multiple selection permitted-(Max 25 No’s) In either of the selection fields. Simply copy from excel column & paste in respective selection box”.</small>
+                                                    </div>
+
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-3 col-sm-3 col-xs-12">Vendor Code: <span class="text-danger">*</span> </label>
+                                                        <div class="clrPadding col-md-9 col-sm-9 col-xs-12">
+                                                            @*<div class="input-group VenMst">*@
+                                                            @*<input type="text" ng-model="sDataObject.VendorCode" class="form-control" readonly="readonly" />*@
+                                                            <textarea ng-model="sDataObject.VendorCode" disabled="disabled"></textarea>
+
+                                                            @*</div>*@
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-3 col-sm-3 col-xs-12">PAN No: <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-9 col-sm-9 col-xs-12">
+                                                            @*<div class="input-group VenMst">
+                                <input type="text" ng-model="sDataObject.PanNo" class="form-control" readonly="readonly" />
+                            </div>*@
+                                                            <textarea ng-model="sDataObject.PanNo" disabled="disabled"></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-3 col-sm-3 col-xs-12">GSTN: <span class="text-danger">*</span></label>
+                                                        <div class="clrPadding col-md-9 col-sm-9 col-xs-12">
+                                                            @*<div class="input-group VenMst">
+                                <input type="text" ng-model="sDataObject.GSTN" class="form-control" readonly="readonly" />
+                            </div>*@
+                                                            <textarea ng-model="sDataObject.GSTN" disabled="disabled"></textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+
+                                                    <div id="resondiv" class="clrPadding col-md-8 col-sm-8 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-2 col-sm-2 col-xs-12">Reason For {{sDataObject.Category}}: <span class="text-danger">*</span></label>
+                                                        <div class="col-md-10 col-sm-10 col-xs-12">
+                                                            <div class="col-md-6">
+                                                                <input type="checkbox" ng-model="sDataObject.One" />
+                                                                <span style="margin-left:5px">{{sDataObject.ReasonOne}}</span>
+
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <input type="checkbox" ng-model="sDataObject.Two" />
+                                                                <span style="margin-left:5px">{{sDataObject.ReasonTwo}}</span>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <input type="checkbox" ng-model="sDataObject.Three" />
+                                                                <span style="margin-left:5px">{{sDataObject.ReasonThree}}</span>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <input type="checkbox" ng-model="sDataObject.Four" />
+                                                                <span style="margin-left:5px">{{sDataObject.ReasonFour}}</span>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <input type="checkbox" ng-hide="sDataObject.Category=='Block'?true:false" ng-change="vm.GetApproversDetails('Five')" ng-model="sDataObject.Five" />
+                                                                <span ng-hide="sDataObject.Category=='Block'?true:false" style="margin-left:5px">{{sDataObject.ReasonFive}} (Before launch of this Application)</span>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                            <button type="button" disabled="disabled" class="btn btn-primary">Search</button>
+                                                            <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="panel panel-default">
+                                            <div class="panel-heading mousecursor">
+                                                <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="true">
+                                                    <a>Select to {{sDataObject.Category}}</a>
+                                                </div>
+                                            </div>
+                                            <div id="collapseThree" class="panel-collapse collapse in">
+                                                <div class="panel-body" style="pointer-events:none">
+                                                    <table class="table table-striped table-bordered responsive-utilities jambo_table bulk_action" disabled>
+                                                        <thead>
+                                                            <tr class="headings">
+                                                                <th colspan="7" class="column-title">Matching Vendor Details</th>
+                                                                <th colspan="4" class="column-title">{{sDataObject.Category}} Status</th>
+                                                            </tr>
+                                                            <tr class="headings">
+                                                                <th class="column-title">Select to {{sDataObject.Category}}</th>
+                                                                <th class="column-title">Vendor Code</th>
+                                                                <th class="column-title">Name</th>
+                                                                <th class="column-title">Company</th>
+                                                                <th class="column-title">State</th>
+                                                                <th class="column-title">GSTN</th>
+                                                                <th class="column-title">PAN</th>
+                                                                <th class="column-title">{{sDataObject.Category}} For All Transaction Except Payment</th>
+                                                                <th class="column-title">{{sDataObject.Category}} For Payment Only</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr class="even pointer" ng-repeat="sValue in lstVBUDet track by $index" ng-on-finish-render>
+                                                                <td class="clstd">
+                                                                    <div class="error">
+                                                                        <input type="checkbox"
+                                                                               ng-model="sValue.IsSelected">
+                                                                    </div>
+                                                                </td>
+                                                                <td class="clstd">
+                                                                    {{sValue.VendorCode}}
+                                                                </td>
+                                                                <td class="clstd">
+                                                                    {{sValue.VendorName}}
+                                                                </td>
+                                                                <td class="clstd">
+                                                                    {{sValue.CompanyCode}}
+                                                                </td>
+                                                                <td class="clstd">
+                                                                    {{sValue.State}}
+                                                                </td>
+                                                                <td class="clstd">
+                                                                    {{sValue.GSTN}}
+                                                                </td>
+                                                                <td class="clstd">
+                                                                    {{sValue.PAN}}
+                                                                </td>
+                                                                <td ng-if="sValue.BlockForAll!=sValue.BlockForAllO" class="clstd" ng-style="{background:'yellow'}">
+                                                                    <div class="error panel-readonly">
+                                                                        <input type="checkbox"
+                                                                               ng-true-value="true"
+                                                                               ng-false-value="false"
+                                                                               ng-model="sValue.BlockForAll">
+                                                                    </div>
+                                                                </td>
+
+                                                                <td ng-if="sValue.BlockForAll==sValue.BlockForAllO" class="clstd">
+                                                                    <div class="error panel-readonly">
+                                                                        <input type="checkbox"
+                                                                               ng-true-value="true"
+                                                                               ng-false-value="false"
+                                                                               ng-model="sValue.BlockForAll">
+                                                                    </div>
+                                                                </td>
+
+                                                                <td ng-if="sValue.BlockForPayment!=sValue.BlockForPaymentO" class="clstd" ng-style="{background:'yellow'}">
+                                                                    <div class="error">
+                                                                        <input type="checkbox"
+                                                                               ng-true-value="true"
+                                                                               ng-false-value="false"
+                                                                               ng-model="sValue.BlockForPayment">
+                                                                    </div>
+                                                                </td>
+                                                                <td ng-if="sValue.BlockForPayment==sValue.BlockForPaymentO" class="clstd">
+                                                                    <div class="error">
+                                                                        <input type="checkbox"
+                                                                               ng-true-value="true"
+                                                                               ng-false-value="false"
+                                                                               ng-model="sValue.BlockForPayment">
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @*<div class="panel panel-default">
+                                    <div class="panel-heading mousecursor">
+                                        <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="true">
+                                            <a>Vendor Status other than above -  matching with PAN details across company code </a>
+                                        </div>
+                                    </div>
+                                    <div id="collapseFour" class="panel-collapse collapse in">
+                <div class="panel-body">
+                    <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                        <thead>
+                            <tr class="headings">
+                                <th class="column-title">Vendor Code</th>
+                                <th class="column-title">Name</th>
+                                <th class="column-title">Company</th>
+                                <th class="column-title">State</th>
+                                <th class="column-title">GSTN</th>
+                                <th class="column-title">PAN</th>
+                                <th class="column-title">Block For All</th>
+                                <th class="column-title">Block For Payment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="even pointer" ng-repeat="sValue in lstVBUFiDet track by $index" ng-on-finish-render>
+                                <td class="clstd">
+                                    {{sValue.VendorCode}}
+                                </td>
+                                <td class="clstd">
+                                    {{sValue.VendorName}}
+                                </td>
+                                <td class="clstd">
+                                    {{sValue.CompanyCode}}
+                                </td>
+                                <td class="clstd">
+                                    {{sValue.State}}
+                                </td>
+                                <td class="clstd">
+                                    {{sValue.GSTN}}
+                                </td>
+                                <td class="clstd">
+                                    {{sValue.PAN}}
+                                </td>
+                                <td class="clstd">
+                                    {{sValue.BlockForAll}}
+                                </td>
+                                <td class="clstd">
+                                    {{sValue.BlockForPayment}}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+                                <div class="panel panel-default">
+        <div class="panel-heading mousecursor">
+            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseFive" aria-expanded="true">
+                <a>Approval Matrix</a>
+            </div>
+        </div>
+        <div id="collapseFive" class="panel-collapse collapse in">
+            <div class="panel-body">
+                <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                    <thead>
+                        <tr class="headings">
+                            <th class="column-title">Approver Name</th>
+                            <th class="column-title">Domain</th>
+                            <th class="column-title">Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="even pointer" ng-repeat="aValue in Approvers" ng-on-finish-render>
+                            <td class="clstd">
+                                {{aValue.Name}}
+                            </td>
+                            <td class="clstd">
+                                {{aValue.Domain}}
+                            </td>
+                            <td class="clstd">
+                                {{aValue.Email}}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+                                </div>*@
+                                        <div class="panel panel-default">
+                                            <div class="panel-heading mousecursor" style="background-color:#eeeeee;">
+                                                <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapsefour" aria-expanded="true">
+                                                    <a>Approval History</a>
+                                                </div>
+
+                                            </div>
+                                            <div id="collapsefour" class="panel-collapse collapse in">
+                                                <div class="panel-body">
+                                                    <div>
+                                                        <table id="ApprovalHistory" class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                            <thead>
+                                                                <tr class="headings">
+                                                                    <th class="column-title">Status </th>
+                                                                    <th class="column-title">Domain Id</th>
+                                                                    <th class="column-title">Action</th>
+                                                                    <th class="column-title">Remark </th>
+                                                                    <th class="column-title">Created On</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="even pointer" ng-repeat="sValue_ApprovalHistory in WorkFlowHistory">
+                                                                    <td>{{sValue_ApprovalHistory.Status}}</td>
+                                                                    <td>{{sValue_ApprovalHistory.EmpName}}</td>
+                                                                    <td>{{sValue_ApprovalHistory.RequestType}}</td>
+                                                                    <td>{{sValue_ApprovalHistory.Remarks}}</td>
+                                                                    <td>{{sValue_ApprovalHistory.CreatedOn }}</td>
+                                                                </tr>
+                                                            </tbody>
+
+                                                        </table>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ln_solid"></div>
+                                        <div class="form-group">
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Attachment: <span class="text-danger">*</span></label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <table>
+                                                        <tr ng-repeat="item in vm.AttachedDocs | filter: FileFilter('VBUAttachcopy')">
+                                                            <td><a href="#" ng-click="$event.preventDefault();vm.DownloadAttach(item.AttchId);" target="_blank">{{item.AttchDocName}}</a></td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>                                           
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+                                                <button type="button" ng-click="vm.redirectToInstance()" class="btn btn-primary">Cancel</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

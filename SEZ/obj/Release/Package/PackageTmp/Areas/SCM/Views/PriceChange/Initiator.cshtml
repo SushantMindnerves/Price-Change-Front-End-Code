@@ -1,0 +1,1043 @@
+﻿
+@{
+    ViewBag.Title = "Initiator";
+    Layout = null;
+}
+
+<div class="" ng-controller="PriceChangeControllerInitiator as PC">
+    <style>
+        .modal-open .modal {
+            pointer-events: all !important;
+        }
+
+        .dyn-height {
+            max-height: 450px;
+            overflow-y: scroll;
+        }
+    </style>
+
+    <div class="page-title">
+        <div class="title_left">
+            <h3>Price Change </h3>
+            <br />
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <br />
+                    <div class="labelfont form-horizontal form-label-left input_mask">
+
+                        @* Selection Div *@
+                        @*<div class="panel panel-default" id="">
+                                <div class="panel-heading mousecursor" style="background-color:#eeeeee;">
+                                    <div id="glheader" class="panel-title">
+                                        <a>Please Select Price Change Type :</a>
+                                    </div>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12">
+                                            <div class="clrPadding col-md-3 col-sm-3 col-xs-3 ">
+                                            </div>
+                                            <div class="clrPadding col-md-3 col-sm-3 col-xs-3 ">
+                                                <input type="radio" name="Category" id="rbNacelle" disabled /> <label for="cat1">Nacelle</label>
+                                            </div>
+                                            <div class="clrPadding col-md-3 col-sm-3 col-xs-3">
+                                                <input type="radio" name="Category" id="rbPanel" disabled /> <label for="cat1">Panel</label>
+                                            </div>
+                                            <div class="clrPadding col-md-3 col-sm-3 col-xs-3">
+                                                <input type="radio" name="Category" id="rbOMS" disabled /> <label for="cat1">OMS</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12">
+                                            <div class="clrPadding col-md-3 col-sm-3 col-xs-3">
+                                            </div>
+                                            <div class="clrPadding col-md-3 col-sm-3 col-xs-3">
+                                                <input type="radio" name="Category" id="rbTransfomer" disabled /> <label for="cat1">Transformer</label>
+                                            </div>
+                                            <div class="clrPadding col-md-3 col-sm-3 col-xs-3">
+                                                <input type="radio" name="Category" id="rbTower" disabled /> <label for="cat1">Tower</label>
+                                            </div>
+                                            <div class="clrPadding col-md-3 col-sm-3 col-xs-3">
+                                                <input type="radio" name="Category" id="rbBlade" disabled /> <label for="cat1">Blade</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12">
+                                            <div class="clrPadding col-md-3 col-sm-3 col-xs-3">
+                                            </div>
+                                            <div class="clrPadding col-md-9 col-sm-9 col-xs-9">
+                                                <input type="radio" name="Category" id="rbGenerator" disabled /> <label for="cat1">Generator</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>*@
+
+                        @* Necelle Div *@
+                        <div class="panel panel-default" id="divNecelle">
+                            <div class="panel-heading mousecursor" style="background-color:#eeeeee;">
+                                <div id="glheader" class="panel-title">
+                                    <a>Price Change Request : ({{RequestId}})</a>
+                                </div>
+                            </div>
+                            <div id="collapseOne" class="panel-collapse collapse in">
+                                <div class="panel-body">
+
+                                    <div id="divNecelleInformation">
+
+                                        <div class="form-group">
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Requestor: </label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <span> {{sDataObject.UserName}}  </span>
+                                                </div>
+                                            </div>
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Purchase Organisation: <span class="text-danger">*</span> </label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <select class="form-control" disabled>
+                                                        <option value="0" label={{sDataObject.PurchaseOrg}}></option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="form-group">
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Company: </label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <span> {{sDataObject.CompName}}  </span>
+                                                </div>
+                                            </div>
+
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Plant: </label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <select class="form-control" disabled>
+                                                        <option value="0" label={{sDataObject.PlantName}}></option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Request For: <span class="text-danger">*</span> </label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <input type="radio" name="RequestFor" id="rbPriceIncrease" disabled /> <label for="cat1">Price Increase</label>
+                                                    <input type="radio" name="RequestFor" id="rbPriceDecrease" disabled /> <label for="cat1">Price Decrease</label>
+                                                    <input type="radio" name="RequestFor" id="rbPriceExtension" disabled /> <label for="cat1">Price Extension</label>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Vendor: <span class="text-danger">*</span> </label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <div class="input-group VenMst">
+                                                        <input ng-model="sDataObject.VendorName" class="form-control" type="text" disabled>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="panel panel-default" ng-hide="initiator" id="divAddApproval">
+                                            <div class="panel-heading mousecursor">
+                                                <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseSix" aria-expanded="true">
+                                                    <a>Materials Added</a>
+                                                </div>
+                                            </div>
+                                            <div id="collapseSix" class="panel-collapse collapse in">
+                                                <div class="panel-body">
+                                                    <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                        <thead>
+                                                            <tr class="headings">
+                                                                <th class="column-title">SR.NO  </th>
+                                                                <th class="column-title width17">PURCHASE ORG  </th>
+                                                                <th class="column-title">PLANT </th>
+                                                                <th class="column-title">MATERIAL DETAILS   </th>
+                                                                <th class="column-title">VENDOR DETAILS </th>
+                                                                <th class="column-title" style="display:none">MaterialId </th>
+                                                                <th class="column-title">ACTION </th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr class="even pointer" ng-repeat="AddAppr in MaterialList track by $index">
+                                                                <td>
+                                                                    {{$index+1}}
+                                                                </td>
+                                                                <td>
+                                                                    {{AddAppr.PurchageOrgName}}
+                                                                </td>
+                                                                <td>
+                                                                    {{AddAppr.PlantName}}
+                                                                </td>
+                                                                <td>
+                                                                    {{AddAppr.MaterialName}}
+                                                                </td>
+                                                                <td>
+                                                                    {{AddAppr.VendorName}}
+                                                                </td>
+                                                                <td style="display:none">
+                                                                    {{AddAppr.MaterialId}}
+                                                                </td>
+                                                                <td><input type="submit" value="Click Here to View Details" ng-click="PC.ShowMaterialDetails(AddAppr.MaterialId)" /></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="ln_solid" id="divLineRequestFor"></div>
+                                        <div class="panel panel-default" ng-hide="initiator" id="divAddRequestFor" style="display:none">
+                                            <div class="panel-heading mousecursor">
+                                                <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseRequestFor" aria-expanded="true">
+                                                    <a>Request For {{sDataObject.rbRequestFor}}</a>
+                                                </div>
+                                            </div>
+                                            <div id="collapseRequestFor" class="panel-collapse collapse in">
+                                                <div class="panel-body">
+                                                    <div class="form-group">
+                                                        <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                            <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                <thead>
+                                                                    <tr class="headings">
+                                                                        <th class="column-title text-center">Material Code </th>
+                                                                        <th class="column-title text-center">Description </th>
+                                                                        <th class="column-title text-center">UOM </th>
+                                                                        <th class="column-title text-center">Currency </th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="even pointer">
+                                                                        <td>
+                                                                            <select class="form-control" disabled>
+                                                                                <option value="0" label={{sDataObject.MaterialName}}></option>
+                                                                            </select>
+                                                                        </td>
+                                                                        <td>{{sDataObject.Description}}</td>
+                                                                        <td>{{sDataObject.UOM}}</td>
+                                                                        <td>{{sDataObject.Currency}}</td>
+                                                                    </tr>
+
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                        <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                            <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12 text">&nbsp;&nbsp;Reason for price change: <span class="text-danger">*</span> </label>
+                                                            <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                <textarea ng-model="sDataObject.ReasonPriceChange" rows="3" type="text" disabled></textarea>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                            <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                <thead>
+                                                                    <tr class="headings">
+                                                                        <th class="column-title text-center">Header</th>
+                                                                        <th class="column-title text-center">Current</th>
+                                                                        <th class="column-title text-center">Vendor Requested </th>
+                                                                        <th class="column-title text-center">Buyer Recommended </th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="even pointer">
+                                                                        <td>
+                                                                            <label class="clrPadding control-label">Basic Price : </label>
+                                                                        </td>
+                                                                        <td>{{sDataObject.BPCurrent}}</td>
+                                                                        <td><input type="text" ng-model="sDataObject.BPVendorRequested" class="form-control" disabled /></td>
+                                                                        <td><input type="text" ng-model="sDataObject.BPBuyerRecommended" class="form-control" disabled /></td>
+                                                                    </tr>
+                                                                    <tr class="even pointer">
+                                                                        <td>
+                                                                            <label class="clrPadding control-label">Per Quantity : </label>
+                                                                        </td>
+                                                                        <td>{{sDataObject.PQCurrent}}</td>
+                                                                        <td><input type="text" ng-model="sDataObject.PQVendorRequested" class="form-control" disabled /></td>
+                                                                        <td><input type="text" ng-model="sDataObject.PQBuyerRecommended" class="form-control" disabled /></td>
+                                                                    </tr>
+                                                                    <tr class="even pointer">
+                                                                        <td>
+                                                                            <label class="clrPadding control-label">Payment Term : </label>
+                                                                        </td>
+                                                                        <td>{{sDataObject.PTCurrent}}</td>
+                                                                        <td>
+                                                                            <select class="form-control" disabled>
+                                                                                <option value="0" label={{sDataObject.PTVendorRequested}}></option>
+                                                                            </select>
+                                                                        </td>
+                                                                        <td>
+
+                                                                            <select class="form-control" disabled>
+                                                                                <option value="0" label={{sDataObject.PTBuyerRecommended}}></option>
+                                                                            </select>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="even pointer">
+                                                                        <td>
+                                                                            <label class="clrPadding control-label">Freight Term : </label>
+                                                                        </td>
+                                                                        <td>{{sDataObject.FTCurrent}}</td>
+                                                                        <td>
+                                                                            <select class="form-control" disabled>
+                                                                                <option value="0" label={{sDataObject.FTVendorRequested}}></option>
+                                                                            </select>
+                                                                        </td>
+                                                                        <td>
+                                                                            <select class="form-control" disabled>
+                                                                                <option value="0" label={{sDataObject.FTBuyerRecommended}}></option>
+                                                                            </select>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="even pointer">
+                                                                        <td colspan="2" align="center">
+                                                                            <label class="clrPadding control-label">Valid From : </label>
+                                                                        </td>
+
+                                                                        <td>
+                                                                            <input type="date" ng-model="sDataObject.ValidFromStart" class="form-control"  value="{{ date | date: 'dd/MM/yyyy' }}" disabled />
+                                                                        </td>
+                                                                        <td>
+                                                                            <input type="date" ng-model="sDataObject.ValidFromEnd" class="form-control"  value="{{ date | date: 'dd/MM/yyyy' }}" disabled />
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="even pointer">
+                                                                        <td colspan="2" align="center">
+                                                                            <label class="clrPadding control-label">Valid To : </label>
+                                                                        </td>
+
+                                                                        <td>
+                                                                            <input type="date" ng-model="sDataObject.ValidToStart" class="form-control"  value="{{ date | date: 'dd/MM/yyyy' }}" disabled />
+                                                                        </td>
+                                                                        <td>
+                                                                            <input type="date" ng-model="sDataObject.ValidToEnd" class="form-control"  value="{{ date | date: 'dd/MM/yyyy' }}" disabled />
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="even pointer">
+                                                                        <td colspan="2">
+                                                                            <label class="clrPadding control-label">% Change in Price : </label>
+                                                                        </td>
+                                                                        <td>
+                                                                            {{sDataObject.ChangeInPrice}}
+                                                                        </td>
+                                                                        <td>
+                                                                            {{sDataObject.CIPBuyerRecommended}}
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="even pointer">
+                                                                        <td>
+                                                                            <label class="clrPadding control-label">Applicable for Open PO: </label>
+                                                                        </td>
+                                                                        <td>
+                                                                            <select class="form-control"
+                                                                                    ng-model="sDataObject.RBApplicable">
+                                                                                <option value="">--Select--</option>
+                                                                                <option value="1">Yes</option>
+                                                                                <option value="2">No</option>
+                                                                            </select>
+                                                                        </td>
+                                                                        <td colspan="2">
+                                                                            <textarea ng-model="sDataObject.ApplicableForOpenPODesc" rows="3" type="text" disabled></textarea>
+
+                                                                        </td>
+
+                                                                    </tr>
+                                                                    <tr class="even pointer" id="divTowerSOBHeader">
+                                                                        <td colspan="2">
+                                                                            <table style="width:100%">
+                                                                                <tr>
+                                                                                    <td style="width:30%"><label class="clrPadding control-label">Budget SOB</label></td>
+                                                                                    <td style="width:30%"><label class="clrPadding control-label">Planned SOB</label></td>
+                                                                                    <td style="width:40%"><label class="clrPadding control-label">Model</label></td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                        <td colspan="2">
+                                                                            <table style="width:100%">
+                                                                                <tr>
+                                                                                    <td style="width:30%"><label class="clrPadding control-label">Quantity Per Turbine</label></td>
+                                                                                    <td style="width:30%"><label class="clrPadding control-label">COGS</label></td>
+                                                                                    <td style="width:40%"><label class="clrPadding control-label">COGS % Contribution to COGS</label></td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr class="even pointer" id="divTowerSOBData">
+                                                                        <td colspan="2">
+                                                                            <table style="width:100%">
+                                                                                <tr>
+                                                                                    <td style="width:30%"><input type="text" ng-model="sDataObject.BudgetSOB" class="form-control" disabled /></td>
+                                                                                    <td style="width:30%"><input type="text" ng-model="sDataObject.PlannedSOB" class="form-control" disabled /></td>
+                                                                                    <td style="width:40%"><input type="text" ng-model="sDataObject.Model" class="form-control" disabled /></td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                        <td colspan="2">
+                                                                            <table style="width:100%">
+                                                                                <tr>
+                                                                                    <td style="width:30%"><input type="text" ng-model="sDataObject.QntyPerTurbine" class="form-control" disabled /></td>
+                                                                                    <td style="width:30%"><input type="text" ng-model="sDataObject.COGS" class="form-control" disabled /></td>
+                                                                                    <td style="width:40%"><input type="text" ng-model="sDataObject.COGSContribution" class="form-control" disabled /></td>
+                                                                                </tr>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+
+
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                        <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                            <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                <thead>
+                                                                    <tr class="headings">
+                                                                        <th class="column-title text-center">Last Year Purchase Quantity </th>
+                                                                        <th class="column-title text-center">Budgeted Price For Material </th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="even pointer">
+                                                                        <td>
+                                                                            {{sDataObject.LYPurchasseQnty}}
+                                                                        </td>
+                                                                        <td><input type="text" ng-model="sDataObject.BPForMaterial" class="form-control" disabled /></td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                            <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                <thead>
+                                                                    <tr class="headings">
+                                                                        <th class="column-title text-center" id="divTowerPlannedQtyHeader">Planned Purchase Quantity For The Financial Year  </th>
+                                                                        <th class="column-title text-center">Exchange Rate  </th>
+                                                                        <th class="column-title text-center">IMPACT PER WTG  </th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="even pointer">
+                                                                        <td id="divTowerPlannedQtyData">
+                                                                            <input type="text" ng-model="sDataObject.PPQntyForFnYR" class="form-control" disabled />
+                                                                        </td>
+                                                                        <td style="text-align:center">{{sDataObject.ExchangeRate}}</td>
+                                                                        <td style="text-align:center">{{sDataObject.AMDueToRecommendedPrice}}</td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                            <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                <thead>
+                                                                    <tr class="headings">
+                                                                        <th class="column-title text-center" colspan="3">Enter commodity of material (like steel, aluminium etc..)   </th>
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="even pointer">
+                                                                        <td class="text-center"> <label class="clrPadding control-label">COMMODITY</label></td>
+                                                                        <td class="text-center"><label class="clrPadding control-label">CURRENCY </label></td>
+                                                                        <td class="text-center"><label class="clrPadding control-label">UOM</label></td>
+                                                                    </tr>
+                                                                    <tr class="even pointer">
+                                                                        <td><input type="text" ng-model="sDataObject.COMMODITY" class="form-control" disabled /></td>
+                                                                        <td><input type="text" ng-model="sDataObject.Commodity_Currency" class="form-control" disabled /></td>
+                                                                        <td><input type="text" ng-model="sDataObject.Commodity_UOM" class="form-control" disabled /></td>
+                                                                    </tr>
+                                                                    <tr class="even pointer">
+                                                                        <td class="text-center"> <label class="clrPadding control-label">Commodity Price base for Old price reference </label></td>
+                                                                        <td class="text-center"><label class="clrPadding control-label">Commodity Price base for new price reference  </label></td>
+                                                                        <td class="text-center"><label class="clrPadding control-label">% Price Change </label></td>
+                                                                    </tr>
+                                                                    <tr class="even pointer">
+                                                                        <td><input type="text" ng-model="sDataObject.CommodityOldPrice" class="form-control" disabled /></td>
+                                                                        <td><input type="text" ng-model="sDataObject.CommodityNewPrice" class="form-control" disabled /></td>
+                                                                        <td>{{sDataObject.PercentagePriceChange}}</td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                            <div id="PONumber_Initiator" style="display:none">
+
+                                                                <div>
+                                                                    <label for="optionalTextBox">Selected PO:</label>
+                                                                    <textarea id="optionalTextBox" ng-model="sDataObject.SelectedPOValues" rows="2" type="text" maxlength="200" disabled></textarea>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                            <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                <thead>
+                                                                    <tr class="headings">
+                                                                        <th class="column-title text-center">PRICE HISTORY DETAILS  </th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="even pointer">
+                                                                        <td>
+                                                                            <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                                <thead>
+                                                                                    <tr class="headings">
+                                                                                        <th class="column-title">Price</th>
+                                                                                        <th class="column-title width17">PER QUANTITY</th>
+                                                                                        <th class="column-title">UOM</th>
+                                                                                        <th class="column-title">Validity From </th>
+                                                                                        <th class="column-title">Validity To </th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+
+                                                                                    <tr class="even pointer" ng-repeat="sDataObject in PriceHistoryDetails">
+                                                                                        <td>
+                                                                                            {{sDataObject.PriceHistoryDescription}}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            {{sDataObject.PriceHistoryCurQTY}}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            {{sDataObject.PriceHistoryUOM}}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            {{sDataObject.PriceHistoryFromDate}}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            {{sDataObject.PriceHistoryTODate}}
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                        <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                            <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                <thead>
+                                                                    <tr class="headings">
+                                                                        <th class="column-title text-center">ALTERNATE VENDOR COMPARISON  </th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr class="even pointer">
+                                                                        <td>
+                                                                            <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                                <thead>
+                                                                                    <tr class="headings">
+                                                                                        <th class="column-title">Vendor</th>
+                                                                                        <th class="column-title width17">Plant</th>
+                                                                                        <th class="column-title">GR Quantity</th>
+                                                                                        <th class="column-title">Max Price </th>
+                                                                                        <th class="column-title">Min Price </th>
+                                                                                        <th class="column-title">Average Price </th>
+                                                                                        <th class="column-title">UOM </th>
+                                                                                        <th class="column-title">Material </th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    <tr class="even pointer" ng-repeat="altvendordetails in AlternateVendor">
+                                                                                        <td>
+                                                                                            {{altvendordetails.Alt_Vendor}}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            {{altvendordetails.Alt_Plant}}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            {{altvendordetails.Alt_GRQTY}}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            {{altvendordetails.Alt_MXPrice}}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            {{altvendordetails.Alt_MinPrice}}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            {{altvendordetails.Alt_AvgPrice}}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            {{altvendordetails.Alt_UOM}}
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            {{altvendordetails.Alt_Material}}
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </td>
+                                                                    </tr>
+
+                                                                </tbody>
+                                                            </table>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="panel panel-default" ng-hide="initiator" id="divCostBreakUp">
+                                                <div class="panel-heading mousecursor">
+                                                    <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseCostBreakUp" aria-expanded="true">
+                                                        <a>Cost Break Up</a>
+                                                    </div>
+                                                </div>
+                                                <div id="collapseCostBreakUp" class="panel-collapse collapse in">
+                                                    <div class="panel-body">
+                                                        <div class="form-group">
+                                                            <div class="clrPadding col-md-12 col-sm-12 col-xs-12">
+                                                                <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                    <thead>
+                                                                        <tr class="headings">
+                                                                            <th class="column-title text-center">HEADER</th>
+                                                                            <th class="column-title text-center">CURRENT PRICE </th>
+                                                                            <th class="column-title text-center">NEW/REQ. PRICE  </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr class="even pointer">
+                                                                            <td>
+                                                                                <label class="clrPadding control-label">Raw Material Cost:  </label>
+                                                                            </td>
+                                                                            <td><input type="text" ng-model="sDataObject.CPRawMaterialCost" class="form-control" disabled /></td>
+                                                                            <td>
+                                                                                <input type="text" ng-model="sDataObject.NRPRawMaterialCost" class="form-control" disabled />
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="even pointer">
+                                                                            <td>
+                                                                                <label class="clrPadding control-label">Manufacturing Cost:  </label>
+                                                                            </td>
+                                                                            <td><input type="text" ng-model="sDataObject.CPManufacturingCost" class="form-control" disabled /></td>
+                                                                            <td>
+                                                                                <input type="text" ng-model="sDataObject.NRPManufacturingCost" class="form-control" disabled />
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="even pointer">
+                                                                            <td>
+                                                                                <label class="clrPadding control-label">Logistics Cost:   </label>
+                                                                            </td>
+                                                                            <td><input type="text" ng-model="sDataObject.CPLogisticsCost" class="form-control" disabled /></td>
+                                                                            <td>
+                                                                                <input type="text" ng-model="sDataObject.NRPLogisticsCost" class="form-control" disabled />
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="even pointer">
+                                                                            <td>
+                                                                                <label class="clrPadding control-label">Packaging Cost:    </label>
+                                                                            </td>
+                                                                            <td><input type="text" ng-model="sDataObject.CPPackagingCost" class="form-control" disabled /></td>
+                                                                            <td>
+                                                                                <input type="text" ng-model="sDataObject.NRPPackagingCost" class="form-control" disabled />
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="even pointer">
+                                                                            <td>
+                                                                                <label class="clrPadding control-label">Overhead:    </label>
+                                                                            </td>
+                                                                            <td><input type="text" ng-model="sDataObject.CPOverhead" class="form-control" disabled /></td>
+                                                                            <td>
+                                                                                <input type="text" ng-model="sDataObject.NRPOverhead" class="form-control" disabled />
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="even pointer">
+                                                                            <td>
+                                                                                <label class="clrPadding control-label">Total:    </label>
+                                                                            </td>
+                                                                            <td>{{sDataObject.CPTotal}}</td>
+                                                                            <td>
+                                                                                {{sDataObject.NRPTotal}}
+                                                                            </td>
+                                                                        </tr>
+
+
+
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="ln_solid"></div>
+                                        <div class="form-group">
+                                            <div class="clrPadding col-md-1 col-sm-1 col-xs-1">
+                                                <label class="clrPadding control-label">Total Impact per WTG  : </label>
+                                            </div>
+                                            <div class="clrPadding col-md-10 col-sm-10 col-xs-10">
+                                                <span> {{sDataObject.TotalAnnualImpactPrice}}  </span>
+                                            </div>
+
+                                        </div>
+                                        <div class="ln_solid"></div>
+
+                                        <div class="panel panel-default">
+                                            <div class="panel-heading mousecursor" style="background-color:#eeeeee;">
+                                                <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapsefour" aria-expanded="true">
+                                                    <a>Comments History</a>
+                                                </div>
+
+                                            </div>
+                                            <div id="collapsefour" class="panel-collapse collapse in">
+                                                <div class="panel-body">
+                                                    <div>
+                                                        <table id="ApprovalHistory" class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                            <thead>
+                                                                <tr class="headings">
+                                                                    <th class="column-title">Status Changed By </th>
+                                                                    <th class="column-title">Date Time Of Change</th>
+                                                                    <th class="column-title">Request Status </th>
+                                                                    <th class="column-title">Comments</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="even pointer" ng-repeat="sValue_ApprovalHistory in PriceChangeHistory">
+                                                                    <td>{{sValue_ApprovalHistory.EmpName}}</td>
+                                                                    <td>{{sValue_ApprovalHistory.CreatedOn }}</td>
+                                                                    <td>{{sValue_ApprovalHistory.Status}}</td>
+                                                                    <td>{{sValue_ApprovalHistory.Remarks}}</td>
+
+                                                                </tr>
+                                                            </tbody>
+
+                                                        </table>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="ln_solid"></div>
+                                        @*<div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Price change for other plants: </label>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-12 col-sm-12 col-xs-12">
+                                                    <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                        <thead>
+                                                            <tr class="headings">
+                                                                <th class="column-title">Plant </th>
+                                                                <th class="column-title width17">Plant Desc</th>
+                                                                <th class="column-title">Purchase ORG.</th>
+                                                                <th class="column-title">Current Price </th>
+                                                                <th class="column-title">Currency </th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr class="even pointer" ng-if="!PC.isPriceHistoryPresent">
+                                                                <td colspan="5">
+                                                                    <div class="inner-addon right-addon text-center">
+                                                                        <label>There are no Price Change Records.</label>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                            <tr class="even pointer">
+                                                                <td>
+                                                                    {{sDataObject.PlantOtherPlant}}
+                                                                </td>
+                                                                <td>
+                                                                    {{sDataObject.PlantDescOtherPlant}}
+                                                                </td>
+                                                                <td>
+                                                                    {{sDataObject.PurchaseORGOtherPlant}}
+                                                                </td>
+                                                                <td>
+                                                                    {{sDataObject.CurrentPriceOtherPlant}}
+                                                                </td>
+                                                                <td>
+                                                                    {{sDataObject.CurrencyOtherPlant}}
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+
+
+
+                                                </div>
+                                            </div>*@
+
+                                        @* <div class="ln_solid"></div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+                                                    <button type="button" class="btn btn-primary" ng-click="PC.SaveMaterial()"> Save & Add New</button>
+                                                    <button type="button" ng-click="PC.DiscardMaterial()" class="btn btn-success" ng-hide="initiator">Discard</button>
+                                                    <button type="button" ng-click="PC.ResetMaterial()" class="btn btn-success" ng-hide="initiator">Reset</button>
+                                                </div>
+                                            </div>*@
+
+
+
+                                        @*<div class="ln_solid"></div>*@
+                                        @*<table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                <thead>
+                                                    <tr class="headings">
+                                                        <th class="column-title">SR NO.</th>
+                                                        <th class="column-title width17">PURCHASE ORG.</th>
+                                                        <th class="column-title">PLANT</th>
+                                                        <th class="column-title">MATERIAL DETAILS </th>
+                                                        <th class="column-title">VENDOR DETAILS </th>
+                                                        <th class="column-title">MANNUAL IMPACT DUE TO RECOMMENDED PRICE </th>
+                                                        <th class="column-title">ACTION </th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr class="even pointer" ng-if="!PC.isAddMaterialPresent">
+                                                        <td colspan="5">
+                                                            <div class="inner-addon right-addon text-center">
+                                                                <label>There are no Material. Please click on 'Save & Add New' button to add the material.</label>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr class="even pointer" ng-repeat="AddMaterial in PC.AddMaterial track by $index">
+                                                        <td>
+                                                            {{$index+1}}
+                                                        </td>
+                                                        <td>
+                                                            {{AddMaterial.PurchageOrgName}}
+                                                        </td>
+                                                        <td>
+                                                            {{AddMaterial.PlantName}}
+                                                        </td>
+                                                        <td>
+                                                            {{AddMaterial.MaterialName}}
+                                                        </td>
+                                                        <td>
+                                                            {{AddMaterial.VendorName}}
+                                                        </td>
+                                                        <td>
+
+                                                            {{sDataObject.AMDueToRecommendedPrice}}
+                                                        </td>
+                                                        <td> <a href="javascript:void(0)" ng-click="PC.removeApproval($index)" data-toggle="tooltip" title="Delete"><i class="fa fa-trash text-danger"></i></a> </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>*@
+
+
+
+
+
+
+                                       
+
+                                        <div class="ln_solid" id="divLineAddApproval"></div>
+                                        <div class="panel panel-default" ng-hide="initiator" id="divAddApproval">
+                                            <div class="panel-heading mousecursor">
+                                                <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseSix" aria-expanded="true">
+                                                    <a> Approval Details</a>
+                                                </div>
+                                            </div>
+                                            <div id="collapseSix" class="panel-collapse collapse in">
+                                                <div class="panel-body">
+                                                    <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                        <thead>
+                                                            <tr class="headings">
+                                                                <th class="column-title">Approval Level </th>
+                                                                <th class="column-title width17">Approver Name </th>
+                                                                <th class="column-title">Approval Email ID </th>
+                                                                <th class="column-title">Approval Domain ID </th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr class="even pointer" ng-repeat="AddAppr in AddApproval track by $index">
+                                                                <td>
+                                                                    {{AddAppr.ApproverLevel}}
+                                                                </td>
+
+                                                                <td>
+                                                                    {{AddAppr.ApproverName}}
+                                                                </td>
+                                                                <td>
+                                                                    {{AddAppr.ApproverEmail}}
+                                                                </td>
+                                                                <td>
+                                                                    {{AddAppr.ApproverDomainId}}
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="ln_solid" id="divLineVertical"></div>
+                                        @*<div class="form-group" id="divSelectedVertical">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Selected Vertical: <span class="text-danger">*</span></label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <span> {{sDataObject.TYPE}}  </span>
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Finance Approver For Vertical:  </label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <span> {{sDataObject.UserName}}  </span>
+                                                    </div>
+                                                </div>
+                                            </div>*@
+                                        @*<div class="ln_solid"></div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Vertical: <span class="text-danger">*</span></label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <select class="form-control"
+                                                                ng-change="PC.OnChangeVertical(sDataObject.VerticalID)"
+                                                                ng-model="sDataObject.VerticalID"
+                                                                ng-options="item.VerticalID as item.VerticalName for item in PC.VerticalTypes">
+                                                            <option value="" disabled>--Select--</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Final Verifier:  </label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <select class="form-control"
+                                                                ng-model="sDataObject.VerifierID"
+                                                                ng-options="item.FinalVerifierID as item.FinalVerifierName for item in PC.FinalVerifierTypes">
+                                                            <option value="" disabled>--Select--</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>*@
+
+
+                                        <div class="form-group">
+                                            <div class="clrPadding col-md-6 col-sm-6 col-xs-6">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">
+                                                    Attachments: <br />
+                                                    <p style="color: red;font-style: oblique;font-size: 13px;">(If any) (Max size allowed 5MB)</p>
+                                                </label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <div class="input-group VenMst">
+                                                        <button type="button" class="btn btn-success" ng-click="PC.UploadFilePopUp()">File(s)</button>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+
+
+                                            @*<div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Remarks: </label>
+                                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                    <textarea ng-model="sDataObject.Remarks" rows="3" type="text"></textarea>
+                                                </div>
+                                            </div>*@
+
+                                        </div>
+                                        @*<div class="form-group">
+                                                <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+
+                                                    <button type="button" ng-click="PC.UpdatePriceChange('5')" class="btn btn-success" ng-hide="initiator">Approve</button>
+                                                    <button type="button" ng-click="PC.UpdatePriceChange('13')" class="btn btn-success" ng-hide="initiator">Need Amendment</button>
+                                                    <button type="button" ng-click="PC.UpdatePriceChange('4')" class="btn btn-success" ng-hide="initiator">Reject</button>
+
+                                                </div>
+                                            </div>*@
+                                        <div class="ln_solid"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="FileUploadingModal" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" ng-click="" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Manage Document</h4>
+                </div>
+                <div class="modal-body dyn-height">
+                    <form class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-sm-2 clblDesign">Document:</label>
+                                    <div class="col-sm-10">
+                                        @*<input required="required" id="fileUpload" file-model="files" type="file" onchange="angular.element(this).scope().setFile(this)" />*@
+                                        <input required="required" id="fileUpload" file-model="files" type="file" disabled />
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-sm-2 clblDesign">Description  :</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" class="form-control input-sm" ng-model="FileUploadDtl.Description" disabled />
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-sm-2 clblDesign">Keyword  :</label>
+                                    <div class="col-sm-10">
+                                        <input type="text" class="form-control input-sm" ng-model="FileUploadDtl.keyword" disabled />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12 text-center">
+                            <input class="btn btn-primary" type="button" value="Add" ng-click="PC.UploadFile(FileUploadDtl)" disabled />
+                            <input class="btn btn-primary" type="button" value="Reset" ng-click="PC.ResetFileUpload()" disabled />
+                        </div>
+                    </form>
+                    <div class="panel-default">
+                        <div class="panel panel-default">
+                            <div class="panel-heading mousecursor">
+                                <div class="panel-title">
+                                    <a>Existing Document(s)</a>
+                                </div>
+                            </div>
+                            <div class="panel-body">
+                                <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                    <thead>
+                                        <tr class="headings">
+                                            <th class="column-title">Document</th>
+                                            <th class="column-title">Size</th>
+                                            <th style="display:none" class="column-title">Desc</th>
+                                            <th style="display:none" class="column-title">Keyword</th>
+                                            <th class="column-title">ModifiedUser</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="even pointer" ng-repeat="sValue_File in FileUploadDetails" ng-dblclick="PC.GetSelectedMaterial(sValue)">
+                                            <td>{{sValue_File.FileName}}</td>
+                                            <td>{{sValue_File.size}}</td>
+                                            <td style="display:none">{{sValue_File.Description}}</td>
+                                            <td style="display:none">{{sValue_File.keyword}}</td>
+                                            <td>{{sValue_File.CreatedBy}}</td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

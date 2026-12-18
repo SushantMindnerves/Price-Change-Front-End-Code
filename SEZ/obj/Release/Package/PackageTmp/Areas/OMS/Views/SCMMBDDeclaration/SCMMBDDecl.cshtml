@@ -1,0 +1,817 @@
+﻿
+@{
+    ViewBag.Title = "SCMMBDDecl";
+    Layout = null;
+}
+
+
+
+<style>
+    .clstd {
+        padding: 0.5px !important;
+        line-height: 1.42857143 !important;
+        vertical-align: top !important;
+    }
+
+    body {
+        color: #000000 !important;
+    }
+
+    .error {
+        border-radius: 30px;
+        background-color: #e490c1;
+        /*#e490c1;*/
+        padding: 6px;
+    }
+
+    textarea {
+        width: 100% !important;
+        resize: none;
+    }
+
+    .has-feedback .form-control {
+        padding: 0px !important;
+    }
+
+    .modal-dialog {
+        width: 90% !important;
+        top: -15% !important;
+    }
+
+    .modal-open .modal {
+        pointer-events: all !important;
+    }
+
+    .dyn-height {
+        max-height: 450px;
+        overflow-y: scroll;
+    }
+
+    .form-control {
+        font-size: 12px !important;
+        padding: 2px !important;
+    }
+
+    .card {
+        background-color: #ffffff !important;
+        border: 1px solid #000000 !important;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+        transition: transform .2s; /* Animation */
+    }
+
+        .card:hover {
+            /*width:90% !important;  z-index: 1030;
+              background-color: #fff5ef !important;*/
+            box-shadow: 0 5px 5px 0 rgba(0,0,0,0.2);
+            /*transform: scale(1.1);*/
+        }
+
+    .card-header {
+        height: 50px;
+        padding: 5px;
+        margin-bottom: 0;
+        background-color: #fbfafa !important;
+        color: #020000 !important;
+        border-bottom: 1px solid rgba(0,0,0,.125);
+    }
+
+    .card-headerresult {
+        height: 30px;
+        padding: 5px;
+        margin-bottom: 0;
+        background-color: #ffffff !important;
+        color: #020000 !important;
+        border-bottom: 1px solid rgba(0,0,0,.125);
+    }
+
+    .card-headermain {
+        height: 40px;
+        padding: 10px;
+        margin-bottom: 0;
+        background-color: #ffffff !important;
+        color: #020000 !important;
+        border-bottom: 0px solid rgba(0,0,0,.125);
+    }
+
+    .card-body {
+        -webkit-box-flex: 1;
+        -ms-flex: 1 1 auto;
+        flex: 1 1 auto;
+        padding: 0.25rem;
+    }
+
+    .card {
+        position: relative;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        min-width: 0;
+        word-wrap: break-word;
+        background-color: #fff;
+        background-clip: border-box;
+        padding: 2px 10px;
+        border: 1px solid #000000 !important;
+    }
+</style>
+
+<div class="" ng-controller="SCMMBD as hombd">
+    <div class="page-title">
+        <div class="title_left">
+            <h3>MBD DECLARATON</h3>
+        </div>
+    </div>
+
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>Major Break Down Details</h2>
+                    <input type="hidden" id="hdnMBDID" ng-model="sDataObject.MBD_ID" />
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <br />
+                    <div class="labelfont form-horizontal form-label-left input_mask">
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">State Name :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <b>{{sDataObject.stateName}}</b>
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Area Name :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.areaName}}
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Site Name :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.siteName}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">WTG Location No :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.functionalLocation}}
+                                </div>
+                            </div>
+
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Model :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.wtgModel}}
+                                </div>
+                            </div>
+
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Make :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.wtgMake}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Capacity :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.wtgCapacity}}
+                                </div>
+                            </div>
+
+                            <div class="clrPadding col-md-8 col-sm-8 col-xs-12  form-group">
+                                <label class="clrPadding col-md-2 col-sm-2 col-xs-12">Customer Name :</label>
+                                <div class="clrPadding col-md-10 col-sm-10 col-xs-12" style="padding-left:28px;">
+                                    {{sDataObject.wtgCustomerName}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Type of tower :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.wtgTypeofTower}}
+                                </div>
+                            </div>
+
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">DOC :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.wtgDOC}}
+                                </div>
+                            </div>
+
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Date of Breakdown :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.dateofbreakdown}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Component Type :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <b>{{sDataObject.ComponentType}}</b>
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Component Fail :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <b>{{sDataObject.ComponentFail}}</b>
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Classification :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.ClassificationType}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group">
+                                <label class="clrPadding col-md-2 col-sm-2 col-xs-12" style="width:14% !important;">Reason for failure :</label>
+                                <div class="clrPadding col-md-10 col-sm-10 col-xs-12">
+                                    {{sDataObject.failureReason}}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Restoration method :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <b>{{sDataObject.RestorationType}}</b>
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Planned date of restart :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.planneddateofrestart}}
+                                </div>
+                            </div>
+
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Actual Date of restart :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.actualdateofrestart}}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="form-group employeefont">
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Major A confirmation :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.confirmationType}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Major A confirmation Date : </label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    {{sDataObject.Major_A_Confirmation_Date}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group employeefont">
+                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group">
+                            <label class="clrPadding col-md-2 col-sm-2 col-xs-12" style="width:14% !important;">Remark :</label>
+                            <div class="clrPadding col-md-10 col-sm-10 col-xs-12">
+                                {{sDataObject.mbdRemark}}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group employeefont">
+                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group">
+                            <label class="clrPadding col-md-2 col-sm-2 col-xs-12" style="width:14% !important;">HO Eng. Comment :</label>
+                            <div class="clrPadding col-md-10 col-sm-10 col-xs-12">
+                                {{sDataObject.HOENGComment}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group employeefont">
+                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group">
+                            <label class="clrPadding col-md-2 col-sm-2 col-xs-12" style="width:14% !important;">State MBD Head Comment :</label>
+                            <div class="clrPadding col-md-10 col-sm-10 col-xs-12">
+                                {{sDataObject.SMBDHComment}}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group employeefont" ng-show="sDataObject.attachmentvisible">
+                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group">
+                            Attachement :
+                        </div>
+                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group">
+                            <table id="tblMBDApproval" class="table table-striped responsive-utilities jambo_table bulk_action">
+                                <thead>
+                                    <tr class="headings">
+                                        <th class="column-title">File Name</th>
+                                        <th class="column-title">Dwonload</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="even pointer" ng-repeat="attachlist in hombd.AttachmentArray">
+                                        <td>{{attachlist.FileName}}</td>
+                                        <td><i class="fa fa-download fa-lg icon-margin iconAdd iconSize" title="Dwonlaod" ng-click="hombd.DownloadFile(attachlist.mbdattachedFileID)" style="font-size:18px !important; color:green !important;"></i></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="x_panel" ng-show="sDataObject.CR">
+                <div class="x_title">
+                    <h2>Crane Requisition Details</h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <br />
+                    <div class="labelfont form-horizontal form-label-left input_mask">
+                        <div class="card" style="float:left !important;margin:2px !important; width:100% !important;" ng-repeat="crValue in hombd.CraneRequisitionArray track by $index" ng-on-finish-render>
+                            <div class="body" style="padding:3px !important;">
+                                <div>
+                                    <div class="row">
+                                        <div class="col-md-12 col-xs-12">
+                                            <div class="form-group employeefont">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                                    <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Crane :</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <b>{{crValue.Crane}}</b>
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                                    &nbsp;<input type="hidden" ng-model="crValue.CRID" />
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group" style="text-align:right !important;">
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-12 col-xs-12">
+                                            <div class="form-group employeefont">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                                    <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Crane Type :</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <b>{{crValue.CraneType}}</b>
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group">
+                                                    <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Crane Capacity :</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{crValue.CraneCapacity}}
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group">
+                                                    <label class="clrPadding col-md-6 col-sm-6 col-xs-12">Maximum Weight of Job :</label>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                        {{crValue.Maxweight}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 col-xs-12">
+                                            <div class="form-group employeefont">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                                    <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Maximum Job Height :</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{crValue.MaxHeight}}
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group">
+                                                    <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Required Boom Length :</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{crValue.BoomLength}}
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group">
+                                                    <label class="clrPadding col-md-6 col-sm-6 col-xs-12">Required Days for Job :</label>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                        {{crValue.RequiredDay}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 col-xs-12">
+                                            <div class="form-group employeefont">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                                    <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Max Radius Available :</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        {{crValue.MaxRadius}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 col-xs-12">
+                                            <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group">
+                                                <label class="clrPadding col-md-2 col-sm-2 col-xs-12" style="width: 14% !important;">Job Details :</label>
+                                                <div class="clrPadding col-md-10 col-sm-10 col-xs-12">
+                                                    {{crValue.JobDetails}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 col-xs-12">
+                                            <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group">
+                                                <label class="clrPadding col-md-2 col-sm-2 col-xs-12" style="width: 14% !important;">Remarks,if Any :</label>
+                                                <div class="clrPadding col-md-10 col-sm-10 col-xs-12">
+                                                    {{crValue.CraneRemark}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="x_panel" ng-show="sDataObject.AD">
+                <div class="x_title">
+                    <h2>MBD Crane Approval Details</h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <br />
+                    <div class="labelfont form-horizontal form-label-left input_mask">
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xs-12 tableresponsivness">
+                                <table id="tblMBDApproval" class="table table-striped responsive-utilities jambo_table bulk_action">
+                                    <thead>
+                                        <tr class="headings">
+                                            <th class="column-title">Action Taken</th>
+                                            <th class="column-title">Approval Name</th>
+                                            <th class="column-title">Approval Status</th>
+                                            <th class="column-title">Approval Date</th>
+                                            <th class="column-title">Approval Comment</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="even pointer" ng-repeat="aplist in hombd.approvalArray">
+                                            <td>{{aplist.ApprovalActionTaken}}</td>
+                                            <td>{{aplist.approvalName}}</td>
+                                            <td>{{aplist.approvalStatus}}</td>
+                                            <td>{{aplist.approvalDate}}</td>
+                                            <td>{{aplist.approvalComment}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>Crane Offer Details</h2>
+                    <span style="padding:5px !important; float:right !important;">
+                        <i class="fa fa-plus-circle fa-lg icon-margin iconAdd iconSize" data-toggle="modal" ng-show="sDataObject.croffervisible" ng-click="hombd.addNewCROffer()" title="Add Crane Requisition Details"></i>
+                    </span>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <br />
+                    <div class="labelfont form-horizontal form-label-left input_mask">
+                        <div class="row">
+                            <div class="card" style="float:left !important;margin:2px !important; width:100% !important;" ng-repeat="crValue in hombd.CraneofferArray track by $index" ng-on-finish-render>
+                                <div class="body" style="padding:3px !important;">
+                                    <div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12">
+                                                <div class="form-group employeefont">
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                                        <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Equipment :</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            {{crValue.Equipment}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                                      
+                                                    </div>
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group" style="text-align:right !important;">
+                                                        <i class="fa fa-pencil fa-lg icon-margin iconAdd iconSize" title="Edit" style="font-size:18px !important; color:darkblue !important;" ng-show="sDataObject.actionvisible" ng-click="hombd.EditCROffer(crValue.CROID)"></i> | <i class="fa fa-trash-o fa-lg icon-margin iconAdd iconSize" title="Remove" style="font-size:18px !important; color:orangered !important;" ng-show="sDataObject.actionvisible" ng-click="hombd.RemoveCROffer(crValue.CROID)"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12">
+                                                <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group">
+                                                    <label class="clrPadding col-md-2 col-sm-2 col-xs-12" style="width: 14% !important;">Vendor Name :</label>
+                                                    <div class="clrPadding col-md-10 col-sm-10 col-xs-12">
+                                                        {{crValue.VendorName}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12">
+                                                <div class="form-group employeefont">
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                                        <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Capacity :</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            {{crValue.craneofferCapacity}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group">
+                                                        <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Crane Specifications :</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            {{crValue.CraneSpecifications}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group">
+                                                        <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Rate :</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            {{crValue.CraneRate}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12">
+                                                <div class="form-group employeefont">
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                                        <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Mobilization & Demobilization Scope :</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            {{crValue.MobilizationScope}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group">
+                                                        <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Mobilization & Demobilization Rate :</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            {{crValue.MobilizationRate}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                                        <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Type :</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            {{crValue.OfferType}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12">
+                                                <div class="form-group employeefont">
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                                        <label class="clrPadding col-md-5 col-sm-5 col-xs-12">No. of Days Available :</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            {{crValue.noofdaysavailable}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group">
+                                                        <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Crane Availability Date :</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            {{crValue.craneavailabledate}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group">
+                                                        <label class="clrPadding col-md-5 col-sm-5 col-xs-12">Payment Terms :</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            {{crValue.PaymentTerms}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12">
+                                                <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group">
+                                                    <label class="clrPadding col-md-2 col-sm-2 col-xs-12" style="width: 14% !important;">Contact Person with Details :</label>
+                                                    <div class="clrPadding col-md-10 col-sm-10 col-xs-12">
+                                                        {{crValue.contactperson}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12">
+                                                <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group">
+                                                    <label class="clrPadding col-md-2 col-sm-2 col-xs-12" style="width: 14% !important;">Remarks,if Any :</label>
+                                                    <div class="clrPadding col-md-10 col-sm-10 col-xs-12">
+                                                        {{crValue.CraneofferRemark}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 col-xs-12">
+                                <div class="form-group employeefont">
+                                    <div class="form-group employeefont">
+                                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group has-feedback" style="text-align: center !important; padding-top:2% !important;">
+                                            <button class="btn btn-success" ng-show="sDataObject.actionvisible" ng-click="hombd.submitOfferMBDApproval()">Submit</button>&nbsp;
+                                            <button class="btn btn-confirm" ng-click="hombd.backOfferMBD()">Back</button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                            </div>
+                        </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap modal popup -->
+    <div class="modal fade" id="CROfferModal" tabindex="-1" role="dialog" aria-labelledby="ConfirmationModalLabel">
+        <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content bg-light text-dark">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="ConfirmationModalLabel">Crane Offer Information</h4>
+                    <input type="hidden" ng-model="sValueObject.CROID" />
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="form-group employeefont">
+                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Equipment : <span class="text-danger">*</span></label>
+                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                        <div class="inner-addon right-addon">
+                                            <select class="form-control" ng-model="sValueObject.Equipment">
+                                                <option value="">--Select Equipment--</option>
+                                                <option value="Main Crane">Main Crane</option>
+                                                <option value="Supporting Crane">Supporting Crane</option>
+                                                <option value="Puller">Puller</option>
+                                                <option value="Hydra">Hydra</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group has-feedback">
+                                <label class="clrPadding control-label col-md-2 col-sm-2 col-xs-12" style="width: 14% !important;">Vendor Name : <span class="text-danger">*</span></label>
+                                <div class="clrPadding col-md-10 col-sm-10 col-xs-12">
+                                    <input ng-model="sValueObject.VendorName" type="text" style="width:100% !important" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="form-group employeefont">
+                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Capacity :</label>
+                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                        <div class="inner-addon right-addon">
+                                            <input ng-model="sValueObject.craneofferCapacity" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Crane Specifications :</label>
+                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                        <input ng-model="sValueObject.CraneSpecifications" class="form-control" type="text" />
+                                    </div>
+                                </div>
+                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Rate :</label>
+                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                        <input ng-model="sValueObject.CraneRate" class="form-control" type="text" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="form-group employeefont">
+                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Mobilization & Demobilization Scope : <span class="text-danger">*</span></label>
+                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                        <div class="inner-addon right-addon">
+                                            <select class="form-control" ng-model="sValueObject.MobilizationScope">
+                                                <option value="">--Select Mobilization Scope--</option>
+                                                <option value="Vendor">Vendor</option>
+                                                <option value="Suzlon">Suzlon</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Mobilization & Demobilization Rate :</label>
+                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                        <input ng-model="sValueObject.MobilizationRate" class="form-control" type="text" />
+                                    </div>
+                                </div>
+                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Type : <span class="text-danger">*</span></label>
+                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                        <div class="inner-addon right-addon">
+                                            <select class="form-control" ng-model="sValueObject.OfferType">
+                                                <option value="">--SelectType--</option>
+                                                <option value="Job Basis">Job Basis</option>
+                                                <option value="Monthly Hire">Monthly Hire</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="form-group employeefont">
+                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">No. of Days Available : </label>
+                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                        <div class="inner-addon right-addon">
+                                            <input ng-model="sValueObject.noofdaysavailable" class="form-control" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Crane Availability Date : <span class="text-danger">*</span></label>
+                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                        <input ng-model="sValueObject.craneavailabledate" id="txtcraneavailabledate" class="form-control datepicker" type="text" placeholder="DD/MM/YYYY" readonly />
+                                    </div>
+                                </div>
+                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Payment Terms :</label>
+                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                        <div class="inner-addon right-addon">
+                                            <input ng-model="sValueObject.PaymentTerms" class="form-control" type="text" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group has-feedback">
+                                <label class="clrPadding control-label col-md-2 col-sm-2 col-xs-12" style="width: 14% !important;">Contact Person with Details :</label>
+                                <div class="clrPadding col-md-10 col-sm-10 col-xs-12">
+                                    <textarea ng-model="sValueObject.contactperson" rows="4" type="text"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="clrPadding col-md-12 col-sm-12 col-xs-12  form-group has-feedback">
+                                <label class="clrPadding control-label col-md-2 col-sm-2 col-xs-12" style="width: 14% !important;">Remarks,if Any :</label>
+                                <div class="clrPadding col-md-10 col-sm-10 col-xs-12">
+                                    <textarea ng-model="sValueObject.CraneofferRemark" rows="4" type="text"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="text-right">
+                        <button class="btn btn-default" data-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-success btn-confirm" ng-click="hombd.SubmitCROffer()">Submit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End of the boostrap modal popup -->
+
+</div>

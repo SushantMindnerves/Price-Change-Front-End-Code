@@ -1,0 +1,106 @@
+﻿
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+@using System.Web.Optimization
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Login - Employee Self Services</title>
+    <link rel="icon" href="~/favicon.ico" type="image/x-icon">
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/font-awesome.css" rel="stylesheet" />
+    <script src="~/Scripts/modernizr-2.6.2.js"></script>
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/Angular.js"></script>
+    <!--Added toaster-->
+    <link href="~/Content/toastr.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/themes/base/spinner.css" rel="stylesheet" />
+    <script src="~/Scripts/toastr.js"></script>
+    <link href="~/Content/login.css" rel="stylesheet" type="text/css" />
+    @Scripts.Render("~/Bundles/angular/js")
+    @Scripts.Render("~/Bundles/Common/Script")
+</head>
+<body class="backgroundcolor" style="background-image: url('../images/NewDashboard.jpg'); background-size:100%;">
+    <div class="container" ng-app="app">
+        <div data-loading> </div>
+        <div class="row loginWidth">
+            <div class="clrpadding col-lg-4 col-md-4 col-md-offset-4">
+                <div class="well height100 bs-component loginwindowRadius" ng-controller="LoginUserCtrl" data-ng-init="init(@Newtonsoft.Json.JsonConvert.SerializeObject(@ViewBag.CurUsr))">
+                    <form id="LoginForm" class="form-horizontal" method="POST">
+                        <fieldset>
+                            <div style="background-color:#1c2a47; color:white; margin-bottom:10px;" class="col-lg-12">
+                                <h2 style="text-align:center">Employee Self Services</h2>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <input type="text" ng-model="ObjLoginUser.DomainId" class="form-control" id="DomainId" name="Domain Id" placeholder="Domain Id" maxlength="200" autofocus autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <input type="password" ng-model="ObjLoginUser.Password" class="form-control" id="password" name="password" maxlength="32" placeholder="Password" autocomplete="off">
+                                </div>
+                            </div>
+                            <input id="ReturnUrlHash" type="hidden" name="returnUrlHash" />
+
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <button id="LoginButton" type="submit" class="btn btn-success" ng-click="SubmitUserLogin()" style="float:right;"><i class="fa fa-sign-in"></i> SIGN IN</button>
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <div class="form-group text-center">
+                                    <span style="font-size:9pt;">Note:</span>
+                                    <span style="font-size:9pt;color:#33a1e6;">Recommended browser is Chrome only</span>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </form>
+                    @*@using (Html.BeginForm("Validate", "Login", FormMethod.Post, new { @class = "LoginForm", @id = "form-horizontal" }))
+                    {
+                        <fieldset>
+                            <div style="background-color:#1c2a47; color:white; margin-bottom:10px;" class="col-lg-12">
+                                <h2 style="text-align:center">Suzlon Employee Zone</h2>
+                            </div>
+
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <input type="text" class="form-control" id="DomainId" name="DomainId" placeholder="Domain Id" maxlength="200" autofocus autocomplete="off">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <input type="password" class="form-control" id="password" name="Password" maxlength="32" placeholder="Password" autocomplete="off">
+                                </div>
+                            </div>
+                            <input id="ReturnUrlHash" type="hidden" name="returnUrlHash" />
+
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    <button id="LoginButton" type="submit" class="btn btn-success" style="float:right;"><i class="fa fa-sign-in"></i> SIGN IN</button>
+                                </div>
+                            </div>
+                        </fieldset>
+                    }*@
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+<script type="text/javascript">
+    $("#LoginForm").submit(function (e) {
+        if ($("#DomainId").val() == "") {
+            toastr.warning('Please enter user name.', 'Warning');
+            return false;
+        }
+        if ($("#password").val() == "") {
+            toastr.warning("Please enter password.", "Warning");
+            return false;
+        }
+    });
+</script>

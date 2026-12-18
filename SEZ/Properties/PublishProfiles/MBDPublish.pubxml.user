@@ -1,0 +1,1049 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\SushantMindnerves\PublishFolder\PriceChangeFrontend</_PublishTargetUrl>
+    <History>True|2025-02-26T10:23:02.5523319Z||;True|2025-02-26T15:52:57.0988891+05:30||;True|2025-02-26T15:31:37.9767062+05:30||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="Areas/Expense/Views/Reimbursement/approval.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Expense/Views/Reimbursement/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Expense/Views/Reimbursement/Initiator.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Expense/Views/Reimbursement/MobileExpenseLimit.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Expense/Views/Reimbursement/Search.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Expense/Views/Reimbursement/SearchOtherExpense.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Expense/Views/Shared/_Layout.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Expense/Views/web.config">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Expense/Views/_ViewStart.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/AppExpense/AppExp_Report.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/AppExpense/approval.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/AppExpense/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/AppExpense/Initiator.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/BankKey/approval.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/BankKey/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/BankKey/Initiator.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/GLAccount/Approval.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/GLAccount/Create.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/GLAccount/Initiator.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/Shared/_Layout.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/ValidateData/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/VendorBlock/approval.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/VendorBlock/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/VendorBlock/Initiator.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/VendorBlock/NeedCorrection.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/VendorBlock/VendorBlockReport.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/VendorBlock/VendorBlockTransferRequest.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/VendorMaster/approval - Copy.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/VendorMaster/approval.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/VendorMaster/Index - Copy.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/VendorMaster/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/VendorMaster/Report.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/web.config">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Finance/Views/_ViewStart.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/HR/Views/EmployeeConfirmation/EmpConf_Report.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/HR/Views/EmployeeConfirmation/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/HR/Views/EmployeeConfirmation/Initiator.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/HR/Views/Shared/_Layout.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/HR/Views/web.config">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/HR/Views/_ViewStart.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/IT/Views/FacilityIndent/approval.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/IT/Views/FacilityIndent/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/IT/Views/FacilityIndent/Report.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/IT/Views/web.config">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/CEOGOMSMBD/CEOGOMSMBDDECL.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/CEOGOMSMBD/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HEADENGMBDAPPROVAL/HEADENGMBDDECLARATION.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HEADENGMBDAPPROVAL/HEADENGMBDINFO.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HEADFINANCEMBD/HEADFINANCEMBDDECL.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HEADFINANCEMBD/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HEADOPERATIONMBD/HEADOPERATIONMBDDECL.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HEADOPERATIONMBD/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HOFINANCE/HOFINANCEMBDDECLARATION.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HOFINANCE/HOFINANCEMBDINFO.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HOMBDDeclaration/HOBLADEMBDDeclaration.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HOMBDDeclaration/HOBMBDIFNO.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HOMBDDeclaration/HOMBDDeclarationInfo.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HOMBDDeclaration/HOMBDIFNO.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/HOMBDDeclaration/HOMMBDIFNO.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/MBDDeclaration/MBDDeclaration.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/MBDDeclaration/MBDINFO.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/MBDUser/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/MBDUser/UserMBD.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/MBDVIEW/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/SCMMBDDeclaration/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/SCMMBDDeclaration/SCMMBDDecl.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/SFCMBD/SFCMBDDECL.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/SFCMBD/SFCMBDINFO.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/Shared/_Layout.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/SHMBDDeclaration/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/SHMBDDeclaration/SHMBDDecl.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/SMBDDeclaration/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/SMBDDeclaration/STATEMBDApproval.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/SSCMMBDDeclaration/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/SSCMMBDDeclaration/SSCMMBDDecl.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/web.config">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/OMS/Views/_ViewStart.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Salary/Views/Reimbursement/approval.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Salary/Views/Reimbursement/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Salary/Views/Reimbursement/Initiator.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Salary/Views/Reimbursement/PortalAccess.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Salary/Views/Reimbursement/Search.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/Salary/Views/web.config">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/SCM/Views/PriceChange/Approval.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/SCM/Views/PriceChange/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/SCM/Views/PriceChange/Initiator.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/SCM/Views/PriceChange/NeedAmendment.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/SCM/Views/PriceChange/PriceChangeReport.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/SCM/Views/Shared/_Layout.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/SCM/Views/ShipIT/approval.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/SCM/Views/ShipIT/Index.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/SCM/Views/Web.config">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Areas/SCM/Views/_ViewStart.cshtml">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.pdb">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/dotless.Core.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/SEZ.dll">
+      <publishTime>02/26/2025 15:31:36</publishTime>
+    </File>
+    <File Include="bin/SEZ.pdb">
+      <publishTime>02/26/2025 15:31:36</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.Less.dll">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.Less.pdb">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/System.Web.Webpages.Deployment.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/System.Web.Webpages.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/System.Web.Webpages.Razor.dll">
+      <publishTime>10/21/2024 18:02:42</publishTime>
+    </File>
+    <File Include="bin/WebGrease.dll">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/angucomplete-alt.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/animate.min.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css.map">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css.map">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/custom.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/dataTables.min.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/font-awesome.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/font-awesome.min.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/ITIndent.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/login.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/Site.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/accordion.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/all.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/autocomplete.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/base.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/button.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/core.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/datepicker.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/dialog.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/draggable.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/page-loader.gif">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/sort_asc.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/sort_asc_disabled.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/sort_both.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/sort_desc.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/sort_desc_disabled.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_flat_0_aaaaaa_40x100.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_flat_75_ffffff_40x100.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_glass_55_fbf9ee_1x400.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_glass_65_ffffff_1x400.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_glass_75_dadada_1x400.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_glass_75_e6e6e6_1x400.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_glass_95_fef1ec_1x400.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-bg_highlight-soft_75_cccccc_1x100.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_222222_256x240.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_2e83ff_256x240.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_454545_256x240.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_888888_256x240.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/images/ui-icons_cd0a0a_256x240.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/menu.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/progressbar.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/resizable.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/selectable.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/selectmenu.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/slider.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/sortable.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/spinner.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/tabs.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/theme.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/themes/base/tooltip.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/toastr.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Content/Vendor.css">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="favicon.ico">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.eot">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.svg">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.ttf">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff2">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="fonts/FontAwesome.otf">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.eot">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.svg">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff2">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="images/dashboard.gif">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="images/newAlert.gif">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="images/NewDashboard.jpg">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="images/page-loader.gif">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="images/SOP - V0 Nov20.pdf">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="images/Suzlon_Logo1_reverse.png">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angucomplete-alt.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angucomplete-alt.min.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular-animate.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular-animate.min.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular-animate.min.js.map">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular-resource.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular-resource.min.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular-resource.min.js.map">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular-sanitize.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular-sanitize.min.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular-sanitize.min.js.map">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular-ui-router.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular-ui-router.min.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular-ui/ui-bootstrap-tpls.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/angular-ui/ui-bootstrap-tpls.min.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/angular-ui/ui-bootstrap.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/angular-ui/ui-bootstrap.min.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/angular-ui/ui-utils.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/angular-ui/ui-utils.min.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/Angular.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular.min.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angular.min.js.map">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/angularjs-dropdown-multiselect.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/AppModule.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Common/CustomDirective.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Common/route.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/AppExpController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/AppExp_ReportController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/ApprovedExpController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/ApprovedExpInitiatorController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/BankKeyApprover.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/BankKeyController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/BankKeyInitiatorController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/CEOGOMSMBDDECLARATIONController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/CEOGOMSMBDINFO.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/EmpConf_ReportController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/EmpConInitiatorController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/EmployeeConfirmationController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/ExpenseMobileLimitMaster.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/ExpenseReimbursement.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/ExpenseReimbursementApprover.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/ExpenseReimbursementInitiator.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/ExpenseReimbursementOtherSearch.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/ExpenseReimbursementSearch.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/FacilityApproverController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/FacilityIndentController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/FacilityIndentReport.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/GLAccount_ApprovalController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/GLAccount_CreateController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/GLAccount_InitiatorController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HEADENGMBDDEController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HEADENGMBDINFORMATIONController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HEADFINANCEMBDDEContoller.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HEADFINANCEMBDINFOController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HEADOPERATIONMBDDECLRATIONController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HEADOPERATIONMBDINFOController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HOBLADEMBDDecl.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HOBLADEMBDIFNO.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HOFINANCEMBDDECLController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HOFINANCEMBDINFOController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HOMBDDeclarationCtr.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HOMBDINFOController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/HOMMBDINFOController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/LoginUserController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/ManageStagingController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/MBDDeclarationCtr.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/MBDIFNOController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/MBDUSERINFOController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/MBDVIEWINFOController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/MBDVIEWLISTController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/MenuController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/MyInstance.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/MyTask.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/PriceChangeController.js">
+      <publishTime>02/26/2025 15:52:40</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/PriceChangeControllerApprover.js">
+      <publishTime>02/17/2025 10:20:51</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/PriceChangeControllerInitiator.js">
+      <publishTime>02/17/2025 10:57:53</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/PriceChangeControllerReport.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/PriceChangeNeedAmendment.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SalaryReimbursement.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SalaryReimbursementApprover.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SalaryReimbursementSearch.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SalaryReimbursementSetting.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SalaryReimbursmentInitiator.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SCMMBDController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SCMMBDDeclarationController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SFCMBDDECLRATIONController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SFCMBDINFORMATIONController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/ShipITController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/ShipIT_ApprovalController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SHMBDAPPNFOController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SHMBDApprovalController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SSCMMBDController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/SSCMMBDDeclarationController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/STATEHEADMBDINFOController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/STATEMBDApprovalController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/UserMBDINFOController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/ValidateApiController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/VendorBlockUnblockReport.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/VendorBUAdminController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/VendorBUApprover.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/VendorBUCreationController.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/VendorBUInstance.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/VendorBUNeedAmendment.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/VendorMasterRptController.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/VenMstApprovalController.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Controller/VenMstCreationController.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/AdministratorService.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/AppExpensesService.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/BankKeyService.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/EmployeeConfirmationService .js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/ExpenseReimbursementService.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/FacilityIndentService.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/GLAccount_CreateService .js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/MBDDeclarationService.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/PriceChangeService.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/SalaryReimbursement.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/ShipITService.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/Task.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/UserInfoService.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/VendorBUCreationService.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/AngularJs/Services/VendorMasterCreationService.js">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap-progressbar.min.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.min.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/custom.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/dirPagination.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.map">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/jquery-ui-1.11.4.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/jquery-ui-1.11.4.min.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/jquery.dataTables.min.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/json2.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/modernizr-2.6.2.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Scripts/toastr.js">
+      <publishTime>10/21/2024 18:02:44</publishTime>
+    </File>
+    <File Include="Views/Admin/Index.cshtml">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Views/Dashboard/AccessDenied.cshtml">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Views/Dashboard/Index.cshtml">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Views/Instance/Index.cshtml">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Views/Login/Index.cshtml">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Views/Shared/_footer.cshtml">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Views/Shared/_header.cshtml">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Views/Shared/_leftpanel.cshtml">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Views/Task/Index.cshtml">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Views/web.config">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>10/21/2024 18:02:46</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>02/26/2025 15:31:36</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,756 @@
+﻿
+@{
+    ViewBag.Title = "Expense Reimbursement";
+    Layout = null;
+}
+<style>
+    .clstd {
+        padding: 0.5px !important;
+        line-height: 1.42857143 !important;
+        vertical-align: middle !important;
+    }
+
+    body {
+        color: #000000 !important;
+    }
+
+    .error {
+        border-radius: 30px;
+        background-color: #e490c1;
+        padding: 6px;
+    }
+</style>
+<div class="" ng-controller="ExpRemAprCtlr as vm">
+
+    <div class="page-title">
+        @*style="background-color: darkcyan;color: white;"*@
+        <div class="title_left">
+            <h3>Expense Reimbursement </h3>
+        </div>
+    </div>
+
+    <div class="clearfix"></div>
+
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>Employee Details</h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <br />
+                    <div class="labelfont form-horizontal form-label-left input_mask">
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-3 col-sm-3 col-xs-12  form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Submission Date:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+
+                                    <div class="inner-addon right-addon">
+                                        <input ng-model="vm.sumbmissionDate" id="birtherday" class="date-picker form-control wd99" type="text" disabled />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="clrPadding col-md-3 col-sm-3 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Name:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input readonly ng-model="vm.empName" class="date-picker form-control wd99 active" type="text">
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-3 col-sm-3 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Employee Code:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input readonly ng-model="vm.SAPEmployeeDetails.EMPLOYEENUMBER" class="form-control wd99" type="text">
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-3 col-sm-3 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Email:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input readonly ng-model="vm.EmailId" class="form-control wd99" type="text">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-3 col-sm-3 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Company:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input readonly ng-model="vm.companyCodeAndName" class="form-control wd99" type="text">
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-3 col-sm-3 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Location:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input readonly ng-model="vm.nameoflocation" class="form-control wd99" type="text">
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-3 col-sm-3 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">BU/Department:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input readonly ng-model="vm.department" class="form-control wd99" type="text">
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-3 col-sm-3 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Cost Center:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input readonly ng-model="vm.CostCenter" class="form-control wd99" type="text">
+                                </div>
+                            </div>
+                        </div>
+                        <table class="table table-striped responsive-utilities jambo_table bulk_action" style="margin-bottom: 4px;">
+                            <thead>
+                                <tr style="background-color:#ffffff;color: black;">
+                                    <th class="column-title">
+                                        @*<input type="checkbox" text="Approve All" ng-model="MobileReimbursement.ApproveAll" ng-click="vm.ApproveAll()" title="Approve All">
+                                            <input type="checkbox" text="Reject All" ng-model="MobileReimbursement.RejectAll" ng-click="vm.RejectAll()" title="Reject All">*@
+                                        <button type="button" ng-click="vm.ApproveAll()" class="btn btn-success">Approve All</button>
+                                        <button type="button" ng-click="vm.RejectAll()" class="btn btn-danger">Reject All</button>
+                                    </th>
+                                    @*<th class="column-title">Reject All</th>*@
+                                </tr>
+                            </thead>
+                        </table>
+                        <!-- Accordion -->
+                        <div class="panel-group" id="accordion">
+
+                            <div class="panel">
+                                <!--#region Mobile Reimbursement start -->
+
+                                <div class="panel panel-default" ng-show="IsShowMobilePanel">
+                                    <div class="panel-heading mousecursor" style="background-color: #eeeeee;">
+                                        <div id="headMedical" class="panel-title" data-toggle="collapse" href="#collapseMobile" data-parent="#accordion">
+                                            <a>Mobile Reimbursement</a>
+                                            <div class="salaryreimbus_accordian_div">
+                                                <span>Requested Amount: {{ MobileReimbursement_Amount_Total | number:2 }} INR </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="collapseMobile" class="panel-collapse collapse">
+                                        @*<div class="panel-body">*@
+                                        <table class="table table-striped responsive-utilities jambo_table bulk_action" style="margin-bottom: 4px;">
+                                            <thead>
+                                                <tr style="background-color:#ffffff;color: black;">
+                                                    <th class="column-title" colspan="4">Mobile No. : {{MobileReimbursement.MobileNo}}</th>
+                                                    <th class="column-title" colspan="2">Service Provider :{{MobileReimbursement.ServiceProvider}}</th>
+                                                    <th class="column-title" colspan="2">Rent :{{MobileReimbursement.Rent}} INR</th>
+                                                    <th class="column-title" colspan="2">Usage :{{MobileReimbursement.Usage}} INR</th>
+                                                </tr>
+                                            </thead>
+                                            @*<thead>
+                                                    <tr class="headings">
+                                                        <td colspan="11" style="text-align:right">
+                                                            <i class="fa fa-plus-circle fa-lg icon-margin iconAdd iconSize" data-toggle="modal" ng-click="vm.addRow('MOBR')" title="Add Row"></i>
+                                                            <i class="fa fa-files-o fa-lg icon-margin iconSize" title="Copy Row" ng-click="vm.copyRow('MOBR')"></i>
+                                                            <i class="fa fa-times-circle fa-lg iconSize iconDelete" ng-click="vm.removeRow('MOBR')" title="Delete Row"></i>
+                                                        </td>
+                                                    </tr>
+                                                </thead>*@
+                                            <thead>
+                                                <tr class="headings">
+                                                    <th class="column-title">Sr. No </th>
+                                                    <th class="column-title">Month / Year</th>
+                                                    <th class="column-title">Bill Date (DD/MM/YYYY)</th>
+                                                    <th class="column-title">Bill Number </th>
+                                                    <th class="column-title">Bill Amount </th>
+                                                    <th class="column-title">Excess Amount </th>
+                                                    <th class="column-title">Request HOD For Excess Amount</th>
+                                                    <th class="column-title">Remarks </th>
+                                                    <th class="column-title">Approve </th>
+                                                    <th class="column-title">Approve Amount </th>
+                                                    <th class="column-title">Approver/HOD Remarks </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @*<tr class="even pointer" id="defaultValidationClassesPart" ng-if="isRecordAddedMedical">
+                                                        <td colspan="7">
+                                                            <div class="inner-addon right-addon text-center">
+                                                                <label>There are no Medical bills added. Please click on 'Add Row' button to add the bills.</label>
+                                                            </div>
+                                                        </td>
+                                                    </tr>*@
+                                                <tr class="even pointer" ng-repeat="sValue in MobileReimbursement track by $index" ng-on-finish-render>
+                                                    @*<td class="clstd"> <input type="checkbox" ng-model="sValue.IsSelected" style="margin:3px !important;"></td>*@
+                                                    <td style="margin:3px !important;">{{$index+1}}</td>
+                                                    <td class="clstd">
+                                                        {{sValue.Month}}, {{sValue.Year}}
+                                                    </td>
+                                                    <td class="clstd">
+                                                        {{sValue.BillDate}}
+                                                    </td>
+                                                    <td class="clstd">
+                                                        {{sValue.BillNumber}}
+                                                    </td>
+                                                    <td align="center">
+                                                        {{sValue.BillAmount}} INR
+                                                    </td>
+                                                    <td align="center">
+                                                        @*{{sValue.AxceedAmount}} INR*@
+                                                        <span ng-class="{ error: sValue.AxceedAmount }">
+                                                            {{sValue.AxceedAmount}} INR
+                                                        </span>
+                                                    </td>
+                                                    <td>
+                                                        <input type="checkbox"
+                                                               ng-model="sValue.IsRequestForExcess"
+                                                               ng-disabled="true">
+                                                    </td>
+                                                    <td class="clstd">
+                                                        {{sValue.Remarks}}
+                                                    </td>
+                                                    <td class="clstd">
+                                                        <input type="checkbox"
+                                                               ng-click="vm.SelectRow(sValue)"
+                                                               ng-model="sValue.IsAccepted">
+                                                    </td>
+
+                                                    <td align="center">
+                                                        <div class="floatleft">
+                                                            <input valid-number name="ApprovedAmount"
+                                                                   @*ng-keyup="CalculateTotal($event,sValue,'MOBR')"*@
+                                                                   ng-disabled="!sValue.IsAccepted"
+                                                                   ng-keyup="vm.CalculateApprovedTotal(sValue)"
+                                                                   @*ng-mouseleave="vm.CheckInputAmount(sValue)"*@
+                                                                   ng-model="sValue.ApprovedAmount"
+                                                                   class="wdth100 textboxBorder inputTransparent" placeholder="000 INR" maxlength="7">
+                                                        </div>
+                                                        @*{{sValue.ApprovedAmount}} INR*@
+                                                    </td>
+
+                                                    <td class="clstd">
+                                                        <div class="control-group">
+                                                            <input name="ApproverRemarks"
+                                                                   ng-model="sValue.ApproverRemarks" type="text"
+                                                                   class="wdth100 textboxBorder inputTransparent" placeholder="" maxlength="300">
+                                                        </div>
+                                                    </td>
+
+                                                </tr>
+
+                                            </tbody>
+                                            <tfoot>
+                                                <tr>
+                                                    <th colspan="2" style="text-align:right !important">
+                                                        Mobile Requested Bills Total:
+                                                    </th>
+                                                    <th>
+                                                        {{(MobileReimbursement_Amount_Total | number:2)}} INR
+                                                    </th>
+
+                                                    <th>
+                                                    </th>
+
+                                                    <th colspan="2" style="text-align:right !important">
+                                                        Mobile Rejected Bills Total:
+                                                    </th>
+                                                    <th>
+                                                        {{(MobileReimbursement_RejectedAmount_Total | number:2)}} INR
+                                                    </th>
+
+                                                    <th>
+                                                    </th>
+
+                                                    <th colspan="2" style="text-align:right !important">
+                                                        Mobile Approved Bills Total:
+                                                    </th>
+                                                    <th>
+                                                        {{(MobileReimbursement_ApprovedAmount_Total | number:2)}} INR
+                                                    </th>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+                                        @*</div>*@
+
+                                    </div>
+                                </div>
+                                <!--#endregion -->
+                                <!--#region Conveyance Reimbursement start -->
+                                <div class="panel panel-default" ng-show="IsShowConveyancePanel">
+                                    <div class="panel-heading mousecursor" style="background-color:#eeeeee;">
+                                        <div id="headMedical" class="panel-title" data-toggle="collapse" href="#collapseCONV" data-parent="#accordion">
+                                            <a>Conveyance Reimbursement</a>
+                                            <div class="salaryreimbus_accordian_div">
+                                                <span>Requested Amount: {{ ConveyanceReimbursement_Amount_Total | number:2 }} INR </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="collapseCONV" class="panel-collapse collapse">
+                                        @*<div class="panel-body">*@
+                                        <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                            @*<thead>
+                                                    <tr style="background-color:#ffffff;color: black;">
+                                                        <th class="column-title" style="width: 90px;vertical-align: middle;">Fuel Price/Litre</th>
+                                                        <th class="column-title" style="width: 90px;">
+                                                            <input valid-number ng-model="vm.Fuel_Price_Litre_INR_Km" style="width:120px"
+                                                                   class="form-control"
+                                                                   placeholder="000 INR" maxlength="7">
+                                                        </th>
+                                                        <th class="column-title" style="vertical-align: middle;">INR/Km</th>
+                                                        <th class="column-title" colspan="7"></th>
+                                                    </tr>
+                                                </thead>*@
+                                            @*<thead>
+                                                    <tr class="headings">
+                                                        <td colspan="11" style="text-align:right">
+                                                            <i class="fa fa-plus-circle fa-lg icon-margin iconAdd iconSize" data-toggle="modal" ng-click="vm.addRow('CONR')" title="Add Row"></i>
+                                                            <i class="fa fa-files-o fa-lg icon-margin iconSize" title="Copy Row" ng-click="vm.copyRow('CONR')"></i>
+                                                            <i class="fa fa-times-circle fa-lg iconSize iconDelete" ng-click="vm.removeRow('CONR')" title="Delete Row"></i>
+                                                        </td>
+                                                    </tr>
+                                                </thead>*@
+                                            <thead>
+                                                <tr class="headings">
+                                                    @*<th>
+                                                            <input type="checkbox" ng-model="ConveyanceReimbursement.IsSelectedAll" ng-click="vm.SelectedAllRows('CONR')">
+                                                        </th>*@
+                                                    <th class="column-title">Sr. No </th>
+                                                    <th class="column-title">Journey Date</th>
+                                                    <th class="column-title">Bill Number </th>
+                                                    <th class="column-title">Vehicle Type </th>
+                                                    <th class="column-title">Fuel Type </th>
+                                                    <th class="column-title">Distance (Kms) </th>
+                                                    <th class="column-title">First Destination </th>
+                                                    <th class="column-title">End Destination </th>
+                                                    <th class="column-title">Bill Amount </th>
+                                                    <th class="column-title">Remarks </th>
+                                                    <th class="column-title">Approve </th>
+                                                    <th class="column-title">Approve Amount </th>
+                                                    <th class="column-title">Approver/HOD Remarks </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="even pointer" ng-repeat="sValue in ConveyanceReimbursement track by $index" ng-on-finish-render>
+
+                                                    @*<td class="clstd"><input type="checkbox" ng-model="sValue.IsSelected" style="margin:3px !important;"></td>*@
+
+                                                    <td style="margin:3px !important;">{{$index+1}}</td>
+                                                    <td class="clstd">
+                                                        {{sValue.JourneyDate}}
+                                                        @*<div class="">
+                                                                <div class="input-group" style="margin-bottom:0px !important">
+                                                                    <input type="text"
+                                                                           name="journeydate"
+                                                                           class="form-control"
+                                                                           min-date="postDatePickerData.minDate.minDate"
+                                                                           max-date="postDatePickerData.minDate.maxDate"
+                                                                           uib-datepicker-popup="{{postDatePickerData.format}}"
+                                                                           ng-model="sValue.JourneyDate"
+                                                                           is-open="sValue.IsDateTimeOpen"
+                                                                           close-text="Close"
+                                                                           show-button-bar="false"
+                                                                           disabled />
+                                                                    <span class="input-group-btn">
+                                                                        <button type="button" class="btn btn-default btn-calendar"
+                                                                                ng-click="OpenDatePicker(sValue,'CONR',$event)">
+                                                                            <i class="glyphicon glyphicon-calendar"></i>
+                                                                        </button>
+                                                                    </span>
+                                                                </div>
+                                                            </div>*@
+                                                    </td>
+                                                    <td class="clstd">
+                                                        @*<div class="control-group">
+                                                                <input alpha-numeric-only
+                                                                       name="BillNumber"
+                                                                       ng-model="sValue.BillNumber" type="text"
+                                                                       class="wdth100 textboxBorder inputTransparent" placeholder="" maxlength="25">
+                                                            </div>*@
+
+                                                        {{sValue.BillNumber}}
+                                                    </td>
+
+                                                    <td class="clstd">
+                                                        @*<select class="form-control"
+                                                                    ng-model="sValue.VehicleReimTypeId"
+                                                                    ng-options="item.Id as item.Name for item in sValue.VRType | filter:{SubType:'CONR'}">
+                                                                <option value="" selected>--Select--</option>
+                                                            </select>*@
+
+                                                        {{sValue.VehicleReimTypeName}}
+
+                                                    </td>
+                                                    <td class="clstd">
+                                                        {{sValue.FuelType}}
+                                                    </td>
+                                                    <td class="clstd">
+                                                        @*<div class="control-group">
+                                                                <input alpha-numeric-only
+                                                                       name="DistanceInKm"
+                                                                       ng-model="sValue.DistanceInKm" type="text"
+                                                                       class="wdth100 textboxBorder inputTransparent" placeholder="" maxlength="10">
+                                                            </div>*@
+                                                        {{sValue.DistanceInKm}}
+                                                    </td>
+                                                    <td class="clstd">
+                                                        @*<div class="control-group">
+                                                                <input name="FirstDestination"
+                                                                       ng-model="sValue.FirstDestination" type="text"
+                                                                       class="wdth100 textboxBorder inputTransparent" placeholder="" maxlength="300">
+                                                            </div>*@
+
+                                                        {{sValue.FirstDestination}}
+
+                                                    </td>
+
+                                                    <td class="clstd">
+                                                        @*<div class="control-group">
+                                                                <input name="EndDestination"
+                                                                       ng-model="sValue.EndDestination" type="text"
+                                                                       class="wdth100 textboxBorder inputTransparent" placeholder="" maxlength="300">
+                                                            </div>*@
+                                                        {{sValue.EndDestination}}
+                                                    </td>
+
+                                                    <td align="center">
+                                                        @*<div class="floatleft">
+                                                                <input valid-number name="BillAmount"
+                                                                       ng-keyup="CalculateTotal($event,sValue,'CONR')"
+                                                                       ng-model="sValue.BillAmount"
+                                                                       class="wdth100 textboxBorder inputTransparent" placeholder="000 INR" maxlength="7">
+                                                            </div>*@
+
+                                                        {{sValue.BillAmount}} INR
+                                                    </td>
+                                                    <td class="clstd">
+                                                        {{sValue.Remarks}}
+                                                    </td>
+                                                    <td class="clstd">
+                                                        <input type="checkbox"
+                                                               ng-click="vm.SelectRow(sValue)"
+                                                               ng-model="sValue.IsAccepted">
+                                                    </td>
+                                                    <td align="center">
+                                                        @*{{sValue.ApprovedAmount}} INR*@
+
+                                                        <div class="floatleft">
+                                                            <input valid-number name="ApprovedAmount"
+                                                                   @*ng-keyup="CalculateTotal($event,sValue,'CONR')"*@
+                                                                   ng-disabled="!sValue.IsAccepted"
+                                                                   ng-keyup="vm.CalculateApprovedTotal(sValue)"
+                                                                   ng-model="sValue.ApprovedAmount"
+                                                                   class="wdth100 textboxBorder inputTransparent" placeholder="000 INR" maxlength="7">
+                                                        </div>
+                                                    </td>
+                                                    <td class="clstd">
+                                                        <div class="control-group">
+                                                            <input name="ApproverRemarks"
+                                                                   ng-model="sValue.ApproverRemarks" type="text"
+                                                                   class="wdth100 textboxBorder inputTransparent" placeholder="" maxlength="300">
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                            @*<tfoot>
+                                                    <tr>
+                                                        <th colspan="10">
+                                                        </th>
+                                                        <th style="text-align:right !important">
+                                                            Conveyance Bills Total:
+                                                        </th>
+                                                        <th>
+                                                            {{(ConveyanceReimbursement_Amount_Total | number:2)}} INR
+                                                        </th>
+                                                    </tr>
+                                                </tfoot>*@
+
+
+                                            <tfoot>
+                                                <tr>
+                                                    <th colspan="2" style="text-align:right !important">
+                                                        Conveyance Requested Bills Total:
+                                                    </th>
+                                                    <th>
+                                                        {{(ConveyanceReimbursement_Amount_Total | number:2)}} INR
+                                                    </th>
+
+                                                    <th colspan="2">
+                                                    </th>
+
+                                                    <th colspan="2" style="text-align:right !important">
+                                                        Conveyance Rejected Bills Total:
+                                                    </th>
+                                                    <th>
+                                                        {{(ConveyanceReimbursement_RejectedAmount_Total | number:2)}} INR
+                                                    </th>
+
+                                                    <th colspan="2">
+                                                    </th>
+
+                                                    <th colspan="2" style="text-align:right !important">
+                                                        Conveyance Approved Bills Total:
+                                                    </th>
+                                                    <th>
+                                                        {{(ConveyanceReimbursement_ApprovedAmount_Total | number:2)}} INR
+                                                    </th>
+                                                </tr>
+                                            </tfoot>
+
+                                        </table>
+                                        @*</div>*@
+
+                                    </div>
+                                </div>
+                                <!--#endregion -->
+                                <!--#region Other Reimbursement start -->
+                                <div class="panel panel-default" ng-show="IsShowOtherPanel">
+                                    <div class="panel-heading mousecursor" style="background-color: #eeeeee;">
+                                        <div id="headMedical" class="panel-title" data-toggle="collapse" href="#collapseOther" data-parent="#accordion">
+                                            <a>Other Reimbursement</a>
+                                            <div class="salaryreimbus_accordian_div">
+                                                <span>Requested Amount: {{ OtherReimbursement_Amount_Total | number:2 }} INR </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="collapseOther" class="panel-collapse collapse">
+
+                                        <table class="table table-striped responsive-utilities jambo_table bulk_action" style="margin-bottom: 4px;">
+                                            @*<thead>
+                                                    <tr class="headings">
+                                                        <td colspan="11" style="text-align:right">
+                                                            <i class="fa fa-plus-circle fa-lg icon-margin iconAdd iconSize" data-toggle="modal" ng-click="vm.addRow('OTHR')" title="Add Row"></i>
+                                                            <i class="fa fa-files-o fa-lg icon-margin iconSize" title="Copy Row" ng-click="vm.copyRow('OTHR')"></i>
+                                                            <i class="fa fa-times-circle fa-lg iconSize iconDelete" ng-click="vm.removeRow('OTHR')" title="Delete Row"></i>
+                                                        </td>
+                                                    </tr>
+                                                </thead>*@
+                                            <thead>
+                                                <tr class="headings">
+                                                    @*<th>
+                                                            <input type="checkbox" ng-model="OtherReimbursement.IsSelectedAll" ng-click="vm.SelectedAllRows('OTHR')">
+                                                        </th>*@
+                                                    <th class="column-title">Sr. No </th>
+                                                    <th class="column-title">Reimburse Type</th>
+                                                    <th class="column-title">Bill Date (DD/MM/YYYY)</th>
+                                                    <th class="column-title">Bill Number </th>
+                                                    <th class="column-title">Vendor Name </th>
+                                                    <th class="column-title">Bill Amount </th>
+                                                    <th class="column-title">Remarks </th>
+                                                    <th class="column-title">Approve </th>
+                                                    <th class="column-title">Approve Amount </th>
+                                                    <th class="column-title">Approver/HOD Remarks </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="even pointer" ng-repeat="sValue in OtherReimbursement track by $index" ng-on-finish-render>
+
+                                                    @*<td class="clstd"><input type="checkbox" ng-model="sValue.IsSelected" style="margin:3px !important;"></td>*@
+
+                                                    <td style="margin:3px !important;">{{$index+1}}</td>
+
+                                                    <td class="clstd">
+                                                        @*<select class="form-control"
+                                                                    ng-model="sValue.VehicleReimTypeId"
+                                                                    ng-options="item.Id as item.Name for item in sValue.VRType | filter:{SubType:'OTHR'}">
+                                                                <option value="" selected>--Select--</option>
+                                                            </select>*@
+                                                        {{sValue.VehicleReimTypeName}}
+                                                    </td>
+
+                                                    <td class="clstd">
+                                                        {{sValue.BillDate}}
+                                                        @*<div class="">
+                                                                <div class="input-group" style="margin-bottom:0px !important">
+                                                                    <input type="text"
+                                                                           name="journeydate"
+                                                                           class="form-control"
+                                                                           min-date="postDatePickerData.minDate.minDate"
+                                                                           max-date="postDatePickerData.minDate.maxDate"
+                                                                           uib-datepicker-popup="{{postDatePickerData.format}}"
+                                                                           ng-model="sValue.BillDate"
+                                                                           is-open="sValue.IsDateTimeOpen"
+                                                                           close-text="Close"
+                                                                           show-button-bar="false"
+                                                                           disabled />
+                                                                    <span class="input-group-btn">
+                                                                        <button type="button" class="btn btn-default btn-calendar"
+                                                                                ng-click="OpenDatePicker(sValue,'OTHR',$event)">
+                                                                            <i class="glyphicon glyphicon-calendar"></i>
+                                                                        </button>
+                                                                    </span>
+                                                                </div>
+                                                            </div>*@
+                                                    </td>
+                                                    <td class="clstd">
+                                                        @*<div class="control-group">
+                                                                <input alpha-numeric-only
+                                                                       name="BillNumber"
+                                                                       ng-model="sValue.BillNumber" type="text"
+                                                                       class="wdth100 textboxBorder inputTransparent" placeholder="" maxlength="25">
+                                                            </div>*@
+                                                        {{sValue.BillNumber}}
+                                                    </td>
+                                                    <td class="clstd">
+                                                        @*<div class="control-group">
+                                                                <input name="VendorName"
+                                                                       ng-model="sValue.VendorName" type="text"
+                                                                       class="wdth100 textboxBorder inputTransparent" placeholder="" maxlength="150">
+                                                            </div>*@
+                                                        {{sValue.VendorName}}
+                                                    </td>
+                                                    <td align="center">
+                                                        @*<div class="floatleft">
+                                                                <input valid-number name="BillAmount"
+                                                                       ng-keyup="CalculateTotal($event,sValue,'OTHR')"
+                                                                       ng-model="sValue.BillAmount"
+                                                                       class="wdth100 textboxBorder inputTransparent" placeholder="000 INR" maxlength="7">
+                                                            </div>*@
+                                                        {{sValue.BillAmount}} INR
+                                                    </td>
+                                                    <td class="clstd">
+                                                        {{sValue.Remarks}}
+                                                    </td>
+                                                    <td class="clstd">
+                                                        <input type="checkbox"
+                                                               ng-click="vm.SelectRow(sValue)"
+                                                               ng-model="sValue.IsAccepted">
+                                                    </td>
+                                                    <td align="center">
+                                                        @*{{sValue.ApprovedAmount}} INR*@
+
+                                                        <div class="floatleft">
+                                                            <input valid-number name="ApprovedAmount"
+                                                                   @*ng-keyup="CalculateTotal($event,sValue,'OTHR')"*@
+                                                                   ng-disabled="!sValue.IsAccepted"
+                                                                   ng-keyup="vm.CalculateApprovedTotal(sValue)"
+                                                                   ng-model="sValue.ApprovedAmount"
+                                                                   class="wdth100 textboxBorder inputTransparent" placeholder="000 INR" maxlength="7">
+                                                        </div>
+                                                    </td>
+                                                    <td class="clstd">
+                                                        <div class="control-group">
+                                                            <input name="ApproverRemarks"
+                                                                   ng-model="sValue.ApproverRemarks" type="text"
+                                                                   class="wdth100 textboxBorder inputTransparent" placeholder="" maxlength="300">
+                                                        </div>
+                                                    </td>
+                                                </tr>
+
+                                            </tbody>
+                                            @*<tfoot>
+                                                    <tr>
+                                                        <th colspan="8">
+                                                        </th>
+                                                        <th style="text-align:right !important">
+                                                            Other Bills Total:
+                                                        </th>
+                                                        <th>
+                                                            {{(OtherReimbursement_Amount_Total | number:2)}} INR
+                                                        </th>
+                                                    </tr>
+                                                </tfoot>*@
+
+                                            <tfoot>
+                                                <tr>
+                                                    <th colspan="2" style="text-align:right !important">
+                                                        Other Requested Bills Total:
+                                                    </th>
+                                                    <th>
+                                                        {{(OtherReimbursement_Amount_Total | number:2)}} INR
+                                                    </th>
+
+                                                    <th>
+                                                    </th>
+
+                                                    <th colspan="2" style="text-align:right !important">
+                                                        Other Rejected Bills Total:
+                                                    </th>
+                                                    <th>
+                                                        {{(OtherReimbursement_RejectedAmount_Total | number:2)}} INR
+                                                    </th>
+
+                                                    <th colspan="2" style="text-align:right !important">
+                                                        Other Approved Bills Total:
+                                                    </th>
+                                                    <th>
+                                                        {{(OtherReimbursement_ApprovedAmount_Total | number:2)}} INR
+                                                    </th>
+                                                </tr>
+                                            </tfoot>
+                                        </table>
+
+                                        @*<div class="clrPadding col-md-12">
+                                                <h4 class="borBottom"></h4>
+                                                <p>
+                                                    <strong>Notes:</strong>
+                                                    <span> To select the expense type,refer the description geive below</span>
+                                                    <ol>
+                                                        <li>Guest House</li>
+                                                        <li>Medical & Dispensary</li>
+                                                        <li>Staff Refreshment & Food</li>
+                                                        <li>Staff Welfare</li>
+                                                        <li>Meeting & Conference</li>
+                                                        <li>Business Promotion</li>
+                                                        <li>Legal</li>
+                                                        <li>Courier/Postage/Telegram</li>
+                                                        <li>Books & Periodicals</li>
+                                                        <li>Office Expenses</li>
+                                                        <li>Site Expenses</li>
+                                                        <li>Vehicle Running Exps</li>
+                                                    </ol>
+                                                </p>
+                                            </div>*@
+                                        @*</div>*@
+
+                                    </div>
+                                </div>
+                                <!--#endregion -->
+                            </div>
+                        </div>
+                    </div>
+                    <table class="table table-striped responsive-utilities jambo_table bulk_action" style="margin-bottom: 4px;">
+                        <thead>
+                            <tr style="background-color:#ffffff;color: black;">
+                                <th class="column-title">
+                                    <h4 style="float:left;">Requested Grand Total :  {{ Grand_Amount_Total | number:2 }} INR </h4>
+                                    <h4 style="float:right;">Approved Grand Total :  {{ Grand_ApprovedAmount_Total | number:2 }} INR </h4>
+                                </th>
+                            </tr>
+                        </thead>
+                    </table>
+
+                    @*<div class="form-group">
+                            <div class="clrPadding col-md-12">
+                                <h4 style="float:left;">Requested Grand Total :  {{ Grand_Amount_Total | number:2 }} INR </h4>
+                                <h4 style="float:right;">Approved Grand Total :  {{ Grand_ApprovedAmount_Total | number:2 }} INR </h4>
+                            </div>
+                            <div class="clrPadding col-md-12">
+                                    <h4 class="borBottom"></h4>
+                                    <input type="checkbox" name="chkDecl" ng-disabled="true" checked /> I declare that the expense incurred have been used for Official Purpose only.
+                                    <p>
+                                        <strong>Notes:</strong>
+                                        <ol>
+                                            <li>Bill dates can’t be 60 days prior to the request submission date.</li>
+                                            <li>In case of mobile reimbursement claim in excess to approved limit, please select the HOD check box. Only upon HOD approval for the excess, the same shall be paid by F&A.</li>
+                                            <li>For other reimbursements, selection of HOD check box is mandatory. Only upon HOD approval for the excess, the same shall be paid by F&A.</li>
+                                            <li>Upon receipt of PDF through email , please submit all the bills in original at your respective F&A department within 2 days.</li>
+                                            <li>Please submit all the bills in original at your respective F&A department. Xerox copy shall not be processed.</li>
+                                        </ol>
+                                    </p>
+                                </div>
+                        </div>*@
+                    @*<div class="ln_solid"></div>*@
+                    <div class="form-group">
+                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+                            <button type="button" ng-click="vm.redirectToInstance()" class="btn btn-primary">Cancel</button>
+                            <button type="button" ng-disabled="vm.InitiatorDisable" ng-click="vm.submitReimbursement()" class="btn btn-success">Submit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div>
+
+            @*<script type="text/javascript">
+                    $(document).ready(function () {
+                        $('#ltabilldatepicker,#startltadate, #endltadate, #birthday, #toDate, #FromDate,#billdatepicker,.txtTelephoneCal,#txtFuelbillDate,#Driverbilldatepicker,#ltabillfrom,#ltabillto,#birtherday').datepicker({
+                            changeMonth: true,
+                            changeYear: true,
+                            dateFormat: 'dd/mm/yy',
+                        }, function (start, end, label) {
+                            console.log(start.toISOString(), end.toISOString(), label);
+                        });
+                    });
+                </script>*@
+        </div>
+    </div>
+</div>
+<!-- /page content -->

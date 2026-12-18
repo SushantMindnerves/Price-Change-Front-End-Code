@@ -1,0 +1,225 @@
+﻿
+@{
+    ViewBag.Title = "Search";
+    Layout = null;
+}
+
+<div class="" ng-controller="ExpRemSearchCtlr as vm">
+    <div class="page-title">
+        <div class="title_left">
+            <h3>Expense Reimbursement Report</h3>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>Search Instance</h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <br />
+              
+                    <div class="labelfont form-horizontal form-label-left input_mask">
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-3 col-sm-4 col-xs-12  form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Instance ID:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input numbers-only ng-model="vm.instanceId" autocomplete="off" id="instanceId" class="form-control wd99">
+                                </div>
+                            </div>
+
+                            <div class="clrPadding col-md-3 col-sm-4 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Employee Code:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input id="employeeCode" numbers-only ng-model="vm.employeeCode" autocomplete="off" class="form-control wd99" required="required" type="text">
+                                </div>
+                            </div>
+
+                            <div class="clrPadding col-md-3 col-sm-4 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Request Date From:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <div class="input-group wd99">
+                                        <input type="text"
+                                               name="appliedFrom"
+                                               class="form-control"
+                                               min-date="postDatePickerData.minDate.minDate"
+                                               max-date="postDatePickerData.maxDate.maxDate"
+                                               uib-datepicker-popup="{{postDatePickerData.format}}"
+                                               ng-model="vm.InitiateFromDate"
+                                               is-open="vm.IsInitiateFromDateOpen"
+                                               close-text="Close"
+                                               show-button-bar="true"
+                                               ng-change="vm.InitiateFromDateChange(this)"
+                                               disabled />
+                                        <span class="input-group-btn">
+                                            <button type="button" class="btn btn-default btn-calendar" ng-click="openDatePicker('InitiateFromDate',$event)"><i class="glyphicon glyphicon-calendar"></i></button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-3 col-sm-4 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Request Date To:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <div class="input-group wd99">
+                                        <input type="text"
+                                               name="appliedTill"
+                                               class="form-control"
+                                               min-date="postDatePickerData.minDate.minDate"
+                                               max-date="postDatePickerData.maxDate.maxDate"
+                                               uib-datepicker-popup="{{postDatePickerData.format}}"
+                                               ng-model="vm.InitiateToDate"
+                                               is-open="vm.IsInitiateToDateOpen"
+                                               close-text="Close"
+                                               show-button-bar="true"
+                                               ng-change="vm.InitiateToDateChange(this)"
+                                               disabled />
+                                        <span class="input-group-btn">
+                                            <button type="button" class="btn btn-default btn-calendar" ng-click="openDatePicker('InitiateToDate',$event)"><i class="glyphicon glyphicon-calendar"></i></button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-3 col-sm-4 col-xs-12  form-group  has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Request Status :</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <select style="padding: 2px !important;" class="form-control wd99"
+                                            ng-model="vm.StatusId"
+                                            ng-options="item.id as item.name for item in vm.StatusTypes">
+                                        @*<option value="0" selected>All</option>*@
+                                        <option value="" disabled>--Select--</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="clrPadding col-md-3 col-sm-4 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Pending With DomainId:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input id="PendingWith" ng-model="vm.PendingWith" autocomplete="off" class="form-control wd99" required="required" type="text">
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="form-group">
+
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-12 borderAll">
+                                <p class="m0 p10"><strong>Note:</strong>You will be able to view report from Expense reimbursement by entering instance ID, Employee code, request date from, request date to till. Links for the same are provided below.</p>
+                            </div>
+                        </div>
+                        <div class="ln_solid"></div>
+                        <div class="form-group">
+                            <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+                                <button type="button" ng-click="vm.resetReport()" class="btn btn-primary">Reset</button>
+                                <button type="button" ng-click="vm.submitReport()" class="btn btn-success">Submit</button>
+                            </div>
+                        </div>
+                        <div class="row" ng-show="vm.InstanceInfo != 0">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div style="overflow: auto;">
+                                    <table id="tableToExport" class="table table-striped table-hover jambo_table" border="1">
+                                        <thead>
+                                            <tr class="headings">
+                                                <td colspan="19" align="left">
+                                                    <button id="btnExportExcel" class="btn btn-sm btn-success" ng-click="vm.exportToExcel()"> <i class="fa fa-file-excel-o"></i></button>
+                                                    @*<button id="btnExportPDF" class="btn btn-sm btn-danger" ng-click="vm.exportToPDF()"> <i class="fa fa-file-pdf-o"></i></button>*@
+                                                </td>
+                                            </tr>
+                                            <tr class="headings">
+                                                <th class="column-title">Sr. No</th>
+                                                <th class="column-title">Request Id</th>
+                                                <th class="column-title">Initiator</th>
+                                                <th class="column-title">Request Date</th>
+                                                <th class="column-title">Status</th>
+                                                <th class="column-title">Pending With</th>
+                                                <th class="column-title">Mobile Reimbursement Requested Amount</th>
+                                                <th class="column-title">Mobile Reimbursement Approved Amount</th>
+                                                <th class="column-title">Conveyance Reimbursement Requested Amount</th>
+                                                <th class="column-title">Conveyance Reimbursement Approved Amount</th>
+                                                <th class="column-title">Other Reimbursement Requested Amount</th>
+                                                <th class="column-title">Other Reimbursement Approved Amount</th>
+                                                <th class="column-title">1st Approver</th>
+                                                <th class="column-title">1st Approver Date</th>
+                                                <th class="column-title">2nd Approver</th>
+                                                <th class="column-title">2nd Approver Date</th>
+                                                <th class="column-title">Posting Date</th>
+                                                <th class="column-title">Posting Message</th>
+                                                <th class="column-title">View Request</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="even pointer" ng-repeat="instance in vm.InstanceInfo">
+                                                <td>{{ instance.SrNo }}</td>
+                                                <td>{{ instance.RequestId }}</td>
+                                                <td>{{ instance.Initiator}}</td>
+                                                <td>{{ instance.InitiatorDate }}</td>
+                                                <td>{{ instance.InstanceStatus }}</td>
+                                                <td>{{ instance.NextUser }}</td>
+                                                <td>{{ instance.MobReimRequestedAmt }}</td>
+                                                <td>{{ instance.MobReimApprovedAmt }}</td>
+                                                <td>{{ instance.ConReimRequestedAmt }}</td>
+                                                <td>{{ instance.ConReimApprovedAmt }}</td>
+                                                <td>{{ instance.OthReimRequestedAmt }}</td>
+                                                <td>{{ instance.OthReimApprovedAmt }}</td>
+                                                <td>{{ instance.Approver1 }}</td>
+                                                <td>{{ instance.Approver1Date }}</td>
+                                                <td>{{ instance.Approver2 }}</td>
+                                                <td>{{ instance.Approver2Date }}</td>
+                                                <td>{{ instance.PostingDate }}</td>
+                                                <td>{{ instance.PostingMsg }}</td>
+                                                <td class="" align="center">
+                                                    <a href="#" ui-sref="instance/VendorBlock({ InstaceId: instance.RequestId })" data-toggle="modal" title="View Details" target="_blank"><span class="fa fa-eye fa-2x text-info"></span></a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="invalidFromDateModal" modal="showModal" class="modal fade bs-example-modal-sm in" tabindex="-1" role="dialog" aria-hidden="false" style="display: none;">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                        </div>
+                        <div class="modal-body">
+                            <span class="fontsize" ng-bind="vm.fromDateMessage">
+                            </span>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-success">Ok</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div id="invalidToDateModal" modal="showModal" class="modal fade bs-example-modal-sm in" tabindex="-1" role="dialog" aria-hidden="false" style="display: none;">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                        </div>
+                        <div class="modal-body">
+                            <span class="fontsize" ng-bind="vm.toDateMessage">
+
+                            </span>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-success">Ok</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

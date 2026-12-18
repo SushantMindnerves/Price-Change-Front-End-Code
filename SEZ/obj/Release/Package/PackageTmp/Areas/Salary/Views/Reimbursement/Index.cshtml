@@ -1,0 +1,1228 @@
+﻿
+@{
+    ViewBag.Title = "Salary Reimbursement";
+    Layout = null;
+}
+
+<div class="" ng-controller="SalaryReimbursement as vm">
+    
+    <div class="page-title">
+        <div class="title_left">
+            <h3>Salary Reimbursement </h3>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2>Employee Details</h2>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="x_content">
+                    <br />
+                    <div class="labelfont form-horizontal form-label-left input_mask">
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Submission Date:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+
+                                    <div class="inner-addon right-addon">
+                                        <input ng-model="vm.sumbmissionDate" id="birtherday" class="date-picker form-control wd99" type="text" disabled />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class=" clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Name:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+
+                                    <input readonly ng-model="vm.empName" class="date-picker form-control wd99 active" type="text">
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Employee Code:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input readonly ng-model="vm.SAPEmployeeDetails.EMPLOYEENUMBER" class="form-control wd99" type="text">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group employeefont">
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Company:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input readonly ng-model="vm.companyCodeAndName" class="form-control wd99" type="text">
+                                </div>
+                            </div>
+
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Location:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input readonly ng-model="vm.nameoflocation" class="form-control wd99" type="text">
+                                </div>
+                            </div>
+                            <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">BU/Department:</label>
+                                <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                    <input readonly ng-model="vm.department" class="form-control wd99" type="text">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="clrPadding col-md-12">
+                                <h4 class="borBottom"></h4>
+                                <p><strong>Note: Click on Reimbursement type to enter details</strong></p>
+                            </div>
+                            <div class="clrPadding col-md-2">
+                                <input type="radio" id="Other" name="RemType" ng-click="vm.hideShowLTA('OR')" checked> <label for="Other" class="control-label"> Other Reimbursement</label> 
+                            </div>
+                            <div class="clrPadding col-md-2">
+                                <input type="radio" id="LTRA" name="RemType" ng-click="vm.hideShowLTA('LTAR')"> <label for="LTRA" class="control-label"> LTA Reimbursement </label> 
+                            </div>
+                        </div>
+                        <!-- Accordion -->
+                        <div class="panel-group" id="accordion">
+                            <div class="panel panel-default" ng-show="vm.showMessage">
+                                <div class="inner-addon right-addon text-center">
+                                    <label>You have not declared amount for any reimbursement type.</label>
+                                </div>
+                            </div>
+
+                            <div class="panel" ng-show="vm.otherRem">
+                                <div class="panel panel-default" ng-show="vm.showMedical">
+                                    <div class="panel-heading mousecursor" ng-click="vm.checkDeclaredAmt('Medical')">
+                                        <div id="headMedical" class="panel-title" data-toggle="collapse" href="#collapseOne" data-parent="#accordion">
+                                            <a>Medical Reimbursement</a>
+                                            <div class="salaryreimbus_accordian_div">
+                                                <span>Requested Amount: {{ medicalBilltotal | number:2 }} INR </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="collapseOne" class="panel-collapse collapse">
+                                        <div class="panel-body">
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Eligible:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapMedicalMonthlyData.eligible" class="form-control" type="text" disabled>
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Declared:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapMedicalMonthlyData.dec_amt" class="form-control" type="text" disabled>
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Cumulative Declared:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapMedicalMonthlyData.cumulative_declared" class="form-control" type="text" disabled>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Reimbursed (claimed) Till Date:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapMedicalMonthlyData.reim_claimed_till_date" class="form-control " type="text" disabled>
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Bill Amount Till Date:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapMedicalMonthlyData.bills_amount_till_date" class="form-control" type="text" disabled>
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Balance (Eligible) upto last month:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapMedicalMonthlyData.bal_dec_till_pre" class="form-control" type="text" disabled>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Excess (Bills) Amount Till Previous:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapMedicalMonthlyData.excess_bills_amt_till_pre" class="form-control " type="text" disabled>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <table class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                <thead>
+                                                    <tr>
+                                                        <td colspan="7" align="right">
+                                                            <i class="fa fa-plus-circle fa-lg icon-margin iconAdd iconSize" data-toggle="modal" @*data-target=".bs-example-modal-sm" *@ ng-click="vm.addRow()" title="Add Row"></i>
+                                                            <i class="fa fa-files-o fa-lg icon-margin iconSize" title="Copy Row" ng-click="vm.copySelectedRows(1)"></i>
+                                                            <i class="fa fa-times-circle fa-lg iconSize iconDelete" ng-click="vm.removeMedicalInfo(1)" title="Delete Row"></i>
+                                                        </td>
+                                                    </tr>
+                                                    <tr class="headings">
+                                                        <th>
+                                                            <input type="checkbox" ng-model="selectMedicalAll" ng-click="vm.selectMedicalAll(1)">
+                                                        </th>
+                                                        <th class="column-title">Sr. No </th>
+                                                        <th class="column-title width17">Bill Date </th>
+                                                        <th class="column-title">Bill Number </th>
+                                                        <th class="column-title">Chemist/Doctor Name </th>
+                                                        <th class="column-title">Details </th>
+                                                        <th class="column-title">Bill Amount </th>
+
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr class="even pointer" id="defaultValidationClassesPart" ng-if="isRecordAddedMedical">
+                                                        <td colspan="7">
+                                                            <div class="inner-addon right-addon text-center">
+                                                                <label>There are no Medical bills added. Please click on 'Add Row' button to add the bills.</label>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr class="even pointer" ng-repeat="Billinfo in CommonBillsMed track by $index" ng-on-finish-render>
+
+                                                        <td><input type="checkbox" ng-model="Billinfo.isDelete"></td>
+                                                        <td>{{$index+1}}</td>
+                                                        <td>
+                                                            <div class="" ng-class="{true: 'errorcls' }[submitted && medicalForm.BilDate.$error.required]">
+                                                                <div class="input-group">
+                                                                    <input type="text"
+                                                                           name="BillDate"
+                                                                           class="form-control"
+                                                                           min-date="postDatePickerData.minDate.minDate"
+                                                                           max-date="postDatePickerData.maxDate.maxDate"
+                                                                           uib-datepicker-popup="{{postDatePickerData.format}}"
+                                                                           ng-model="Billinfo.BillDate"
+                                                                           is-open="Billinfo.open"
+                                                                           close-text="Close"
+                                                                           show-button-bar="false"
+                                                                           disabled />
+                                                                    <span class="input-group-btn">
+                                                                        <button type="button" class="btn btn-default btn-calendar" ng-click="openDatePicker(Billinfo,$event)"><i class="glyphicon glyphicon-calendar"></i></button>
+                                                                    </span>
+                                                                </div>
+
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="control-group" ng-class="{true: 'errorcls'}[submitted && medicalForm.BillNumber.$error.required]">
+                                                                <input alpha-numeric-only name="BillNo" ng-model="Billinfo.BillNumber" type="text" class="wdth100 textboxBorder inputTransparent" placeholder="" maxlength="25">
+                                                            </div>
+                                                        </td>
+
+                                                        <td>
+                                                            <div class="form-group" ng-class="{true: 'errorcls'}[submitted && medicalForm.DoctorName.$error.required]">
+                                                                <input name="DoctorName" ng-model="Billinfo.VendorName" type="text" class="wdth100 textboxBorder inputTransparent" placeholder="">
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="form-group" ng-class="{true: 'errorcls'}[submitted && medicalForm.Detials.$error.required]">
+                                                                <textarea name="Detials" ng-model="Billinfo.SubType" type="text" class="wdth100 textboxBorder inputTransparent" placeholder=""></textarea>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="form-group" ng-class="{true: 'errorcls'}[submitted && medicalForm.BillAmount.$error.required]">
+                                                                <div class="floatleft">
+                                                                    <input valid-number name="BillAmount" ng-keyup="onKeyUp($event,Billinfo.BillAmount)" ng-model="Billinfo.BillAmount" class="wdth100 textboxBorder inputTransparent" splaceholder="000 INR" maxlength="7">
+                                                                </div>
+                                                                <div class="floatleft">
+
+                                                                </div>
+                                                            </div>
+
+                                                        </td>
+                                                    </tr>
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel panel-default" ng-show="vm.showTelephone">
+                                    <div class="panel-heading mousecursor" ng-click="vm.checkDeclaredAmt('Telephone')">
+                                        <div id="headTelephone" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
+                                            <a>Telephone Reimbursement </a>
+                                            <div class="salaryreimbus_accordian_div">
+                                                <span>Requested Amount: {{teleBilltotal | number:2}} INR </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="collapseTwo" class="panel-collapse collapse">
+                                        <div class="panel-body">
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Eligible:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapTelephoneMonthlyData.eligible" class="form-control " type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Declared:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapTelephoneMonthlyData.dec_amt" class="form-control" type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Cumulative Declared:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapTelephoneMonthlyData.cumulative_declared" class="form-control" type="text">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Reimbursed (claimed) Till Date:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapTelephoneMonthlyData.reim_claimed_till_date" class="form-control " type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Bill Amount Till Date:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly class="form-control" ng-model="vm.sapTelephoneMonthlyData.bills_amount_till_date" type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Balance (Eligible) upto last month:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapTelephoneMonthlyData.bal_dec_till_pre" class="form-control" type="text">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Excess (Bills) Amount Till Previous:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly class="form-control" ng-model="vm.sapTelephoneMonthlyData.excess_bills_amt_till_pre" type="text">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <table class="table table-striped responsive-utilities jambo_table">
+                                                <thead>
+                                                    <tr>
+                                                        <td colspan="8" align="right">
+                                                            @*<i class="fa fa-plus-circle fa-lg icon-margin iconAdd iconSize" data-toggle="modal" ng-click="vm.addTelephoneBill()" title="Add Row"></i>*@
+                                                            @*<i class="fa fa-files-o fa-lg icon-margin iconSize" ng-click="vm.copySelectedRows(2)" title="Copy Row"></i>*@
+                                                            @*<i class="fa fa-times-circle fa-lg iconSize iconDelete" ng-click="vm.removeMedicalInfo(2)" title="Delete Row"></i>*@
+                                                            <button class="btn btn-sm btn-success" data-toggle="modal" ng-click="vm.addTelephoneBill()" title="Add Row"><i class="fa fa-plus-circle fa-lg"></i> Add Row</button>
+                                                            <button class="btn btn-sm btn-danger" data-toggle="modal" ng-click="vm.removeMedicalInfo(2)" title="Delete Row"><i class="fa fa-trash-o fa-lg"></i> Delete Row</button>
+                                                        </td>
+                                                    </tr>
+                                                    <tr class="headings">
+                                                        <th>
+                                                            <input type="checkbox" ng-model="selecTeleAll" ng-click="vm.selectMedicalAll(2)">
+                                                        </th>
+                                                        <th class="column-title">Sr. No </th>
+                                                        <th class="column-title width17">Bill Date </th>
+                                                        <th class="column-title">Bill Number </th>
+                                                        <th class="column-title">Service Provider</th>
+                                                        <th class="column-title">Telephone No </th>
+                                                        <th class="column-title">Telephone Type </th>
+                                                        <th class="column-title">Bill Amount</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @*telephone row for add details*@
+                                                    <tr class="even pointer" id="defaultValidationClassesPart" ng-if="isRecordAddedTele">
+                                                        <td colspan="8">
+                                                            <div class="inner-addon right-addon text-center">
+                                                                <label>There are no Telphone bills added. Please click on 'Add Row' button to add the bills.</label>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                        @*show telephone data*@
+                                                    <tr class="even pointer" ng-repeat="telBillinfo in CommonBillsTel track by $index">
+                                                        <td>
+                                                            <input type="checkbox" ng-model="telBillinfo.isDelete" class="ng-pristine ng-valid ng-touched">
+                                                        </td>
+                                                        <td>
+                                                            {{$index+1}}
+                                                        </td>
+                                                        <td>
+                                                            <div class="input-group">
+                                                                <input type="text"
+                                                                       name="BillDate"
+                                                                       class="form-control"
+                                                                       min-date="postDatePickerData.minDate.minDate"
+                                                                       max-date="postDatePickerData.maxDate.maxDate"
+                                                                       uib-datepicker-popup="{{postDatePickerData.format}}"
+                                                                       ng-model="telBillinfo.BillDate"
+                                                                       is-open="telBillinfo.open"
+                                                                       close-text="Close"
+                                                                       show-button-bar="false"
+                                                                       disabled />
+                                                                <span class="input-group-btn">
+                                                                    <button type="button" class="btn btn-default btn-calendar" ng-click="openDatePicker(telBillinfo,$event)"><i class="glyphicon glyphicon-calendar"></i></button>
+                                                                </span>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="control-group">
+                                                                <input alpha-numeric-only required="required" ng-class="{true: 'errorcls'}[submitted && teleForm.BillNumber.$error.required]" name="BillNumber" ng-model="telBillinfo.BillNumber" class="wdth100 textboxBorder inputTransparent" maxlength="25">
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="control-group">
+                                                                <input required="required" ng-class="{true: 'errorcls'}[submitted && teleForm.ServiceProvider.$error.required]" name="ServiceProvider" ng-model="telBillinfo.VendorName" type="text" class="wdth100 textboxBorder inputTransparent" placeholder="">
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="control-group">
+                                                                <input required="required" numbers-only maxlength="15" ng-class="{true: 'errorcls'}[submitted && teleForm.TelephoneNo.$error.required]" name="TelephoneNo" ng-model="telBillinfo.TelephoneNo" type="text" class="wdth100 textboxBorder inputTransparent" placeholder="">
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="control-group">
+                                                                <select ng-class="{true: 'errorcls'}[submitted && teleForm.SubType.$error.required]" name="TelephoneType" class="form-control" ng-model="telBillinfo.SubType">
+                                                                    <option value="">Select</option>
+                                                                    <option ng-repeat="teleData in vm.telephoneTypeData" value="{{teleData.id}}">{{teleData.name}}</option>
+                                                                </select>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="control-group">
+                                                                <input valid-number ng-class="{true: 'errorcls'}[submitted && teleForm.BillAmount.$error.required]" ng-keyup="onKeyUp($event,telBillinfo.BillAmount)" name="BillAmount" ng-model="telBillinfo.BillAmount" class=" wdth100 textboxBorder inputTransparent" placeholder="000 INR" maxlength="7">
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel panel-default" ng-show="vm.showFuel">
+                                    <div class="panel-heading mousecursor" ng-click="vm.checkDeclaredAmt('Fuel')">
+                                        <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
+                                            <a>Fuel/Maintenance Reimbursement</a>
+                                            <div class="salaryreimbus_accordian_div">
+                                                <span>Requested Amount: {{fuelBilltotal | number:2}} INR </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="collapseThree" class="panel-collapse collapse">
+                                        <div class="panel-body">
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Eligible:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapFuelMonthlyData.eligible" class="form-control " required="required" type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Declared:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapFuelMonthlyData.dec_amt" class="form-control" required="required" type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Cumulative Declared:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapFuelMonthlyData.cumulative_declared" class="form-control" required="required" type="text">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Reimbursed (claimed) Till Date:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapFuelMonthlyData.reim_claimed_till_date" class="form-control " required="required" type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Bill Amount Till Date:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapFuelMonthlyData.bills_amount_till_date" class="form-control" required="required" type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Balance (Eligible) upto last month:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapFuelMonthlyData.bal_dec_till_pre" class="form-control" required="required" type="text">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Excess (Bills) Amount Till Previous:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapFuelMonthlyData.excess_bills_amt_till_pre" class="form-control " required="required" type="text">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <table class="table table-striped responsive-utilities jambo_table">
+                                                <thead>
+                                                    <tr>
+                                                        <td colspan="8" align="right">
+                                                            @*<i class="fa fa-plus-circle fa-lg icon-margin iconAdd iconSize" data-toggle="modal" ng-click="vm.fuelBillData()" title="Add Row"></i>
+                                                            <i class="fa fa-files-o fa-lg icon-margin iconSize" ng-click="vm.copySelectedRows(3)" title="Copy Row"></i>
+                                                            <i class="fa fa-times-circle fa-lg iconSize iconDelete" ng-click="vm.removeMedicalInfo(3)" title="Delete Row"></i>*@
+                                                            <button class="btn btn-sm btn-success" data-toggle="modal" ng-click="vm.fuelBillData()" title="Add Row"><i class="fa fa-plus-circle fa-lg"></i> Add Row</button>
+                                                            <button class="btn btn-sm btn-danger" data-toggle="modal" ng-click="vm.removeMedicalInfo(3)" title="Delete Row"><i class="fa fa-trash-o fa-lg"></i> Delete Row</button>
+                                                        </td>
+                                                    </tr>
+                                                    <tr class="headings">
+                                                        <th>
+                                                            <input type="checkbox" ng-model="selecFuelAll" ng-click="vm.selectMedicalAll(3)" id="check-all" class="flat">
+                                                        </th>
+                                                        <th class="column-title">Sr. No </th>
+                                                        <th class="column-title width17">Bill Date </th>
+                                                        <th class="column-title width17">Bill Number </th>
+                                                        <th class="column-title">Vendor Name</th>
+                                                        <th class="column-title">Vehicle Number</th>
+                                                        <th class="column-title">Nature of Expense </th>
+                                                        <th class="column-title">Bill Amount</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @*fuel row for add details*@
+                                                    <tr class="even pointer" id="defaultValidationClassesPart" ng-if="isRecordAddedFuel">
+                                                        <td colspan="8">
+                                                            <div class="inner-addon right-addon text-center">
+                                                                <label>There are no Fuel bills added. Please click on 'Add Row' button to add the bills.</label>
+                                                            </div>
+                                                        </td>
+                                                        @*show fuel data*@
+                                                    <tr class="even pointer" ng-repeat="fuelBillinfo in CommonBillsFuel track by $index">
+                                                        <td>
+                                                            <input type="checkbox" ng-model="fuelBillinfo.isDelete" class="ng-pristine ng-valid ng-touched">
+                                                        </td>
+                                                        <td>
+                                                            {{$index+1}}
+                                                        </td>
+                                                        <td>
+                                                            <div class="input-group">
+                                                                <input type="text"
+                                                                       name="BillDate"
+                                                                       class="form-control"
+                                                                       min-date="postDatePickerData.minDate.minDate"
+                                                                       max-date="postDatePickerData.maxDate.maxDate"
+                                                                       uib-datepicker-popup="{{postDatePickerData.format}}"
+                                                                       ng-model="fuelBillinfo.BillDate"
+                                                                       is-open="fuelBillinfo.open"
+                                                                       close-text="Close"
+                                                                       show-button-bar="false"
+                                                                       disabled />
+                                                                <span class="input-group-btn">
+                                                                    <button type="button" class="btn btn-default btn-calendar" ng-click="openDatePicker(fuelBillinfo,$event)"><i class="glyphicon glyphicon-calendar"></i></button>
+                                                                </span>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="control-group" ng-class="{true: 'errorcls'}[submitted && medicalForm.BillNumber.$error.required]">
+                                                                <input name="BillNumber" alpha-numeric-only ng-model="fuelBillinfo.BillNumber" type="text" class="wdth100 textboxBorder inputTransparent" placeholder="" maxlength="25">
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <input name="VendorName" ng-class="{true: 'errorcls'}[submitted && FuelForm.VendorName.$error.required]" required="required" ng-model="fuelBillinfo.VendorName" type="text" class="wdth100 textboxBorder inputTransparent">
+                                                        </td>
+                                                        <td>
+                                                            <input alpha-numeric-only name="VehicleNumber" ng-class="{true: 'errorcls'}[submitted && FuelForm.VehicleNo.$error.required]" required="required" ng-model="fuelBillinfo.VehicleNo" type="text" class="wdth100 textboxBorder inputTransparent">
+                                                        </td>
+
+                                                        <td>
+                                                            <select name="NatureofExpense" ng-class="{true: 'errorcls'}[submitted && FuelForm.NatureofExpense.$error.required]" class="form-control" ng-model="fuelBillinfo.SubType">
+                                                                <option value="">Select</option>
+                                                                <option ng-repeat="fuelData in vm.fuelTypeData" value="{{fuelData.id}}">{{fuelData.name}}</option>
+
+                                                            </select>
+                                                        </td>
+                                                        <td>
+                                                            <input valid-number name="BillAmount" ng-class="{true: 'errorcls'}[submitted && FuelForm.BillAmount.$error.required]" ng-keyup="onKeyUp($event,fuelBillinfo.BillAmount)" ng-model="fuelBillinfo.BillAmount" required="required" class=" wdth100 textboxBorder inputTransparent" placeholder="000 INR" maxlength="7">
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel panel-default" ng-show="vm.showDriver">
+                                    <div class="panel-heading mousecursor" ng-click="vm.checkDeclaredAmt('Driver')">
+                                        <div id="headDriver" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseFour">
+                                            <a>Driver</a>
+                                            <div class="salaryreimbus_accordian_div">
+                                                <span>Requested Amount: {{driverBilltotal | number:2}} INR </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="collapseFour" class="panel-collapse collapse">
+                                        <div class="panel-body">
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Eligible:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapDriverMonthlyData.eligible" class="form-control " type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Declared:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapDriverMonthlyData.dec_amt" class="form-control" type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Cumulative Declared:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapDriverMonthlyData.cumulative_declared" class="form-control" type="text">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Reimbursed (claimed) Till Date:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapDriverMonthlyData.reim_claimed_till_date" class="form-control " type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Bill Amount Till Date:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapDriverMonthlyData.bills_amount_till_date" class="form-control" type="text">
+                                                    </div>
+                                                </div>
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Balance (Eligible) upto last month:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapDriverMonthlyData.bal_dec_till_pre" class="form-control" type="text">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                                                    <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Excess (Bills) Amount Till Previous:</label>
+                                                    <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                        <input readonly ng-model="vm.sapDriverMonthlyData.excess_bills_amt_till_pre" class="form-control " type="text">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <table class="table table-striped responsive-utilities jambo_table">
+                                                <thead>
+                                                    <tr>
+                                                        <td colspan="7" align="right">
+                                                            @*<i class="fa fa-plus-circle fa-lg icon-margin iconAdd iconSize" data-toggle="modal" ng-click="vm.driverbilldataDetails()" title="Add Row"></i>
+                                                            <i class="fa fa-files-o fa-lg icon-margin iconSize" ng-click="vm.copySelectedRows(4)" title="Copy Row"></i>
+                                                            <i class="fa fa-times-circle fa-lg iconSize iconDelete" ng-click="vm.removeMedicalInfo(4)" title="Delete Row"></i>*@
+                                                            <button class="btn btn-sm btn-success" data-toggle="modal" ng-click="vm.driverbilldataDetails()" title="Add Row"><i class="fa fa-plus-circle fa-lg"></i> Add Row</button>
+                                                            <button class="btn btn-sm btn-danger" data-toggle="modal" ng-click="vm.removeMedicalInfo(4)" title="Delete Row"><i class="fa fa-trash-o fa-lg"></i> Delete Row</button>
+                                                        </td>
+                                                    </tr>
+                                                    <tr class="headings">
+                                                        <th>
+                                                            <input type="checkbox" ng-model="selecDriverAll" ng-click="vm.selectMedicalAll(4)" id="check-all" class="flat">
+                                                        </th>
+                                                        <th class="column-title">Sr. No </th>
+                                                        <th class="column-title width17">Bill Date </th>
+                                                        <th class="column-title">Bill Number</th>
+                                                        <th class="column-title">Driver Name</th>
+                                                        <th class="column-title">Driver License No.</th>
+                                                        <th class="column-title">Bill Amount</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @*driver row for add details*@
+                                                    <tr class="even pointer" id="defaultValidationClassesPart" ng-if="isRecordAddedDriver">
+                                                        <td colspan="7">
+                                                            <div class="inner-addon right-addon text-center">
+                                                                <label>There are no Driver bills added. Please click on 'Add Row' button to add the bills.</label>
+                                                            </div>
+                                                        </td>
+                                                        @*show driver data*@
+                                                    <tr class="even pointer" ng-repeat="driverBilldetails in CommonBillsDriver  track by $index">
+                                                        <td>
+                                                            <input type="checkbox" ng-model="driverBilldetails.isDelete" />
+                                                        </td>
+                                                        <td>{{ $index+1 }}</td>
+                                                        <td>
+                                                            @*<div class="input-group">*@
+                                                                <div class="input-group" ng-click="openAddStartCal($event, ticket);ticket.openCal = !ticket.openCal" ng-hide="currentTicketUpdating == ticket.TicketId && currentParameterUpdating =='startCal' && startCalSaving == true">
+                                                                    <input type="text"
+                                                                           name="BillDate"
+                                                                           class="form-control"
+                                                                           min-date="postDatePickerData.minDate.minDate"
+                                                                           max-date="postDatePickerData.maxDate.maxDate"
+                                                                           uib-datepicker-popup="{{postDatePickerData.format}}"
+                                                                           ng-model="driverBilldetails.BillDate"
+                                                                           is-open="driverBilldetails.open"
+                                                                           close-text="Close"
+                                                                           show-button-bar="false"
+                                                                           disabled />
+                                                                    <span class="input-group-btn">
+                                                                        <button type="button" class="btn btn-default btn-calendar" ng-click="openDatePicker(driverBilldetails,$event);ticket.openCal = !ticket.openCal"><i class="glyphicon glyphicon-calendar"></i></button>
+                                                                    </span>
+                                                                </div>
+                                                            @*</div>*@
+                                                        </td>
+                                                        <td>
+                                                            <input alpha-numeric-only name="BillNumber" required="required" ng-class="{true: 'errorcls'}[submitted && driverForm.BillNumber.$error.required]" ng-model="driverBilldetails.BillNumber" type="text" class="wdth100 textboxBorder inputTransparent" maxlength="25">
+                                                        </td>
+                                                        <td>
+                                                            <input name="DriverName" required="required" ng-class="{true: 'errorcls'}[submitted && driverForm.DriverName.$error.required]" ng-model="driverBilldetails.VendorName" type="text" class="wdth100 textboxBorder inputTransparent" placeholder="">
+                                                        </td>
+                                                        <td><input name="DriverLicense" required="required" ng-model="driverBilldetails.SubType" type="text" class="wdth100 textboxBorder inputTransparent" placeholder=""></td>
+                                                        <td>
+                                                            <input valid-number name="BillAmount" required="required" ng-class="{true: 'errorcls'}[submitted && driverForm.BillAmount.$error.required]" ng-keyup="onKeyUp($event,driverBilldetails.BillAmount)" ng-model="driverBilldetails.BillAmount" class="wdth100 textboxBorder inputTransparent" placeholder="000 INR" maxlength="7">
+                                                        </td>
+                                                    </tr>
+
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel" ng-show="vm.LTARem">
+                                <div class="panel panel-body bg-dark-light" ng-show="vm.showLTA">
+                                    <div class="form-group">
+                                        <div class="clrPadding col-md-2">
+                                            <input type="radio" id="Travelling" name="LTAType" ng-click="vm.hideShowLTAType('Trvl')" checked> <label for="trvl" class="control-label"> Travelling</label>
+                                        </div>
+                                        <div class="clrPadding col-md-10" style="display:none;">
+                                            <input type="radio" id="Other" name="LTAType" ng-click="vm.hideShowLTAType('OtTrvl')"> <label for="OtTrvl" class="control-label"> Other than travelling (Like commodity purchase & Services avail) </label>
+                                        </div>
+                                    </div>
+                                    <div class="panel panel-default" ng-show="vm.IsTravelling">
+                                        <div class="panel-heading mousecursor" ng-click="vm.checkDeclaredAmt('LTA')">
+                                            <div id="headLTA" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseFive">
+                                                <a>Travelling</a>
+                                                <div class="salaryreimbus_accordian_div">
+                                                    <span>Requested Amount: {{ltaBilltotal | number:2}} INR </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div id="collapseFive" class="panel-collapse collapse">
+                                            <div class="panel-body">
+                                                <div class="text-center">
+                                                    <p>LTA block Period : {{ vm.LTAPeriodFrom | date :'MMM-yyyy' }} to {{ vm.LTAPeriodTo | date :'MMM-yyyy' }}</p>
+                                                    <p>No of LTA Claims Eligible for Period : 02</p>
+                                                    <p>No of items LTA claimed in Period: {{ vm.LTAApplyCount }}</p>
+                                                    <p>Dependents</p>
+                                                </div>
+                                                <table class="table table-striped responsive-utilities jambo_table">
+                                                    <thead>
+                                                        <tr>
+                                                            <td colspan="6" align="right">
+                                                                <button class="btn btn-sm btn-success" data-toggle="modal" ng-click="vm.addLtaFamily()" title="Add Row"><i class="fa fa-plus-circle fa-lg"></i> Add Row</button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="headings">
+                                                            <th class="column-title">
+                                                                @*<input type="checkbox" ng-model="selecTravelFamilyAll" ng-click="vm.selectMedicalAll(6)" id="check-all" class="flat">*@
+                                                            </th>
+                                                            <th class="column-title">Sr. No</th>
+                                                            <th class="column-title">Name </th>
+                                                            <th class="column-title">Relationship</th>
+                                                            <th class="column-title">Age</th>
+                                                            <th class="column-title">Gender</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="odd pointer" ng-repeat="ltamemfamily in CommonBillsLtaFamily  track by $index">
+                                                            <td class="column-title">
+                                                                <input type="checkbox" ng-model="ltamemfamily.isSelected" class="ng-pristine ng-valid ng-touched" style="">
+                                                            </td>
+                                                            <td>{{$index+1}}</td>
+
+                                                            <td class="column-title">
+                                                                <input ng-model="ltamemfamily.MemberName" class="form-control" required="required" type="text">
+                                                            </td>
+                                                            <td class="column-title">
+                                                                <input ng-model="ltamemfamily.Relation" class="form-control" required="required" type="text">
+                                                            </td>
+                                                            <td class="column-title">
+                                                                <input numbers-only ng-model="ltamemfamily.Age" class="form-control" required="required" type="text">
+                                                            </td>
+                                                            <td class="column-title">
+                                                                <input ng-model="ltamemfamily.Gender" class="form-control" required="required" type="text">
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Trip Start Date:</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <div class="input-group wd99">
+
+                                                                <input type="text"
+                                                                       name="BillDate"
+                                                                       id="tripStartDate"
+                                                                       class="form-control"
+                                                                       min-date="LTApostDatePickerData.minDate.minDate"
+                                                                       max-date="LTApostDatePickerData.maxDate.maxDate"
+                                                                       uib-datepicker-popup="{{LTApostDatePickerData.format}}"
+                                                                       ng-model="tripstartdateval"
+                                                                       is-open="LTApostDatePickerData.dueDate.open"
+                                                                       close-text="Close"
+                                                                       show-button-bar="false"
+                                                                       ng-change="vm.tripStartDateChange(this)"
+                                                                       disabled />
+
+
+                                                                <span class="input-group-btn">
+                                                                    <button type="button" class="btn btn-default btn-calendar" ng-click="openDatePicker(LTApostDatePickerData.dueDate,$event)"><i class="glyphicon glyphicon-calendar"></i></button>
+                                                                </span>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Trip End Date:</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <div class="input-group wd99">
+                                                                <input type="text"
+                                                                       name="BillDate"
+                                                                       id="tripEndDate"
+                                                                       class="form-control"
+                                                                       min-date="LTApostDatePickerData.minDate.minDate"
+                                                                       max-date="LTApostDatePickerData.maxDate.maxDate"
+                                                                       uib-datepicker-popup="{{LTApostDatePickerData.format}}"
+                                                                       ng-model="tripenddateval"
+                                                                       is-open="LTApostDatePickerData.dueDate.ISopen"
+                                                                       close-text="Close"
+                                                                       show-button-bar="false"
+                                                                       ng-change="vm.tripEndDateChange(this)"
+                                                                       disabled />
+
+
+                                                                <span class="input-group-btn">
+                                                                    <button type="button" class="btn btn-default btn-calendar" ng-click="openTripendDatePicker(LTApostDatePickerData.dueDate,$event)"><i class="glyphicon glyphicon-calendar"></i></button>
+                                                                </span>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Eligible Amount:</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly class="form-control" ng-model="vm.sapTravelMonthlyData.eligible" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Declared Amount:</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly class="form-control" ng-model="vm.sapTravelMonthlyData.dec_amt" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <table class="table table-striped responsive-utilities jambo_table">
+                                                    <thead>
+                                                        <tr>
+                                                            <td colspan="10" align="right">
+                                                                @*<i class="fa fa-plus-circle fa-lg icon-margin iconAdd iconSize" data-toggle="modal" ng-click="vm.ltaBillData()" title="Add Row"></i>
+                                        <i class="fa fa-files-o fa-lg icon-margin iconSize" ng-click="vm.copySelectedRows(5)" title="Copy Row"></i>
+                                        <i class="fa fa-times-circle fa-lg iconSize iconDelete" ng-click="vm.removeMedicalInfo(5)" title="Delete Row"></i>*@
+                                                                <button class="btn btn-sm btn-success" data-toggle="modal" ng-click="vm.ltaBillData()" title="Add Row"><i class="fa fa-plus-circle fa-lg"></i> Add Row</button>
+                                                                <button class="btn btn-sm btn-danger" data-toggle="modal" ng-click="vm.removeMedicalInfo(5)" title="Delete Row"><i class="fa fa-trash-o fa-lg"></i> Delete Row</button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="headings">
+                                                            <th><input type="checkbox" ng-model="selecTravelAll" ng-click="vm.selectMedicalAll(5)" name="table_records"></th>
+                                                            <th class="column-title wd4">Sr. No </th>
+                                                            <th class="column-title">From</th>
+                                                            <th class="column-title">Places Visited</th>
+                                                            <th class="column-title">Mode of Travel</th>
+                                                            <th class="column-title">Class of Travel</th>
+                                                            <th class="column-title">From Date</th>
+                                                            <th class="column-title">To Date</th>
+                                                            <th class="column-title">Document Details</th>
+                                                            <th class="column-title">Bill Amount</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @*fuel row for add details*@
+                                                        <tr class="even pointer" id="defaultValidationClassesPart" ng-if="isRecordAddedPlaces">
+                                                            <td colspan="11">
+                                                                <div class="inner-addon right-addon text-center">
+                                                                    <label>There are no LTA bills added. Please click on 'Add Row' button to add the bills.</label>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        @*show fuel data*@
+                                                        <tr class="even pointer" ng-repeat="ltaBill in CommonBillsTravel  track by $index">
+                                                            <td>
+                                                                <input type="checkbox" ng-model="ltaBill.isDelete" class="ng-pristine ng-valid ng-touched" style="">
+                                                            </td>
+                                                            <td>{{$index+1}}</td>
+                                                            <td>
+                                                                <input name="From" required="required" ng-class="{true: 'errorcls'}[submitted && ltaForm.From.$error.required]" ng-model="ltaBill.PlaceFrom" id="ltabilldatepicker" class="form-control wd99" type="text">
+                                                            </td>
+                                                            <td>
+                                                                <input name="PlacesVisited" required="required" ng-class="{true: 'errorcls'}[submitted && ltaForm.PlacesVisited.$error.required]" ng-model="ltaBill.PlaceTo" type="text" class="wdth100 textboxBorder inputTransparent">
+                                                            </td>
+                                                            <td>
+                                                                <select name="ModeofTravel" required="required" ng-class="{true: 'errorcls'}[submitted && ltaForm.ModeofTravel.$error.required]" class="form-control" ng-model="ltaBill.TravelMode" ng-change="vm.changeTravelMode(this,ltaBill,$index)">
+                                                                    <option value="" disabled>Select</option>
+                                                                    <option ng-repeat="modeData in vm.modeTypeData" value="{{modeData.id}}">{{modeData.name}}</option>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <select name="ClassofTravel" required="required" ng-class="{true: 'errorcls'}[submitted && ltaForm.ClassofTravel.$error.required]" class="form-control" ng-model="ltaBill.TravelClass" ng-change="vm.changeTravelClass(this,ltaBill,$index)">
+                                                                    <option value="" disabled>Select</option>
+                                                                    <option ng-repeat="classData in vm.classTypeData[$index]" value="{{classData.id}}">{{classData.name}}</option>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <div class="input-group">
+                                                                    <input type="text"
+                                                                           name="BillDate"
+                                                                           class="form-control"
+                                                                           min-date="LTApostDatePickerData.minDate.minDate"
+                                                                           max-date="LTApostDatePickerData.maxDate.maxDate"
+                                                                           uib-datepicker-popup="{{LTApostDatePickerData.format}}"
+                                                                           ng-model="ltaBill.FromDate"
+                                                                           is-open="ltaBill.open"
+                                                                           close-text="Close"
+                                                                           show-button-bar="false"
+                                                                           ng-change="vm.fromStartDateChange(this,ltaBill,$index)"
+                                                                           disabled />
+                                                                    <span class="input-group-btn">
+                                                                        <button type="button" class="btn btn-default btn-calendar" ng-click="openDatePicker(ltaBill,$event)">
+                                                                            <i class="glyphicon glyphicon-calendar"></i>
+                                                                        </button>
+                                                                    </span>
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                <div class="input-group">
+                                                                    <input type="text"
+                                                                           name="BillDate"
+                                                                           class="form-control"
+                                                                           min-date="LTApostDatePickerData.minDate.minDate"
+                                                                           max-date="LTApostDatePickerData.maxDate.maxDate"
+                                                                           uib-datepicker-popup="{{LTApostDatePickerData.format}}"
+                                                                           ng-model="ltaBill.ToDate"
+                                                                           is-open="ltaBill.ToDateFlag"
+                                                                           close-text="Close"
+                                                                           show-button-bar="false"
+                                                                           ng-change="vm.toDateChange(this,ltaBill,$index)"
+                                                                           disabled />
+                                                                    <span class="input-group-btn">
+                                                                        <button type="button" class="btn btn-default btn-calendar" ng-click="openDatePickerLtaTodate(ltaBill,$event)"><i class="glyphicon glyphicon-calendar"></i></button>
+                                                                    </span>
+                                                                </div>
+
+                                                            </td>
+                                                            <td>
+                                                                <textarea name="DocumentDetails" required="required" ng-class="{true: 'errorcls'}[submitted && ltaForm.DocumentDetails.$error.required]" ng-model="ltaBill.DocDetails" class="wdth100 textboxBorder inputTransparent"></textarea>
+                                                            </td>
+                                                            <td>
+                                                                <input valid-number name="BillAmount" required="required" ng-class="{true: 'errorcls'}[submitted && ltaForm.BillAmount.$error.required]" ng-keyup="onKeyUp($event,ltaBill.BillAmount)" ng-model="ltaBill.BillAmount" type="text" class="wdth100 textboxBorder inputTransparent" placeholder="000 INR" maxlength="7">
+                                                            </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="panel panel-default" ng-show="!vm.IsTravelling">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headOtherLTA" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseSix">
+                                                <a>Other than travelling</a>
+                                                <div class="salaryreimbus_accordian_div">
+                                                    <span>Requested Amount: {{OtherltaBilltotal | number:2}} INR </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div id="collapseSix" class="panel-collapse collapse">
+                                            <div class="panel-body">
+                                                <table class="table table-striped responsive-utilities jambo_table">
+                                                    <thead>
+                                                        <tr>
+                                                            <td colspan="7" align="right">
+                                                                <button class="btn btn-sm btn-success" data-toggle="modal" ng-click="vm.addLtaFamily()" title="Add Row"><i class="fa fa-plus-circle fa-lg"></i> Add Row</button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="headings">
+                                                            <th class="column-title">
+                                                                @*<input type="checkbox" ng-model="selecTravelFamilyAll" ng-click="vm.selectMedicalAll(6)" id="check-all" class="flat">*@
+                                                            </th>
+                                                            <th class="column-title">Sr. No</th>
+                                                            <th class="column-title">Name </th>
+                                                            <th class="column-title">Relationship</th>
+                                                            <th class="column-title">Age</th>
+                                                            <th class="column-title">Gender</th>
+                                                            <th class="column-title">Eligible limit per person</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="odd pointer" ng-repeat="ltamemfamily in CommonBillsLtaFamily  track by $index">
+                                                            <td class="column-title">
+                                                                <input type="checkbox" ng-model="ltamemfamily.isSelected" class="ng-pristine ng-valid ng-touched" style="">
+                                                            </td>
+                                                            <td>{{$index+1}}</td>
+
+                                                            <td class="column-title">
+                                                                <input ng-model="ltamemfamily.MemberName" class="form-control" required="required" type="text">
+                                                            </td>
+                                                            <td class="column-title">
+                                                                <input ng-model="ltamemfamily.Relation" class="form-control" required="required" type="text">
+                                                            </td>
+                                                            <td class="column-title">
+                                                                <input numbers-only ng-model="ltamemfamily.Age" class="form-control" required="required" type="text">
+                                                            </td>
+                                                            <td class="column-title">
+                                                                <input ng-model="ltamemfamily.Gender" class="form-control" required="required" type="text">
+                                                            </td>
+                                                            <td class="column-title">
+                                                                36000
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Eligible Amount:</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly class="form-control" ng-model="vm.sapTravelMonthlyData.eligible" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Declared Amount:</label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly class="form-control" ng-model="vm.sapTravelMonthlyData.dec_amt" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <table class="table table-striped responsive-utilities jambo_table">
+                                                    <thead>
+                                                        <tr>
+                                                            <td colspan="11" align="right">
+                                                                <button class="btn btn-sm btn-success" data-toggle="modal" title="Add Row" ng-click="vm.addLTAOtherBill()"><i class="fa fa-plus-circle fa-lg"></i> Add Row</button>
+                                                                <button class="btn btn-sm btn-danger" data-toggle="modal" title="Delete Row" ng-click="vm.removeMedicalInfo(7)"><i class="fa fa-trash-o fa-lg"></i> Delete Row</button>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="headings">
+                                                            <th><input type="checkbox" ng-model="selecOtherTravelAll" ng-click="vm.selectMedicalAll(7)" name="table_records"></th>
+                                                            <th class="column-title wd4">Sr. No </th>
+                                                            <th class="column-title">Invoice No</th>
+                                                            <th class="column-title">Invoice Date</th>
+                                                            <th class="column-title">Vendor Name</th>
+                                                            <th class="column-title">Base amount (Before GST)</th>
+                                                            <th class="column-title">GST Amount</th>
+                                                            <th class="column-title">Total Invoice Value</th>
+                                                            <th class="column-title">GST Percentage</th>
+                                                            <th class="column-title">Payment Mode</th>
+                                                            <th class="column-title">Eligible Amount</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="even pointer" id="defaultValidationClassesPart" ng-if="isRecordOtherLTA">
+                                                            <td colspan="11">
+                                                                <div class="inner-addon right-addon text-center">
+                                                                    <label>There are no Other than travelling bills added. Please click on 'Add Row' button to add the bills.</label>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="even pointer" ng-repeat="ltaOthBill in CommonBillsLTAOther  track by $index">
+                                                            <td>
+                                                                <input type="checkbox" ng-model="ltaOthBill.isDelete" class="ng-pristine ng-valid ng-touched" style="">
+                                                            </td>
+                                                            <td>{{$index+1}}</td>
+                                                            <td>
+                                                                <input name="InvoiceNo" required="required" ng-model="ltaOthBill.InvoiceNo" class="form-control wd99" type="text">
+                                                            </td>
+                                                            <td>
+                                                                <div class="input-group">
+                                                                    <input type="text"
+                                                                           name="BillDate"
+                                                                           class="form-control"
+                                                                           min-date="OtherLTApostDatePickerData.minDate.minDate"
+                                                                           max-date="OtherLTApostDatePickerData.maxDate.maxDate"
+                                                                           uib-datepicker-popup="{{OtherLTApostDatePickerData.format}}"
+                                                                           ng-model="ltaOthBill.InvoiceDate"
+                                                                           is-open="ltaOthBill.open"
+                                                                           close-text="Close"
+                                                                           show-button-bar="false"
+                                                                           disabled />
+                                                                    <span class="input-group-btn">
+                                                                        <button type="button" class="btn btn-default btn-calendar" ng-click="openDatePicker(ltaOthBill,$event)">
+                                                                            <i class="glyphicon glyphicon-calendar"></i>
+                                                                        </button>
+                                                                    </span>
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                <input name="VendorName" required="required" ng-model="ltaOthBill.VendorName" type="text" class="wdth100 textboxBorder inputTransparent">
+                                                            </td>
+                                                            <td>
+                                                                <input valid-number name="BaseAmount" required="required" ng-model="ltaOthBill.BaseAmount" type="text" class="wdth100 textboxBorder inputTransparent" ng-change="vm.CalculateAmountAndGst(ltaOthBill)" placeholder="000 INR" maxlength="8">
+                                                            </td>
+                                                            <td>
+                                                                <input valid-number name="GstAmount" required="required" ng-model="ltaOthBill.GstAmount" type="text" class="wdth100 textboxBorder inputTransparent" ng-change="vm.CalculateAmountAndGst(ltaOthBill)" maxlength="8" placeholder="000 INR">
+                                                            </td>
+                                                            <td>
+                                                                <input name="TotalInvAmt" required="required" ng-model="ltaOthBill.TotalInvAmt" type="text" class="wdth100 textboxBorder inputTransparent" placeholder="000 INR" readonly>
+                                                            </td>
+                                                            <td>
+                                                                <input name="GstPercentage" required="required" ng-model="ltaOthBill.GstPercentage" type="text" class="wdth100 textboxBorder inputTransparent" placeholder="000 %" readonly>
+                                                            </td>
+                                                            <td>
+                                                                <select name="PaymentMode" required="required" class="form-control wdth100" ng-model="ltaOthBill.PaymentMode" ng-change="vm.changePaymentMode(this,ltaOthBill,$index)">
+                                                                    <option value="" disabled>Select</option>
+                                                                    <option ng-repeat="PayType in vm.LTAOtherTypeData" value="{{PayType.id}}">{{PayType.name}}</option>
+                                                                </select>
+                                                            </td>
+                                                            <td>
+                                                                <input valid-number name="BillAmount" required="required" ng-model="ltaOthBill.BillAmount" type="text" class="wdth100 textboxBorder inputTransparent" placeholder="000 INR" readonly>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <div class="form-group">
+                                                    <h4 class="borBottom"></h4>
+                                                    <p>
+                                                        <strong>Required Documents to avail benefit:</strong>
+                                                        <ul>
+                                                            <li>Signed annexure II copy</li>
+                                                            <li>Payment Proofs (Bank Statement - transactions should be highlighted)</li>
+                                                        </ul>
+                                                    </p>
+                                                    <br/>
+                                                    <p>
+                                                        <strong>Conditions to avail benefit :</strong>
+                                                        <ul>
+                                                            <li>12 % & above GST charged in those invoice are allowed to claim under this policy</li>
+                                                            <li>Bill amount should be paid through employee bank account only</li>
+                                                            <li>Payment should be made though banking channel only</li>
+                                                            <li>Invoice date should be on and after 30th October 2020</li>
+                                                            <li>Invoice should be name of the employee & company</li>
+                                                            <li>Amount will be consider for LTA exemption which ever is less from above heads - i)LTA Declaration Amount, ii) Eligible Amount as per family members, iii)One third amount of invoice</li>
+                                                        </ul>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="clrPadding col-md-12">
+                                <h4 style="float:right;">Grand Total :  {{ grandtotal | number:2 }} INR </h4>
+                            </div>
+                            <div class="clrPadding col-md-12">
+                                <h4 class="borBottom"></h4>
+                                <p>
+                                    <strong>Note(s):</strong>
+                                    <ul>
+                                        <li>Request will be considered in current month salary processing for period from 16th of previous month to 15th of current month.</li>
+                                        <li>Send PDF Form with Original Bills to Reimbursement F&A SSC team between 16th of previous month and 15th of current month.</li>
+                                        <li>Bills received in mentioned period will be considered for current month.</li>
+                                        <li>Only Bills received with the request form shall be considered,new request will have to be raised for bills not received with request form.</li>
+                                        <li>As per Income Tax ,original bills are mandatory for reimbursement.</li>
+                                    </ul>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="ln_solid"></div>
+                        <div class="form-group">
+                            <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+                                <button type="button" ng-click="vm.redirectToInstance()" class="btn btn-primary">Cancel</button>
+                                <button type="button" ng-disabled="vm.InitiatorDisable" ng-show="!vm.showMessage" ng-click="vm.submitSalaryReimbursement()" class="btn btn-success">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /page content -->
+
+    <div id="errorModel" modal="showModal" class="modal fade  in" tabindex="-1" role="dialog" aria-hidden="false" style="display: none;">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                </div>
+                <div class="modal-body" style="text-align:center;">
+                    <span class="fontsize">
+                        <span><strong>You have not declared the amount</strong></span>
+                    </span>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" ng-click="vm.closeErrorModal()" class="btn btn-success pd20">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="ValidationModal" modal="showModal" class="modal fade in" tabindex="-1" role="dialog" aria-hidden="false" style="display: none;">
+        
+        <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content bg-light text-dark">
+                <div class="modal-header">
+                </div>
+                <div class="modal-body" style="text-align:center;">
+                    <span class="fontsize">
+                        <span><strong>All fields are mandatory. please fill details in following Reimbursement Type:</strong><br /><span ng-bind="vm.validMessage"></span></span>
+                    </span>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" ng-click="vm.closeValidation()" class="btn btn-success pd20">Ok</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="DuplicateBillModal" modal="showModal" class="modal fade bs-example-modal-sm in" tabindex="-1" role="dialog" aria-hidden="false" style="display: none;">
+        
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                </div>
+                <div class="modal-body">
+                    <span class="fontsize">
+                        Duplicate Bill Number not accepted for same Bill Date<br /><br />Please verify this validation in following tabs:<br /><span ng-bind="vm.duplicateReimTypes"></span><br /><b>Note: Duplicate Bill Number not accepted for any date in Telephone Reimbursement.</b>
+                    </span>
+                </div>
+                <div class="modal-footer">
+                    <button ng-click="vm.closeDuplicateModal()" type="button" class="btn btn-success">Ok</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="DuplicateRecordModal" modal="showModal" class="modal fade bs-example-modal-sm in" tabindex="-1" role="dialog" aria-hidden="false" style="display: none;">
+
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                </div>
+                <div class="modal-body">
+                    <span class="fontsize">
+                        <span ng-bind="vm.duplicateTelReimTypes"></span><br /><b>Note: Duplicate bill month not accepted for any date in Telephone Reimbursement.</b>
+                    </span>
+                </div>
+                <div class="modal-footer">
+                    <button ng-click="vm.closeDuplicateModal()" type="button" class="btn btn-success">Ok</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Bootstrap modal popup -->
+    <div class="modal fade" id="ConfirmationModal" tabindex="-1" role="dialog" aria-labelledby="ConfirmationModalLabel">
+        <div class="modal-dialog modal-sm" role="document">
+            <div class="modal-content bg-light text-dark">
+                <div class="modal-header alert alert-info">
+                    <h4 class="modal-title" id="ConfirmationModalLabel">Confirmation</h4>
+                </div>
+                <div class="modal-body">
+                    <span class="fontsize">Are you sure to submit this request? <br /> <b> Note:Employee cannot edit the details once submit the request. </b></span>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button class="btn btn-success btn-confirm" ng-click="vm.SubmitRequest()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End of the boostrap modal popup -->
+</div>

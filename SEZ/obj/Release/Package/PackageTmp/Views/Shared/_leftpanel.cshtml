@@ -1,0 +1,52 @@
+﻿@using System.Web.Optimization
+@Scripts.Render("~/Bundles/CustomJs")
+
+<div class="left_col scroll-view" style="cursor: pointer !important;">
+    <div class="navbar nav_title" style="border: 0;">
+        <a href="" class="site_title"> <span><img src="~/images/Suzlon_Logo1_reverse.png" class="logoSize" alt="..."></span></a>
+    </div>
+    <div class="clearfix"></div>
+
+    <div style="clear:both;"> </div>
+    <!-- /menu prile quick info -->
+    <br />
+    <!-- sidebar menu -->
+    <div id="sidebar-menu" class="main_menu_side hidden-print main_menu" ng-controller="MenuItemCtrl">
+        <div class="menu_section">
+            <script type="text/ng-template" id="menuTree">               
+                <a href="{{baseUrl}}#{{ menus.SubMenu.length==0?menus.Url:''}}" class="menuitem" data-option="on" onclick="locationreload()"><i class="{{ menus.IconClass }}"></i> {{ menus.DisplayName }}  <span ng-hide="menus.DisplayName!='Vendor Block / Unblock'"><img src="../images/newAlert.gif" /></span> <span ng-if="menus.SubMenu.length" class="fa fa-chevron-down"></span></a>
+                <ul class="nav child_menu">
+                    <li ng-repeat="menus in menus.SubMenu" ng-include="'menuTree'">
+                        
+                    </li>
+                </ul>
+            </script>
+            <ul class="nav side-menu">
+                <li ng-repeat="menus in _menulist" ng-include="'menuTree'"></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!-- /sidebar menu -->
+<script>
+    $(window).load(function () {
+        
+        $(".menu_section").on("click", ".menuitem", function () {
+            var a = $(this);
+            if (a.attr("data-option") == "off") {
+                a.parent("li").children("ul").slideDown(500,
+                	function () {
+                		a.attr("data-option", "on");
+                	});
+            }
+            if (a.attr("data-option") == "on") {
+                a.attr("data-option", "off");
+                a.parent("li").children("ul").slideUp(500)
+            }
+        });
+    });
+    function locationreload() {
+        
+        localStorage.setItem('pageLoaded', '');
+    }
+</script>

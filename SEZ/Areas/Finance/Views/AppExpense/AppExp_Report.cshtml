@@ -1,0 +1,518 @@
+﻿
+@{
+    ViewBag.Title = "AppExp_Report";
+    Layout = null;
+}
+
+<div class="" ng-controller="AppExp_ReportController as AE">
+    <style>
+        .modal-open .modal {
+            pointer-events: all !important;
+        }
+
+        .dyn-height {
+            max-height: 650px;
+            overflow-y: scroll;
+        }
+    </style>
+
+    <div class="page-title">
+        <div class="title_left">
+            <h3>Approval For Expenses Form</h3>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                @*<div class="x_content">
+
+                    </div>*@
+
+                <div class="form-group">
+                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12"></div>
+
+                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                        <br /><br />
+                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Request Id :  </label>
+                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+
+                            <input ng-model="sDataObject.RequestId" class="form-control" type="text">
+                        </div> <br /><br />
+                    </div>
+                </div>
+
+                <div class="form-group">
+
+                    <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+                        <button type="button" id="btnsubmit" class="btn btn-success" ng-click="AE.SearchRequestList(sDataObject.RequestId)">Search</button>
+                        <button type="button" id="btncancel" class="btn btn-primary" ng-click="AE.Reset()">Reset</button>
+
+                    </div>
+                </div>
+                @*//Table*@
+                <div id="idReqDetails" style="display:none" class="panel-default">
+                    <div class="panel panel-default">
+                        <div class="panel-body">
+                            <table id="RequestListtbl" class="table table-striped responsive-utilities jambo_table bulk_action">
+                                <thead>
+                                    <tr class="headings">
+                                        <th class="column-title">Request No</th>
+                                        <th class="column-title">Initiated By</th>
+                                        <th class="column-title">Initiated Date</th>
+                                        @*<th class="column-title">Request Status</th>*@
+                                        <th class="column-title">Company</th>
+                                        <th class="column-title">Plant</th>
+                                        <th class="column-title">Cost Center</th>
+                                        <th class="column-title">Purchase Orgnisation</th>
+                                        <th class="column-title">Business Vertical</th>
+                                        <th class="column-title">Area</th>
+                                        <th class="column-title">WTG Model</th>
+                                        <th class="column-title">Reason Code</th>
+                                        <th class="column-title">Print</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="even pointer" ng-repeat="sValue in AE.RequestList" ng-dblclick="">
+                                        <td>{{sValue.RequestId}}</td>
+                                        <td>{{sValue.CreatedBy}}</td>
+                                        <td>{{sValue.CreatedOn| date :'dd/MM/yyyy'}}</td>
+                                        <td>{{sValue.Company}}</td>
+                                        <td>{{sValue.Plant}}</td>
+                                        <td>{{sValue.CostCenter}}</td>
+                                        <td>{{sValue.PurchaseOrganisation}}</td>
+                                        <td>{{sValue.BusinessVertical}}</td>
+                                        <td>{{sValue.Area}}</td>
+                                        <td>{{sValue.WTGModel}}</td>
+                                        <td>{{sValue.ReasonCode}}</td>
+                                        <td><input type="submit" value="Print" ng-click="AE.ShowRequestDetails(sValue.RequestId)" /></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="RequestDetails" role="dialog">
+        <div class="modal-dialog">
+            <!-- Modal content-->
+            <div style="width:1100px; height:1000px" class="modal-content modal-body dyn-heightmodal-body dyn-height">
+                <div class="modal-header">
+                    <button type="button" ng-click="AE.ClosePopUp()" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Approval For Expenses Details</h4>
+                </div>
+                <div>
+                    <div class="form-group">
+                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12">
+                            <label class="clrPadding control-label col-md-7 col-sm-7 col-xs-12">Note:You can click on view button to see entite information for Approval Expenses  </label>
+                            <div class="clrPadding col-md-5 col-sm-5 col-xs-12">
+
+                                <button type="button" id="btnview" class="btn btn-success" ng-click="AE.ViewReqDetails()">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="reqdetails" style="display:none" class="">
+
+                    <div class="form-group">
+                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+                            <button type="button" id="btnprint" class="btn btn-success" ng-click="AE.PrintReqDetails(sDataObject.RequestId)">Print</button>
+                            <button type="button" id="btncancel_print" class="btn btn-primary" ng-click="AE.ClosePopUp()">Cancel</button>
+
+                        </div>
+                    </div>
+                    <div class="page-title">
+                        <div class="title_left">
+                            <h3>Approval For Expenses </h3>
+                        </div>
+
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="row">
+                        <div class="col-md-12 col-xs-12">
+                            <div class="x_panel">
+                                <div class="x_content">
+                                    <br />
+                                    <form name="VendorMasterForm">
+                                        <div class="labelfont form-horizontal form-label-left input_mask">
+                                            <!-- Accordion -->
+                                            <div class="panel-group" id="accordion">
+                                                <div class="panel">
+                                                    <p style="color: black;font-style: oblique;font-size: 14px;">Use this application for Expense Approval.</p>
+
+                                                    <div class="panel panel-default">
+                                                        <div class="panel-heading mousecursor" style="background-color:#eeeeee;">
+                                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true">
+                                                                <a>Approval Note</a>
+                                                            </div>
+                                                        </div>
+                                                        <div id="collapseOne" class="panel-collapse collapse in">
+                                                            <div class="panel-body">
+                                                                <div class="form-group">
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Initiator :  </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+
+                                                                            <input ng-model="sDataObject.CreatedBy" class="form-control" type="text" ng-value="sDataObject.CreatedBy" disabled>
+
+
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Request No: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input ng-model="sDataObject.RequestId" class="form-control" type="text" ng-value="sDataObject.RequestId" disabled>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Status: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input ng-model="sDataObject.Status" class="form-control" type="text" ng-value="sDataObject.Status" disabled>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Company Name :  </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+
+                                                                            <input ng-model="sDataObject.Company" class="form-control" type="text" ng-value="sDataObject.Company" disabled>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Plant: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input ng-model="sDataObject.plant" class="form-control" type="text" disabled ng-value="sDataObject.plant">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Cost Center: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input ng-model="sDataObject.CostCenter" class="form-control" type="text" disabled ng-value="sDataObject.CostCenter">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Purchase Organisation :</label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input ng-model="sDataObject.PurchaseOrganisation" class="form-control" type="text" disabled ng-value="sDataObject.PurchaseOrganisation">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Business Vertical: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input ng-model="sDataObject.BusinessVertical" class="form-control" type="text" disabled ng-value="sDataObject.BusinessVertical">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">WTG Model: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input ng-model="sDataObject.WTGModel" class="form-control" type="text" disabled ng-value="sDataObject.WTGModel">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Reason Code :  </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+
+                                                                            <input ng-model="sDataObject.ReasonCode" class="form-control" type="text" disabled ng-value="sDataObject.ReasonCode">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Mention Reason code: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input ng-model="sDataObject.MentionReasoncode" class="form-control" type="text" placeholder="NA" disabled ng-value="sDataObject.MentionReasoncode">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Area: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+
+                                                                            <input ng-model="sDataObject.Area" class="form-control" type="text" disabled ng-value="sDataObject.Area">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Type:  </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+
+                                                                            <input ng-model="sDataObject.Type" class="form-control" type="text" disabled ng-value="sDataObject.Type">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Location: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input ng-model="sDataObject.Location" class="form-control" type="text" disabled ng-value="sDataObject.Location">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">State: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input ng-model="sDataObject.State" class="form-control" type="text" disabled ng-value="sDataObject.State">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="form-group">
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Date: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input type="text" ng-model="sDataObject.Date1" class="form-control" disabled ng-value="sDataObject.Date1">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Expected Start Date: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input type="text" ng-model="sDataObject.ExpectedStartDate" class="form-control" disabled ng-value="sDataObject.ExpectedStartDate">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Expected Completion Date : </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input type="text" ng-model="sDataObject.ExpectedCompletionDate" class="form-control" disabled ng-value="sDataObject.ExpectedCompletionDate">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="panel panel-default">
+                                                        <div class="panel-heading mousecursor" style="background-color:#eeeeee;">
+                                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="true">
+                                                                <a>Activity Details</a>
+                                                            </div>
+
+                                                        </div>
+                                                        <div id="collapseTwo" class="panel-collapse collapse in">
+                                                            <div class="panel-body">
+
+                                                                <div>
+                                                                    <table id="tblactivitydetails" class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                        <thead>
+                                                                            <tr class="headings">
+                                                                                <th class="column-title">Category </th>
+                                                                                <th class="column-title">Material Code</th>
+                                                                                <th class="column-title">Material Desc </th>
+                                                                                <th class="column-title">GL Code</th>
+                                                                                <th class="column-title">UOM</th>
+                                                                                <th class="column-title">Material Price (INR) </th>
+                                                                                <th class="column-title">Requested Qty </th>
+                                                                                <th class="column-title">Other Logistics and Tax Applicable(if any)etc(INR)</th>
+                                                                                <th class="column-title">Total Base Amount </th>
+                                                                                <th class="column-title">Total Amount </th>
+                                                                                <th class="column-title">Remarks </th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+
+                                                                            <tr class="even pointer" ng-repeat="sValue in ConveyanceActivity track by $index" ng-on-finish-render>
+
+                                                                                @*<td class="clstd"><input type="checkbox" ng-model="sValue.IsSelected" style="margin:3px !important;"></td>*@
+                                                                                @*<td class="clstd" style="width: 99px;">
+                                        <select class="form-control"
+                                                ng-change="" disabled
+                                                ng-model="sValue.Category"
+                                                ng-options="item.code as item.name for item in AE.Category_ActivityDetails">
+                                            <option value="" selected>--Select--</option>
+                                        </select>
+                                    </td>*@
+                                                                                <td>{{sValue.Category}}</td>
+                                                                                @*<td class="clstd">
+                                        <div class="">
+                                            <div class="input-group" style="margin-bottom:0px !important">
+                                                <input name="MaterialCode"
+                                                       autocomplete="off"
+                                                       ng-model="sValue.MaterialCode" type="text" ng-value="sValue.MaterialCode"
+                                                       class="wdth100 textboxBorder inputTransparent" placeholder="" disabled>
+                                                       class="wdth100 textboxBorder inputTransparent" placeholder="" disabled>
+                                            </div>
+                                        </div>
+                                    </td>*@
+                                                                                <td>{{sValue.MaterialCode}}</td>
+                                                                                @*<td class="clstd" style="width: 265px;">
+                                        <div class="control-group">
+                                            <input name="MaterialDesc"
+                                                   autocomplete="off"
+                                                   ng-model="sValue.MaterialDesc" type="text" ng-value="sValue.MaterialDesc"
+                                                   class="wdth100 textboxBorder inputTransparent" placeholder="" disabled>
+                                        </div>
+                                    </td>*@
+                                                                                <td>{{sValue.MaterialDesc}}</td>
+                                                                                @*<td class="clstd">
+                                        <input alpha-numeric-only name="GlCode"
+                                               autocomplete="off"
+                                               ng-model="sValue.GlCode" type="text" ng-value="sValue.GlCode"
+                                               class="wdth100 textboxBorder inputTransparent" placeholder="" disabled>
+                                    </td>*@
+                                                                                <td>{{sValue.GlCode}}</td>
+                                                                                @*<td class="clstd">
+                                        <input alpha-numeric-only name="UOM"
+                                               autocomplete="off"
+                                               ng-model="sValue.UOM" type="text" ng-value="sValue.UOM"
+                                               class="wdth100 textboxBorder inputTransparent" placeholder="" disabled>
+                                    </td>*@
+                                                                                <td>{{sValue.UOM}}</td>
+                                                                                @*<td class="clstd">
+                                        <div class="control-group">
+                                            <input valid-number
+                                                   name="MaterialPrice"
+                                                   autocomplete="off"
+                                                   ng-model="sValue.MaterialPrice" type="text" ng-value="sValue.MaterialPrice"
+                                                   class="wdth100 textboxBorder inputTransparent" placeholder="" disabled>
+                                        </div>
+                                    </td>*@
+                                                                                <td>{{sValue.MaterialPrice}}</td>
+                                                                                @*<td class="clstd">
+                                        <div class="control-group">
+                                            <input valid-number name="RequestedQty"
+                                                   ng-model="sValue.RequestedQty" type="text" ng-value="sValue.RequestedQty"
+                                                   autocomplete="off"
+                                                   class="wdth100 textboxBorder inputTransparent" placeholder="" disabled>
+                                        </div>
+
+                                    </td>*@
+                                                                                <td>{{sValue.RequestedQty}}</td>
+                                                                                @*<td class="clstd">
+                                        <div class="control-group">
+                                            <input valid-number name="OtherLogistics"
+                                                   ng-model="sValue.OtherLogistics" type="text" ng-value="sValue.OtherLogistics"
+                                                   autocomplete="off"
+                                                   class="wdth100 textboxBorder inputTransparent" placeholder="" disabled>
+                                        </div>
+                                    </td>*@
+                                                                                <td>{{sValue.OtherLogistics}}</td>
+                                                                                @*<td class="clstd">
+                                        <div class="floatleft">
+                                            <input valid-number name="TotalBaseAmount"
+                                                   ng-model="sValue.TotalBaseAmount"
+                                                   ng-value="sValue.TotalBaseAmount"
+                                                   autocomplete="off"
+                                                   class="wdth100 textboxBorder inputTransparent" placeholder="" disabled>
+                                        </div>
+                                    </td>*@
+                                                                                <td>{{sValue.TotalBaseAmount}}</td>
+                                                                                @*<td class="clstd">
+                                        <div class="control-group">
+                                            <input name="TotalAmount"
+                                                   autocomplete="off"
+                                                   ng-model="sValue.TotalAmount" type="text" ng-value="sValue.TotalAmount"
+                                                   class="wdth100 textboxBorder inputTransparent" placeholder="" disabled>
+                                        </div>
+                                    </td>*@
+                                                                                <td>{{sValue.TotalAmount}}</td>
+
+                                                                                @*<td class="clstd">
+                                        <div class="control-group">
+                                            <input name="Remarks"
+                                                   autocomplete="off"
+                                                   ng-model="sValue.Remarks" type="text" ng-value="sValue.Remarks"
+                                                   class="wdth100 textboxBorder inputTransparent" placeholder="" disabled>
+                                        </div>
+                                    </td>*@
+                                                                                <td>{{sValue.Remarks}}</td>
+                                                                            </tr>
+                                                                        </tbody>
+
+                                                                    </table>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    @*<br /><br /><br />*@
+                                                    <div class="panel panel-default">
+                                                        <div class="panel-heading mousecursor" style="background-color:#eeeeee;">
+                                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="true">
+                                                                <a>Payment Mode</a>
+                                                            </div>
+                                                        </div>
+                                                        <div id="collapseThree" class="panel-collapse collapse in">
+
+                                                            <div class="panel-body">
+                                                                <p style="color: black;font-style: oblique;font-size: 14px;">payment details are as shown below.</p>
+                                                                <div class="form-group">
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Payment Mode: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+
+                                                                            <input ng-model="sDataObject.PaymentMode" class="form-control" type="text" disabled ng-value="sDataObject.PaymentMode">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12">
+                                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Payment Interval: </label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+
+                                                                            <input ng-model="sDataObject.PaymentInterval" class="form-control" type="text" disabled ng-value="sDataObject.PaymentInterval">
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    @*<br /><br /><br /><br /><br /><br />*@
+                                                    <div class="panel panel-default">
+                                                        <div class="panel-heading mousecursor" style="background-color:#eeeeee;">
+                                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapsefour" aria-expanded="true">
+                                                                <a>Approval Details</a>
+                                                            </div>
+
+                                                        </div>
+                                                        <div id="collapsefour" class="panel-collapse collapse in">
+                                                            <div class="panel-body">
+                                                                <div>
+                                                                    <table id="ApprovalHistory" class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                                        <thead>
+                                                                            <tr class="headings">
+                                                                                <th class="column-title">Status </th>
+                                                                                <th class="column-title">Emp Name</th>
+                                                                                <th class="column-title">Remark </th>
+                                                                                <th class="column-title">Created On</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr class="even pointer" ng-repeat="sValue_ApprovalHistory in ApprovalHistory">
+                                                                                <td>{{sValue_ApprovalHistory.Status}}</td>
+                                                                                <td>{{sValue_ApprovalHistory.EmpName}}</td>
+                                                                                <td>{{sValue_ApprovalHistory.Remarks}}</td>
+                                                                                <td>{{sValue_ApprovalHistory.CreatedOn }}</td>
+                                                                            </tr>
+                                                                        </tbody>
+
+                                                                    </table>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+                                            </div>
+                                            <div class="ln_solid"></div>
+                                            <div class="form-group">
+                                                <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+                                                    <button type="button" id="btnprint_1" class="btn btn-success" ng-click="AE.PrintReqDetails(sDataObject.RequestId)">Print</button>
+                                                    <button type="button" id="btncancel_1" class="btn btn-primary" ng-click="AE.ClosePopUp()">Cancel</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+

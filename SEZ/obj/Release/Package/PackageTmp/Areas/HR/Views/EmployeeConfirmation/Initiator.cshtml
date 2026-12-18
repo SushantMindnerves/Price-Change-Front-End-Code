@@ -1,0 +1,520 @@
+﻿
+@{
+    ViewBag.Title = "Initiator";
+    Layout = null;
+}
+
+<div class="" ng-controller="EmpConInitiatorController as vm" ng-init="GetEmployeeBasicInfo()">
+    <div class="page-title">
+        <div class="title_left">
+            <h3>Employee Confirmation</h3>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <br />
+                    <form name="EmployeeConfirmationForm" novalidate ng-submit="EmployeeConfirmationForm.$valid">
+                        <div class="labelfont form-horizontal form-label-left input_mask">
+                            <!-- Accordion -->
+                            <div class="panel-group" id="accordion">
+                                <div class="panel">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true">
+                                                <a>Employee Details</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseOne" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Employee Name:  </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="EmpBasicInfo.EMPNAME" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Designation: </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="EmpBasicInfo.DESIGNATION" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Employee Code:  </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="EmpBasicInfo.EMPLOYEENUMBER" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Working Place: </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="EmpBasicInfo.EMPLOCATION" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Grade:  </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="EmpBasicInfo.GRADE" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Department: </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="EmpBasicInfo.DEPARTMENT" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Company:  </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="EmpBasicInfo.COMPANYNAME" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Date of Joining: </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="EmpBasicInfo.DATEOFJOINING1" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Employee Status:  </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="EmpBasicInfo.EMPSTATUS" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Immediate Supervisor: </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="EmpBasicInfo.REPORTINGMANAGERNAME" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Due Date of Confrimation(DD/MM/YYYY):  </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="EmpBasicInfo.DueDate1" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <div class="form-group">
+
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">CTC: </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="EmpBasicInfo.GrossSal" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12" id="buhrselctbox">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">BU HR Coordinator: </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <select class="form-control"
+                                                                    ng-model="EmpBasicInfo.BUHRCode"
+                                                                    ng-options="item.EMPLOYEENUMBER as item.EMPNAME for item in vm.HRList">
+                                                                <option value="" disabled>--Select--</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-6 col-sm-6 col-xs-12" id="buhrtextbox" style="display:none">
+                                                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">BU HR Coordinator:  </label>
+                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                            <input readonly ng-model="BUHRNAMETextBox" class="form-control text-uppercase" required="required" type="text">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="panel panel-default">
+                                        @*<div class="panel-heading mousecursor">
+                                                <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="true">
+                                                    <a>Control Data</a>
+                                                </div>
+                                            </div>*@
+                                        <div id="collapseTwo" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="panel panel-default">
+                                                    @*<div class="panel-heading mousecursor">
+                                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="true">
+                                                                <a>Control Data</a>
+                                                            </div>
+                                                        </div>*@
+                                                    <div id="collapseTwoC1" class="panel-collapse collapse in">
+                                                        <div class="panel-body">
+                                                            <div class="form-group">
+                                                                <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group has-feedback">
+                                                                    <ol reversed>
+                                                                        <li>Significantly Exceeded Performance as per expectations and standards set</li>
+                                                                        <li>Exceeded Performance as per expectations and standards set</li>
+                                                                        <li>Performance  fully met as per expectations and standards set</li>
+                                                                        <li>Performance  partially met as per expectations and standards set</li>
+                                                                        <li>Performance  not met as per expectations and standards set</li>
+                                                                    </ol>
+                                                                    @*<label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Swift Code:</label>
+                                                                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                            <input ng-model="sDataObject.SwiftCode" class="form-control" maxlength="11" required="required" type="text">
+                                                                        </div>*@
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <h3>
+                                                    Evaluation Matrix (Applicable for DET/GET Employees only):
+                                                </h3>
+
+                                                <div class="panel panel-default">
+                                                    @*<div class="panel-heading mousecursor">
+                                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="true">
+                                                                <a>Control Data</a>
+                                                            </div>
+                                                        </div>*@
+                                                    <div id="collapseTwoC2" class="panel-collapse collapse in">
+                                                        <div class="panel-body">
+                                                            <div class="form-group">
+                                                                <div class="clrPadding col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                                                                    <table class="table table-bordered">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th scope="col">Average Score</th>
+                                                                                <th scope="col">Grade</th>
+                                                                                <th scope="col">%</th>
+                                                                                <th scope="col">Remark</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <th scope="row">4.5 & above</th>
+                                                                                <td>A</td>
+                                                                                <td>10</td>
+                                                                                <td>Excellent</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <th scope="row">3.5 & above</th>
+                                                                                <td>B</td>
+                                                                                <td>9</td>
+                                                                                <td>Very Good</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <th scope="row">2.5 & above</th>
+                                                                                <td>C</td>
+                                                                                <td>8</td>
+                                                                                <td>Good</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <th scope="row">below 2.5</th>
+                                                                                <td>D & E</td>
+                                                                                <td>0</td>
+                                                                                <td>Separation</td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="panel panel-default">
+                                                    @*<div class="panel-heading mousecursor">
+                                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="true">
+                                                                <a>Control Data</a>
+                                                            </div>
+                                                        </div>*@
+                                                    <div id="collapseTwoC3" class="panel-collapse collapse in">
+                                                        <div class="panel-body">
+                                                            <div class="table-responsive">
+                                                                <table class="table table-bordered table-striped table-hover js-basic-example dataTable">
+                                                                    <thead>
+                                                                        <tr style="background-color: #627588;color: #fff;">
+                                                                            <th>Sr. No</th>
+                                                                            <th colspan="2">
+                                                                                Evaluation Criterion (All Criterion are Mandatory)
+                                                                            </th>
+
+                                                                            <th style="width:34%;">
+                                                                                (Lower)1---2--3---4---5(Higher)
+                                                                            </th>
+
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <from>
+                                                                            <tr ng-repeat="sValues in objEvaluationCriterion">
+                                                                                <td style="text-align:left;">{{$index + 1}}</td>
+                                                                                <td colspan="2" style="text-align:left;">{{sValues.Criterion}}</td>
+
+                                                                                <td>
+                                                                                    <span ng-click="CalculateAverageMarks(sValues,'1')">
+                                                                                        <input id="rdlFirstMark_{{$index}}" type="radio" name="rdlMark_{{$index}}" value=1 ng-model="sValues.Marks" />
+                                                                                        <label style="padding-left: 21px;height: 16px;"></label>
+                                                                                    </span>
+                                                                                    <span ng-click="CalculateAverageMarks(sValues,'2')">
+                                                                                        <input id="rdlSecondMark_{{$index}}" type="radio" name="rdlMark_{{$index}}" value=2 ng-model="sValues.Marks" />
+                                                                                        <label style="padding-left: 21px;height: 16px;"></label>
+                                                                                    </span>
+                                                                                    <span ng-click="CalculateAverageMarks(sValues,'3')">
+                                                                                        <input id="rdlThirdMark_{{$index}}" type="radio" name="rdlMark_{{$index}}" value=3 ng-model="sValues.Marks" />
+                                                                                        <label style="padding-left: 21px;height: 16px;"></label>
+                                                                                    </span>
+                                                                                    <span ng-click="CalculateAverageMarks(sValues,'4')">
+                                                                                        <input id="rdlForthMark_{{$index}}" type="radio" name="rdlMark_{{$index}}" value=4 ng-model="sValues.Marks" />
+                                                                                        <label style="padding-left: 21px;height: 16px;"></label>
+                                                                                    </span>
+                                                                                    <span ng-click="CalculateAverageMarks(sValues,'5')">
+                                                                                        <input id="rdlFifthMark_{{$index}}" type="radio" name="rdlMark_{{$index}}" value=5 ng-model="sValues.Marks" />
+                                                                                        <label style="padding-left: 21px;height: 16px;"></label>
+                                                                                    </span>
+
+
+                                                                                </td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td>{{objEvaluationCriterion.length + 1}}</td>
+                                                                                <td colspan="2">
+                                                                                    Additional Comments
+                                                                                </td>
+
+                                                                                <td>
+                                                                                    <textarea id="AdditionalComments" ng-model="AdditionalComments" rows="3">{{AdditionalComments}}</textarea>
+                                                                                </td>
+
+                                                                            </tr>
+                                                                        </from>
+                                                                    </tbody>
+                                                                    <tfoot>
+                                                                        <tr>
+                                                                            <td>Average Score:</td>
+                                                                            <td>{{TotalAverageMarks}}</td>
+                                                                            <td>Grade</td>
+
+                                                                            <td>{{MarksInGrade}}</td>
+                                                                        </tr>
+                                                                    </tfoot>
+                                                                </table>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="panel panel-default">
+                                        @*<div class="panel-heading mousecursor">
+                                                <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="true">
+                                                    <a>Control Data</a>
+                                                </div>
+                                            </div>*@
+                                        <div id="collapseThree" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="form-group">
+                                                    <div class="clrPadding col-md-5 col-sm-5 col-xs-12 form-group has-feedback borderAll">
+
+                                                        <div style="margin-left: 5%;">
+                                                            <div class="radio">
+                                                                <label><input type="radio" id="rbbutton1" name="rdlRecommended" ng-click="rdlRecommendedReason('1')"> Recommended for confirmation</label>
+                                                            </div>
+                                                            <div class="radio" id="ExtendDetailsID">
+                                                                <label><input type="radio" id="rbbutton2" name="rdlRecommended" ng-click="rdlRecommendedReason('2')"> Recommended for  Extension of Probation/Training  for a Period  of 3/6 months. Extension Give Upto:</label>
+                                                            </div>
+                                                            <div class="radio">
+                                                                <label><input type="radio" id="rbbutton3" name="rdlRecommended" ng-click="rdlRecommendedReason('3')">Not Found suitable, Performance Improvement Plan to be prepared</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback  borderAll" style="height: 83px;">
+                                                        <div ng-show="IsrdlRecommendedReason_show" style="margin: 3% 0% 0% 5%;">
+                                                            <label class="radio-inline">
+                                                                <input id="rdlRecommendedReason1" type="radio" name="rdlRecommendedReason" ng-click="rdlRecExtType('Discipline')" value="1" />
+                                                                Discipline
+                                                            </label>
+
+                                                            <label class="radio-inline">
+                                                                <input id="rdlRecommendedReason2" type="radio" name="rdlRecommendedReason" ng-click="rdlRecExtType('Performance')" value="2" />
+                                                                Performance
+                                                            </label>
+
+                                                            <label class="radio-inline">
+                                                                <input id="rdlRecommendedReason3" type="radio" name="rdlRecommendedReason" ng-click="rdlRecExtType('Sickness')" value="3" />
+                                                                Sickness
+                                                            </label>
+
+                                                            <label class="radio-inline">
+                                                                <input id="rdlRecommendedReason4" type="radio" name="rdlRecommendedReason" ng-click="rdlRecExtType('Long Absence')" value="4" />
+                                                                Long Absence
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="clrPadding col-md-3 col-sm-3 col-xs-12 form-group has-feedback  borderAll" style="height: 83px;">
+                                                        <div ng-show="IsrdlRecommendedReason_show" style="margin: 3% 0% 0% 5%;">
+                                                            3 Months <br /> @*10/05/2020*@
+                                                            <label id="extenddate"></label>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    @*Employee SubGroup*@
+                                    <div class="panel panel-default" id="EmployeeGroup" style="display:none">
+
+                                        <div class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="table-responsive">
+                                                    <div class="form-group">
+                                                        <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                                                            <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Employee Group:  </label>
+                                                            <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                <select id="empgroup" class="form-control" ng-model="EmpBasicInfo.EmpGroup" ng-change="vm.ChangedEmployeeGroup(EmpBasicInfo.EmpGroup)">
+                                                                    <option value="" disabled>Select</option>
+                                                                    <option ng-repeat="item in vm.empGroup" value="{{item.no}}">{{item.name}}</option>
+                                                                </select>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="clrPadding col-md-6 col-sm-6 col-xs-12 form-group">
+                                                            <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Employee Sub-Group: </label>
+                                                            <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                                                <select id="Subempgroup" ng-model="EmpBasicInfo.EmpSubGroup" class="form-control">
+
+                                                                    <option value="" disabled>--Select--</option>
+                                                                    <option ng-repeat="item in vm.subGroup" value="{{item.sno}}">{{item.sname}}</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <table class="table table-bordered table-striped table-hover js-basic-example dataTable">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>If Employees Current grade is</th>
+                                                                <th>Employee Group</th>
+                                                                <th>Employee SubGroup</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>Graduate Trainee Engineer</td>
+                                                                <td>Team Leader</td>
+                                                                <td>Engineer</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Graduate Trainee Engineer</td>
+                                                                <td>Associate</td>
+                                                                <td>Jr.Engineer</td>
+                                                            </tr>
+                                                        </tbody>
+
+                                                    </table>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading mousecursor">
+                                            <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="true">
+                                                <a>Next Approver</a>
+                                            </div>
+                                        </div>
+                                        <div id="collapseFour" class="panel-collapse collapse in">
+                                            <div class="panel-body">
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-striped table-hover js-basic-example dataTable">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Sr. No</th>
+                                                                <th>
+                                                                    Next Approver
+                                                                </th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>1</td>
+                                                                <td>BU HR</td>
+                                                            </tr>
+                                                        </tbody>
+
+                                                    </table>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="clrPadding col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                                            I have completed the evaluation process of employee and have taken inputs from the funcational manager of the employee (wherever applicable) and my manager.
+                                            <div class="checkbox" style="text-align:center">
+                                                <label><input type="checkbox" id="chbIsAccept" ng-model="IsAccept" value="">Accept</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div id="Approvalhistory" style="display:none" class="panel panel-default">
+                                <div class="panel-heading mousecursor" style="background-color:#eeeeee;">
+                                    <div id="headFuel" class="panel-title" data-toggle="collapse" data-parent="#accordion" href="#collapsefour" aria-expanded="true">
+                                        <a>Approval History</a>
+                                    </div>
+
+                                </div>
+                                <div class="panel-collapse collapse in">
+                                    <div class="panel-body">
+                                        <div>
+                                            <table id="ApprovalHistory" class="table table-striped responsive-utilities jambo_table bulk_action">
+                                                <thead>
+                                                    <tr class="headings">
+                                                        <th class="column-title">Status </th>
+                                                        <th class="column-title">Emp Name</th>
+                                                        <th class="column-title">Remark </th>
+                                                        <th class="column-title">Created On</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr class="even pointer" ng-repeat="sValue_ApprovalHistory in ApprovalHistory">
+                                                        <td>{{sValue_ApprovalHistory.Status}}</td>
+                                                        <td>{{sValue_ApprovalHistory.EmpName}}</td>
+                                                        <td>{{sValue_ApprovalHistory.Remarks}}</td>
+                                                        <td>{{sValue_ApprovalHistory.CreatedOn }}</td>
+                                                    </tr>
+                                                </tbody>
+
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

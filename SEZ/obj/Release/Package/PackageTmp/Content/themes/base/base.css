@@ -1,0 +1,48 @@
+/*!
+ * jQuery UI CSS Framework 1.11.4
+ * http://jqueryui.com
+ *
+ * Copyright jQuery Foundation and other contributors
+ * Released under the MIT license.
+ * http://jquery.org/license
+ *
+ * http://api.jqueryui.com/category/theming/
+ */
+/* Commented by Mahesh Karekar for UAT Configurations on 5-Mar-2019 */
+@import url("core.css");
+@import url("accordion.css");
+@import url("autocomplete.css");
+@import url("button.css");
+@import url("datepicker.css");
+@import url("dialog.css");
+@import url("draggable.css");
+@import url("menu.css");
+@import url("progressbar.css");
+@import url("resizable.css");
+@import url("selectable.css");
+@import url("selectmenu.css");
+@import url("sortable.css");
+@import url("slider.css");
+@import url("spinner.css");
+@import url("tabs.css");
+@import url("tooltip.css");
+
+
+/* Updated Mahesh Karekar for UAT Configurations on 5-Mar-2019 */
+/*@import "./core.css";
+@import "./accordion.css";
+@import "./autocomplete.css";
+@import "./button.css";
+@import "./datepicker.css";
+@import "./dialog.css";
+@import "./draggable.css";
+@import "./menu.css";
+@import "./progressbar.css";
+@import "./resizable.css";
+@import "./selectable.css";
+@import "./selectmenu.css";
+@import "./sortable.css";
+@import "./slider.css";
+@import "./spinner.css";
+@import "./tabs.css";
+@import "./tooltip.css";*/

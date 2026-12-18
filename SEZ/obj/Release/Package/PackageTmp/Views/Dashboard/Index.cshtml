@@ -1,0 +1,33 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="text-center" @*ng-init="vm.checkValidUser()"*@>
+    @if (DateTime.Now.Day > 15) {
+        <marquee width="100%" direction="left" style="color:orangered; font-size:14pt">
+            <b><u>Note:</u></b> Salary Reimbursement portal will be open only for first 15 days of the month(i.e. 1st to 15th).
+        </marquee>
+    }
+    <h1>Welcome to the Employee Self Services</h1>
+    @*<h3><span style="color:red"> Due to Maintainance Activity Application will be unavailable on Monday(13-Aug-2018) from 1pm to 3pm.</span></h3>*@
+    <img src="~/images/dashboard.gif" style="width: 100%;height: 100%;" />
+    <div id="checkValidUserId" modal="showModal vendorRequestSubmit" class="modal vendorRequestSubmit fade bs-example-modal-sm in" tabindex="-1" role="dialog" aria-hidden="false" style="display: none;">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                </div>
+                <div class="modal-body" style="text-align:center;">
+                    <span class="fontsize">
+                        {{vm.message}}
+                    </span>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnOk" type="button" ng-click="vm.buttonClick()" data-dismiss="modal" class="btn btn-success" autofocus>Ok</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

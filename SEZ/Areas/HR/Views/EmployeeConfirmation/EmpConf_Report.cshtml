@@ -1,0 +1,172 @@
+﻿
+@{
+    ViewBag.Title = "EmpConf_Report";
+    Layout = null;
+}
+
+<div class="" ng-controller="EmpConf_ReportController as EC_Rep">
+    <style>
+        /*.modal-open .modal {
+            pointer-events: all !important;
+        }
+
+        .dyn-height {
+            max-height: 650px;
+            overflow-y: scroll;
+        }*/
+    </style>
+
+    <div class="page-title">
+        <div class="title_left">
+            <h3>Employee Confirmation Report</h3>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+
+                </div>
+
+                <div class="form-group">
+                    <div class="clrPadding col-md-3 col-sm-3 col-xs-12">
+                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Process Instance ID :  </label>
+                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                            <input ng-model="sDataObject.RequestId" class="form-control" type="text">
+                        </div>
+                    </div>
+                    <div class="clrPadding col-md-3 col-sm-3 col-xs-12">
+                        <label class="clrPadding control-label col-md-6 col-sm-6 col-xs-12">Rep.Manager(Search by mail): </label>
+                        <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                            <input ng-model="sDataObject.ReporMangerEmail" class="form-control" type="text">
+                        </div>
+                    </div>
+                    <div class="clrPadding col-md-3 col-sm-3 col-xs-12">
+                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">BU HR(Search by mail): </label>
+                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                            <input ng-model="sDataObject.BUHREmail" class="form-control" type="text">
+                        </div>
+                    </div>
+                    <div class="clrPadding col-md-3 col-sm-3 col-xs-12">
+                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Due Date Of Conf.: </label>
+                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                            <input ng-model="sDataObject.DueDateOfConfirmation" class="form-control" type="date">
+                        </div>
+                    </div>
+                </div><br /><br />
+                <div class="form-group">
+                    <div class="clrPadding col-md-3 col-sm-3 col-xs-12">
+                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">From Date: </label>
+                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                            <input ng-model="sDataObject.StartDate" class="form-control" type="date">
+                        </div>
+                    </div>
+                    <div class="clrPadding col-md-3 col-sm-3 col-xs-12">
+                        <label class="clrPadding control-label col-md-6 col-sm-6 col-xs-12">To Date: </label>
+                        <div class="clrPadding col-md-6 col-sm-6 col-xs-12">
+                            <input ng-model="sDataObject.ToDate" class="form-control" type="date">
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="clrPadding col-md-3 col-sm-3 col-xs-12">
+                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Request Status: </label>
+                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                            <select class="form-control"
+                                    ng-model="sDataObject.Status">
+                                <option value="">--Select--</option>
+                                <option value="2">Pending for approval</option>
+                                <option value="11">Active</option>
+                                <option value="12">Complete</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+                <br /><br />
+                <div class="form-group">
+                    <div class="clrPadding col-md-3 col-sm-3 col-xs-12">
+                        <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Employee Number: </label>
+                        <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                            <textarea style='height:108px' name="comment" ng-model="sDataObject.EmployeeNumber" form="usrform">Enter Employee Number here...</textarea>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="form-group">
+                <br /><br /><br /><br />
+
+                <div class="clrPadding col-md-12 col-sm-12 col-xs-12 text-center">
+                    <button type="button" id="btnsubmit" class="btn btn-success" ng-click="EC_Rep.SearchEmpConDetails(sDataObject)">Search</button>
+                    <button type="button" id="btncancel" class="btn btn-primary" ng-click="EC_Rep.Reset()">Reset</button>
+
+                </div>
+            </div><br /><br />
+
+            <div id="idReqDetailsEmpConf" style="display:none" class="panel-default">
+                <div class="panel panel-default">
+                    <div class="panel-body table-responsive">
+
+                        <div id="idPaging" class="clrPadding col-md-3 col-sm-3 col-xs-12 form-group has-feedback" style="float:right">
+                            <label class="clrPadding control-label col-md-4 col-sm-4 col-xs-12">Total Request Count:</label>
+                            <div class="clrPadding col-md-5 col-sm-5 col-xs-12">
+                                <div class="inner-addon right-addon">
+                                    <label class="clrPadding control-label col-md-4 col-sm-4 col-xs-12">{{ EC_Rep.EmpConReqDetails.length}}</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <table id="RequestListtbl" class="table table-striped responsive-utilities jambo_table bulk_action">
+                            <thead>
+                                <tr class="headings">
+                                    <th class="column-title">Request No</th>
+                                    <th class="column-title">Employee No</th>
+                                    <th class="column-title">Employee Name</th>
+                                    <th class="column-title">Employee Grade</th>
+                                    <th class="column-title">REPORTING Manager</th>
+                                    <th class="column-title">Due Date Of Confirmation</th>
+                                    <th class="column-title">Date Of Joining</th>
+                                    <th class="column-title">Average Score</th>
+                                    <th class="column-title">BU HR</th>
+                                    <th class="column-title">Assigned On(Date)</th>
+                                    <th class="column-title">Request Status</th>
+                                    <th class="column-title">Employee Status</th>
+                                    <th class="column-title">Evaluation Letter</th>
+                                    <th class="column-title">Conf / Ext Letter</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="even pointer" ng-repeat="sValue in EC_Rep.EmpConReqDetails" ng-dblclick="">
+                                    <td>{{sValue.RequestId}}</td>
+                                    <td>{{sValue.CurrEmpCode}}</td>
+                                    <td>{{sValue.CurrEmpName}}</td>
+                                    <td>{{sValue.GRADE}}</td>
+                                    <td>{{sValue.REPORTINGMANAGERNAME}}</td>
+                                    <td>{{sValue.DueDateRpt}}</td>
+                                    <td>{{sValue.DATEOFJOININGRpt}}</td>
+                                    <td>{{sValue.TotalAverageMarks}}</td>
+                                    <td>{{sValue.BUHRNAME}}</td>
+                                    <td>{{sValue.ExtendDate| date :'dd/MM/yyyy'}}</td>
+                                    <td>{{sValue.Status}}</td>
+                                    <td>{{sValue.EmpStatus}}</td>
+                                    <td> <a href="" ng-click="EC_Rep.onclickDownloadPDFLetter(sValue.CommonPDF)" target="_blank">{{sValue.CommonPDF}}</a> </td>
+                                    <td> <a href="" ng-click="EC_Rep.onclickDownloadPDFLetter(sValue.OtherPDF)" target="_blank">{{sValue.OtherPDF}}</a> </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p id="exportoptid" class="clrPadding control-label col-md-1 col-sm-1 col-xs-12">Export Option:</p>
+                        <input type="submit" id="btnexcel" value="Excel" ng-click="EC_Rep.ExporttoExcel()" />
+                        <input type="submit" id="btnpdf" value="PDF" ng-click="EC_Rep.PDFDetails()" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

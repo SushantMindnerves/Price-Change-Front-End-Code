@@ -1,0 +1,90 @@
+﻿
+@{
+    ViewBag.Title = "My Instance";
+    Layout = null;
+}
+
+<div class="" ng-controller="MyInstance as vm" ng-init="vm.getMyInstances()">
+
+    <div class="page-title">
+        <div class="title_left">
+            <h3>My Instance</h3>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+    <!-- page content -->
+    <div class="row">
+        <div class="col-md-12 col-xs-12">
+            <div class="x_panel">
+                <div class="x_content">
+                    <br>
+                    <div class="form-group employeefont">
+                        <div class="clrPadding col-md-4 col-sm-4 col-xs-12  form-group has-feedback">
+                            <label class="clrPadding control-label col-md-5 col-sm-5 col-xs-12">Instance Id</label>
+                            <div class="clrPadding col-md-7 col-sm-7 col-xs-12">
+                                <input numbers-only ng-model="instanceID" class="form-control wd99" type="text" />
+                            </div>
+                        </div>
+
+                        <div class="clrPadding col-md-4 col-sm-4 col-xs-12 form-group has-feedback">
+                            <button type="button" ng-click="vm.getInstanceByID()" class="btn btn-primary pbt5" data-dismiss="modal">Search</button>
+                        </div>
+                        <div class="clrPadding col-md-3 col-sm-3 col-xs-12 form-group has-feedback" style="float:right">
+                            <label class="clrPadding control-label col-md-7 col-sm-7 col-xs-12">Total Request Count:</label>
+                            <div class="clrPadding col-md-5 col-sm-5 col-xs-12">
+                                <div class="inner-addon right-addon">
+                                    <label class="clrPadding control-label col-md-4 col-sm-4 col-xs-12">{{vm.ITinstanceLists.length}}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="labelfont form-horizontal form-label-left input_mask ng-pristine ng-valid">
+                        <div class="row">
+                            <div class="col-md-12 col-sm-12 col-xs-12 tableresponsivness">
+
+                                <table id="MyInstance" class="table table-striped responsive-utilities jambo_table bulk_action">
+                                    <thead>
+                                        <tr class="headings">
+                                            <th class="column-title">Sr. No</th>
+                                            <th class="column-title">Application</th>
+                                            <th class="column-title">Request Id</th>
+                                            <th class="column-title">Request Date</th>
+                                            <th class="column-title">Status</th>
+                                            <th class="column-title">Performer</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @*<tr ng-show="vm.ITinstanceLists == 0">
+                                            <td colspan="7">
+                                                <label>  No record found</label>
+                                            </td>
+                                        </tr>*@
+                                        <tr class="even pointer" ng-repeat="instances in vm.ITinstanceLists">
+                                            <td>{{$index+1}}</td>
+                                            <td>{{instances.Application}}</td>
+                                            <td>
+                                                <span class="btn-round-info">
+                                                    <a href="#" ui-sref="instance/{{instances.Application.split(' ').join('')}}({ InstaceId: instances.RequestId })">{{instances.RequestId}}</a>
+                                                    @*<a href="#" ui-sref="{{instances.Application.split(' ').join('')}}({ portfolioId: instances.RequestId,Action: 'MyInstance' })" target="_blank">{{instances.RequestId}}</a>*@
+                                                </span>
+                                                
+                                            </td>
+                                            <td>{{instances.RequestDate | date :'dd/MM/yyyy'}}</td>
+                                            <td>
+                                                {{instances.Status}}
+                                            </td>
+                                            <td>
+                                                {{instances.Performer}}
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /page content -->
+</div>
